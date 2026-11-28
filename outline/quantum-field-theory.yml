@@ -1,0 +1,243 @@
+area: quantum-field-theory
+title: Quantum field theory
+sections:
+  - id: quantum-field-theory/canonical-quantization
+    title: Canonical quantization
+    from: QFT.01
+    pages:
+      - id: quantum-field-theory/canonical-quantization/free-scalar-field
+        title: Free scalar field
+        summary: Quantization of the Klein-Gordon field as an infinite set of harmonic oscillators, with particles as excitations.
+        prerequisites: []
+      - id: quantum-field-theory/canonical-quantization/fock-space
+        title: Fock space
+        summary: The Hilbert space built from a vacuum by creation operators, containing states of any number of particles.
+        prerequisites: [quantum-field-theory/canonical-quantization/free-scalar-field]
+      - id: quantum-field-theory/canonical-quantization/dirac-field
+        title: Dirac field
+        summary: Quantization of the spinor field with anticommutation relations, describing fermions and antifermions.
+        prerequisites: [quantum-field-theory/canonical-quantization/fock-space]
+      - id: quantum-field-theory/canonical-quantization/electromagnetic-field-quantization
+        title: Quantization of the electromagnetic field
+        summary: Quantization of the radiation field with gauge fixing, giving photons with two polarizations.
+        prerequisites: [quantum-field-theory/canonical-quantization/fock-space]
+      - id: quantum-field-theory/canonical-quantization/causality-and-microcausality
+        title: Causality and microcausality
+        summary: Requirement that field operators at spacelike separation commute or anticommute, so measurements cannot influence each other.
+        prerequisites: [quantum-field-theory/canonical-quantization/free-scalar-field]
+      - id: quantum-field-theory/canonical-quantization/feynman-propagator
+        title: Feynman propagator
+        summary: Vacuum expectation value of the time-ordered product of two fields, the basic building block of perturbation theory.
+        prerequisites: [quantum-field-theory/canonical-quantization/causality-and-microcausality]
+  - id: quantum-field-theory/interactions
+    title: Interactions
+    from: QFT.02
+    pages:
+      - id: quantum-field-theory/interactions/interaction-picture-in-qft
+        title: Interaction picture in field theory
+        summary: Time evolution of interacting fields written in terms of free fields and a time-ordered exponential of the interaction.
+        prerequisites: [quantum-field-theory/canonical-quantization/feynman-propagator]
+      - id: quantum-field-theory/interactions/wicks-theorem
+        title: Wick's theorem
+        summary: Rule that expresses time-ordered products of fields as sums of normal-ordered products with all possible contractions.
+        prerequisites: [quantum-field-theory/interactions/interaction-picture-in-qft]
+      - id: quantum-field-theory/interactions/feynman-diagrams
+        title: Feynman diagrams
+        summary: Graphical representation of terms in the perturbative expansion, with rules assigning lines and vertices to factors.
+        prerequisites: [quantum-field-theory/interactions/wicks-theorem]
+      - id: quantum-field-theory/interactions/lsz-reduction-formula
+        title: LSZ reduction formula
+        summary: Formula relating scattering amplitudes to poles of time-ordered correlation functions of the interacting fields.
+        prerequisites: [quantum-field-theory/interactions/feynman-diagrams]
+      - id: quantum-field-theory/interactions/s-matrix-and-cross-sections
+        title: S-matrix and cross sections
+        summary: Computing decay rates and scattering cross sections from the S-matrix elements of a field theory.
+        prerequisites: [quantum-field-theory/interactions/lsz-reduction-formula]
+  - id: quantum-field-theory/quantum-electrodynamics
+    title: Quantum electrodynamics
+    from: QFT.03
+    pages:
+      - id: quantum-field-theory/quantum-electrodynamics/tree-level-qed-processes
+        title: Tree-level QED processes
+        summary: Lowest-order amplitudes for processes such as Compton scattering, Moller scattering and pair annihilation.
+        prerequisites: [quantum-field-theory/interactions/s-matrix-and-cross-sections, quantum-field-theory/canonical-quantization/dirac-field, quantum-field-theory/canonical-quantization/electromagnetic-field-quantization]
+      - id: quantum-field-theory/quantum-electrodynamics/one-loop-qed-corrections
+        title: One-loop QED corrections
+        summary: 'Radiative corrections from loop diagrams: vacuum polarization, electron self-energy and vertex correction.'
+        prerequisites: [quantum-field-theory/quantum-electrodynamics/tree-level-qed-processes]
+      - id: quantum-field-theory/quantum-electrodynamics/anomalous-magnetic-moment
+        title: Anomalous magnetic moment
+        summary: Deviation of the electron's g factor from 2, first computed by Schwinger from the one-loop vertex correction.
+        prerequisites: [quantum-field-theory/quantum-electrodynamics/one-loop-qed-corrections]
+      - id: quantum-field-theory/quantum-electrodynamics/qed-lamb-shift
+        title: Lamb shift in QED
+        summary: Derivation of the hydrogen level shift from the electron self-energy and vacuum polarization.
+        prerequisites: [quantum-field-theory/quantum-electrodynamics/one-loop-qed-corrections]
+  - id: quantum-field-theory/functional-integral
+    title: Functional integral
+    from: QFT.04
+    pages:
+      - id: quantum-field-theory/functional-integral/generating-functional
+        title: Generating functional
+        summary: The functional of a source whose derivatives produce all correlation functions of a field theory.
+        prerequisites: [quantum-field-theory/interactions/feynman-diagrams]
+      - id: quantum-field-theory/functional-integral/grassmann-variables
+        title: Grassmann variables
+        summary: Anticommuting numbers used to write path integrals for fermionic fields.
+        prerequisites: [quantum-field-theory/functional-integral/generating-functional]
+      - id: quantum-field-theory/functional-integral/effective-action
+        title: Effective action
+        summary: Functional whose stationary points give the exact quantum equations of motion, generating one-particle-irreducible diagrams.
+        prerequisites: [quantum-field-theory/functional-integral/generating-functional]
+  - id: quantum-field-theory/renormalization
+    title: Renormalization
+    from: QFT.05
+    pages:
+      - id: quantum-field-theory/renormalization/regularization
+        title: Regularization
+        summary: Techniques such as cutoff, Pauli-Villars and dimensional regularization that make divergent loop integrals finite.
+        prerequisites: [quantum-field-theory/quantum-electrodynamics/one-loop-qed-corrections]
+      - id: quantum-field-theory/renormalization/counterterms
+        title: Counterterms
+        summary: Terms added to the Lagrangian to cancel divergences and absorb them into the redefinition of parameters.
+        prerequisites: [quantum-field-theory/renormalization/regularization]
+      - id: quantum-field-theory/renormalization/renormalizability
+        title: Renormalizability
+        summary: Criterion, based on power counting, for when a theory needs only a finite number of counterterms.
+        prerequisites: [quantum-field-theory/renormalization/counterterms]
+      - id: quantum-field-theory/renormalization/renormalization-group
+        title: Renormalization group
+        summary: Description of how couplings change with the energy scale, as a flow in theory space.
+        prerequisites: [quantum-field-theory/renormalization/renormalizability]
+      - id: quantum-field-theory/renormalization/beta-functions
+        title: Beta functions
+        summary: Functions giving the rate of change of couplings with scale, determining their running.
+        prerequisites: [quantum-field-theory/renormalization/renormalization-group]
+      - id: quantum-field-theory/renormalization/asymptotic-freedom
+        title: Asymptotic freedom
+        summary: Property of some gauge theories whose coupling weakens at high energy, because the beta function is negative.
+        prerequisites: [quantum-field-theory/renormalization/beta-functions]
+  - id: quantum-field-theory/non-abelian-gauge-theories
+    title: Non-abelian gauge theories
+    from: QFT.06
+    pages:
+      - id: quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory
+        title: Yang-Mills theory
+        summary: Gauge theory with a non-commuting symmetry group, whose gauge fields interact with each other.
+        prerequisites: [quantum-field-theory/quantum-electrodynamics/tree-level-qed-processes]
+      - id: quantum-field-theory/non-abelian-gauge-theories/faddeev-popov-ghosts
+        title: Faddeev-Popov ghosts
+        summary: Unphysical fields introduced when fixing the gauge in the path integral to restore unitarity and gauge independence.
+        prerequisites: [quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory, quantum-field-theory/functional-integral/grassmann-variables]
+      - id: quantum-field-theory/non-abelian-gauge-theories/brst-symmetry
+        title: BRST symmetry
+        summary: Global fermionic symmetry of the gauge-fixed action that encodes gauge invariance and defines physical states.
+        prerequisites: [quantum-field-theory/non-abelian-gauge-theories/faddeev-popov-ghosts]
+  - id: quantum-field-theory/quantum-chromodynamics
+    title: Quantum chromodynamics
+    from: QFT.07
+    pages:
+      - id: quantum-field-theory/quantum-chromodynamics/perturbative-qcd
+        title: Perturbative QCD
+        summary: Calculation of strong interaction processes at high energies, where the coupling is small.
+        prerequisites: [quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory, quantum-field-theory/renormalization/asymptotic-freedom]
+      - id: quantum-field-theory/quantum-chromodynamics/factorization-theorems
+        title: Factorization theorems
+        summary: Separation of a hadronic cross section into a calculable short-distance part and universal parton distributions.
+        prerequisites: [quantum-field-theory/quantum-chromodynamics/perturbative-qcd]
+      - id: quantum-field-theory/quantum-chromodynamics/lattice-qcd
+        title: Lattice QCD
+        summary: Non-perturbative formulation of QCD on a discrete spacetime grid, evaluated numerically.
+        prerequisites: [quantum-field-theory/functional-integral/generating-functional, quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory]
+      - id: quantum-field-theory/quantum-chromodynamics/chiral-symmetry
+        title: Chiral symmetry
+        summary: Approximate symmetry of massless quarks that is spontaneously broken in QCD, giving light pions.
+        prerequisites: [quantum-field-theory/quantum-chromodynamics/perturbative-qcd]
+  - id: quantum-field-theory/electroweak-theory
+    title: Electroweak theory
+    from: QFT.08
+    pages:
+      - id: quantum-field-theory/electroweak-theory/spontaneous-symmetry-breaking
+        title: Spontaneous symmetry breaking
+        summary: Situation where the vacuum does not share the symmetry of the Lagrangian.
+        prerequisites: [quantum-field-theory/functional-integral/effective-action]
+      - id: quantum-field-theory/electroweak-theory/goldstone-theorem
+        title: Goldstone theorem
+        summary: Each spontaneously broken continuous global symmetry produces a massless boson.
+        prerequisites: [quantum-field-theory/electroweak-theory/spontaneous-symmetry-breaking]
+      - id: quantum-field-theory/electroweak-theory/higgs-mechanism
+        title: Higgs mechanism
+        summary: Breaking of a gauge symmetry in which gauge bosons acquire mass by absorbing Goldstone modes.
+        prerequisites: [quantum-field-theory/electroweak-theory/goldstone-theorem, quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory]
+      - id: quantum-field-theory/electroweak-theory/electroweak-renormalization
+        title: Electroweak renormalization
+        summary: Renormalization of the Glashow-Weinberg-Salam theory and its relations among masses and couplings.
+        prerequisites: [quantum-field-theory/electroweak-theory/higgs-mechanism, quantum-field-theory/renormalization/renormalizability]
+  - id: quantum-field-theory/symmetries-and-anomalies
+    title: Symmetries and anomalies
+    from: QFT.09
+    pages:
+      - id: quantum-field-theory/symmetries-and-anomalies/chiral-anomalies
+        title: Chiral anomalies
+        summary: Classical symmetries that fail at the quantum level, such as axial current conservation in the presence of gauge fields.
+        prerequisites: [quantum-field-theory/quantum-chromodynamics/chiral-symmetry, quantum-field-theory/functional-integral/grassmann-variables]
+      - id: quantum-field-theory/symmetries-and-anomalies/effective-field-theories
+        title: Effective field theories
+        summary: Low-energy descriptions that keep only the relevant degrees of freedom, with higher-order terms suppressed by a heavy scale.
+        prerequisites: [quantum-field-theory/renormalization/renormalization-group]
+      - id: quantum-field-theory/symmetries-and-anomalies/chiral-lagrangians
+        title: Chiral Lagrangians
+        summary: Effective theory of pions and other Goldstone bosons of chiral symmetry breaking, organized by momentum expansion.
+        prerequisites: [quantum-field-theory/symmetries-and-anomalies/effective-field-theories, quantum-field-theory/quantum-chromodynamics/chiral-symmetry]
+  - id: quantum-field-theory/non-perturbative-solutions
+    title: Non-perturbative solutions
+    from: QFT.10
+    pages:
+      - id: quantum-field-theory/non-perturbative-solutions/solitons
+        title: Solitons
+        summary: Stable, localized field configurations with finite energy, such as the kink, arising from nonlinear field equations.
+        prerequisites: [quantum-field-theory/canonical-quantization/free-scalar-field]
+      - id: quantum-field-theory/non-perturbative-solutions/instantons
+        title: Instantons
+        summary: Solutions of the Euclidean field equations that describe tunneling between vacua.
+        prerequisites: [quantum-field-theory/non-perturbative-solutions/solitons, quantum-field-theory/functional-integral/generating-functional]
+      - id: quantum-field-theory/non-perturbative-solutions/magnetic-monopoles
+        title: Magnetic monopoles
+        summary: Topological solitons of gauge theories carrying magnetic charge, such as the 't Hooft-Polyakov monopole.
+        prerequisites: [quantum-field-theory/non-perturbative-solutions/solitons, quantum-field-theory/electroweak-theory/higgs-mechanism]
+  - id: quantum-field-theory/finite-temperature-and-statistical-qft
+    title: Finite temperature and statistical QFT
+    from: QFT.11
+    pages:
+      - id: quantum-field-theory/finite-temperature-and-statistical-qft/matsubara-formalism
+        title: Matsubara formalism
+        summary: Imaginary-time method to compute thermal field theory by compactifying Euclidean time with discrete frequencies.
+        prerequisites: [quantum-field-theory/functional-integral/generating-functional]
+      - id: quantum-field-theory/finite-temperature-and-statistical-qft/qft-in-condensed-matter
+        title: QFT in condensed matter
+        summary: Use of field-theoretic methods such as Green's functions and effective actions for many-body systems.
+        prerequisites: [quantum-field-theory/finite-temperature-and-statistical-qft/matsubara-formalism]
+  - id: quantum-field-theory/frontiers
+    title: Frontiers
+    from: QFT.12
+    pages:
+      - id: quantum-field-theory/frontiers/conformal-field-theory
+        title: Conformal field theory
+        summary: Field theory invariant under conformal transformations, with correlation functions fixed by scaling dimensions.
+        prerequisites: [quantum-field-theory/renormalization/renormalization-group]
+      - id: quantum-field-theory/frontiers/supersymmetry
+        title: Supersymmetry
+        summary: Symmetry relating bosons and fermions, which constrains and improves the behavior of quantum field theories.
+        prerequisites: [quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory]
+      - id: quantum-field-theory/frontiers/string-theory
+        title: String theory
+        summary: Theory in which fundamental objects are one-dimensional strings, with particles as vibrational modes and gravity included.
+        prerequisites: [quantum-field-theory/frontiers/conformal-field-theory]
+      - id: quantum-field-theory/frontiers/ads-cft-correspondence
+        title: AdS/CFT correspondence
+        summary: Duality between a gravitational theory in anti-de Sitter space and a conformal field theory on its boundary.
+        prerequisites: [quantum-field-theory/frontiers/conformal-field-theory, quantum-field-theory/frontiers/string-theory]
+      - id: quantum-field-theory/frontiers/loop-quantum-gravity
+        title: Loop quantum gravity
+        summary: Non-perturbative approach to quantum gravity in which space is made of discrete quanta described by spin networks.
+        prerequisites: [quantum-field-theory/non-abelian-gauge-theories/yang-mills-theory]

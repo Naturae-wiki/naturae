@@ -1,0 +1,51 @@
+area: history-and-philosophy-of-physics
+title: "History and philosophy of physics"
+sections:
+  - id: history-and-philosophy-of-physics/history-of-physics
+    title: "History of physics"
+    from: STO.01
+    pages:
+      - id: history-and-philosophy-of-physics/history-of-physics/ancient-and-medieval-physics
+        title: "Ancient and medieval physics"
+        summary: "Natural philosophy from Aristotle through Archimedes to the medieval impetus and Islamic and Latin traditions."
+        prerequisites: []
+      - id: history-and-philosophy-of-physics/history-of-physics/scientific-revolution
+        title: "Scientific revolution"
+        summary: "The 16th and 17th century transformation of physics by Copernicus, Galileo, Kepler and Newton."
+        prerequisites: [history-and-philosophy-of-physics/history-of-physics/ancient-and-medieval-physics]
+      - id: history-and-philosophy-of-physics/history-of-physics/nineteenth-century-classical-physics
+        title: "Nineteenth-century classical physics"
+        summary: "The consolidation of thermodynamics, electromagnetism and optics, and the cracks that preceded modern physics."
+        prerequisites: [history-and-philosophy-of-physics/history-of-physics/scientific-revolution]
+      - id: history-and-philosophy-of-physics/history-of-physics/birth-of-modern-physics
+        title: "Birth of modern physics"
+        summary: "Relativity, quantum theory and atomic structure emerging between 1895 and 1930."
+        prerequisites: [history-and-philosophy-of-physics/history-of-physics/nineteenth-century-classical-physics]
+      - id: history-and-philosophy-of-physics/history-of-physics/twentieth-century-physics
+        title: "Twentieth-century physics"
+        summary: "Nuclear and particle physics, quantum field theory, condensed matter and cosmology from 1930 onward."
+        prerequisites: [history-and-philosophy-of-physics/history-of-physics/birth-of-modern-physics]
+      - id: history-and-philosophy-of-physics/history-of-physics/italian-physics-history
+        title: "History of Italian physics"
+        summary: "Contributions from Galileo and Volta to Fermi and the Via Panisperna group."
+        prerequisites: [history-and-philosophy-of-physics/history-of-physics/scientific-revolution]
+  - id: history-and-philosophy-of-physics/philosophy-of-physics
+    title: "Philosophy of physics"
+    from: STO.01
+    pages:
+      - id: history-and-philosophy-of-physics/philosophy-of-physics/popper-and-falsifiability
+        title: "Popper and falsifiability"
+        summary: "Karl Popper's view that scientific theories are distinguished by being open to empirical refutation."
+        prerequisites: []
+      - id: history-and-philosophy-of-physics/philosophy-of-physics/kuhn-and-scientific-revolutions
+        title: "Kuhn and scientific revolutions"
+        summary: "Thomas Kuhn's account of normal science, paradigms and paradigm shifts."
+        prerequisites: [history-and-philosophy-of-physics/philosophy-of-physics/popper-and-falsifiability]
+      - id: history-and-philosophy-of-physics/philosophy-of-physics/philosophy-of-spacetime
+        title: "Philosophy of spacetime"
+        summary: "Debates over absolute versus relational space and time, and the nature of spacetime in relativity."
+        prerequisites: []
+      - id: history-and-philosophy-of-physics/philosophy-of-physics/philosophy-of-quantum-mechanics
+        title: "Philosophy of quantum mechanics"
+        summary: "Interpretational questions on measurement, reality and locality, from Copenhagen to many-worlds."
+        prerequisites: []

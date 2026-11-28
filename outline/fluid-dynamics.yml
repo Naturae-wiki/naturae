@@ -1,0 +1,207 @@
+area: fluid-dynamics
+title: Fluid dynamics
+sections:
+- id: fluid-dynamics/fluid-statics
+  title: Fluid statics
+  from: FLU.01
+  pages:
+  - id: fluid-dynamics/fluid-statics/pressure
+    title: Pressure
+    summary: The normal force per unit area exerted by a fluid, acting equally in all directions at a point.
+    prerequisites: []
+  - id: fluid-dynamics/fluid-statics/hydrostatic-pressure
+    title: Hydrostatic pressure and Stevin's law
+    summary: In a fluid at rest, pressure increases linearly with depth in proportion to density and gravity.
+    prerequisites:
+    - fluid-dynamics/fluid-statics/pressure
+  - id: fluid-dynamics/fluid-statics/buoyancy
+    title: Archimedes' principle and buoyancy
+    summary: A body immersed in a fluid feels an upward force equal to the weight of the fluid it displaces.
+    prerequisites:
+    - fluid-dynamics/fluid-statics/hydrostatic-pressure
+  - id: fluid-dynamics/fluid-statics/surface-tension
+    title: Surface tension
+    summary: The energy per unit area of a fluid interface, which makes surfaces behave like stretched membranes.
+    prerequisites:
+    - fluid-dynamics/fluid-statics/pressure
+  - id: fluid-dynamics/fluid-statics/capillarity
+    title: Capillarity
+    summary: The rise or fall of a liquid in narrow tubes due to surface tension and wetting.
+    prerequisites:
+    - fluid-dynamics/fluid-statics/surface-tension
+    - fluid-dynamics/fluid-statics/hydrostatic-pressure
+- id: fluid-dynamics/ideal-fluids
+  title: Ideal fluids
+  from: FLU.02
+  pages:
+  - id: fluid-dynamics/ideal-fluids/continuity-equation
+    title: Continuity equation
+    summary: The local statement of mass conservation in a flowing fluid, linking density change to the flux of mass.
+    prerequisites:
+    - fluid-dynamics/fluid-statics/pressure
+  - id: fluid-dynamics/ideal-fluids/euler-equation
+    title: Euler equation
+    summary: The equation of motion of an inviscid fluid, Newton's second law applied to a fluid element.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/continuity-equation
+    - fluid-dynamics/fluid-statics/hydrostatic-pressure
+  - id: fluid-dynamics/ideal-fluids/bernoullis-principle
+    title: Bernoulli's principle
+    summary: Along a streamline of steady ideal flow, pressure, kinetic energy and potential energy per unit volume sum to a constant.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/euler-equation
+  - id: fluid-dynamics/ideal-fluids/potential-flow
+    title: Potential flow
+    summary: Irrotational, incompressible flow described by a velocity potential satisfying Laplace's equation.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/euler-equation
+  - id: fluid-dynamics/ideal-fluids/vorticity
+    title: Vorticity
+    summary: The curl of the velocity field, measuring the local rotation of fluid elements.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/euler-equation
+  - id: fluid-dynamics/ideal-fluids/kelvin-and-helmholtz-theorems
+    title: Kelvin's and Helmholtz's theorems
+    summary: In an ideal fluid, circulation around a material loop is conserved and vortex lines move with the fluid.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/vorticity
+  - id: fluid-dynamics/ideal-fluids/gravity-waves
+    title: Surface gravity waves
+    summary: Waves on a fluid surface restored by gravity, with a dispersion relation depending on depth.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/potential-flow
+  - id: fluid-dynamics/ideal-fluids/sound-waves
+    title: Sound waves
+    summary: Longitudinal pressure waves propagating through a compressible fluid at the speed of sound.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/euler-equation
+- id: fluid-dynamics/viscous-fluids
+  title: Viscous fluids
+  from: FLU.03
+  pages:
+  - id: fluid-dynamics/viscous-fluids/navier-stokes-equations
+    title: Navier-Stokes equations
+    summary: The equations of motion of a viscous fluid, adding viscous stress to the Euler equation.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/euler-equation
+  - id: fluid-dynamics/viscous-fluids/reynolds-number
+    title: Reynolds number
+    summary: The dimensionless ratio of inertial to viscous forces that governs the character of a flow.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/viscous-fluids/poiseuille-and-couette-flow
+    title: Poiseuille and Couette flow
+    summary: Exact steady viscous flows in a pipe driven by a pressure gradient and between plates in relative motion.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/viscous-fluids/stokes-flow
+    title: Stokes flow
+    summary: Creeping viscous flow at low Reynolds number, including the drag on a sphere.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/reynolds-number
+  - id: fluid-dynamics/viscous-fluids/boundary-layer
+    title: Boundary layer
+    summary: The thin region near a solid surface where viscosity changes the flow from rest to the free stream.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/reynolds-number
+  - id: fluid-dynamics/viscous-fluids/lift-and-drag
+    title: Lift and drag
+    summary: The force components perpendicular and parallel to the flow acting on a body moving through a fluid.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/boundary-layer
+    - fluid-dynamics/ideal-fluids/bernoullis-principle
+- id: fluid-dynamics/instabilities-and-turbulence
+  title: Instabilities and turbulence
+  from: FLU.04
+  pages:
+  - id: fluid-dynamics/instabilities-and-turbulence/rayleigh-benard-convection
+    title: Rayleigh-Benard convection
+    summary: Convective rolls that appear in a fluid layer heated from below beyond a critical temperature difference.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/instabilities-and-turbulence/kelvin-helmholtz-instability
+    title: Kelvin-Helmholtz instability
+    summary: The growth of waves at the interface between fluid layers in relative shear motion.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/vorticity
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/instabilities-and-turbulence/rayleigh-taylor-instability
+    title: Rayleigh-Taylor instability
+    summary: A dense fluid above a lighter one becomes unstable and forms interpenetrating plumes.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/instabilities-and-turbulence/transition-to-turbulence
+    title: Transition to turbulence
+    summary: The routes by which a laminar flow becomes irregular and chaotic as the Reynolds number grows.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/reynolds-number
+  - id: fluid-dynamics/instabilities-and-turbulence/kolmogorov-cascade
+    title: Kolmogorov cascade
+    summary: Turbulent energy transferred from large to small scales, giving the universal five-thirds spectrum.
+    prerequisites:
+    - fluid-dynamics/instabilities-and-turbulence/transition-to-turbulence
+  - id: fluid-dynamics/instabilities-and-turbulence/turbulence-modeling
+    title: Turbulence modeling
+    summary: Closure approaches such as Reynolds averaging and large-eddy simulation for predicting turbulent flows.
+    prerequisites:
+    - fluid-dynamics/instabilities-and-turbulence/kolmogorov-cascade
+- id: fluid-dynamics/compressible-flow
+  title: Compressible flow
+  from: FLU.05
+  pages:
+  - id: fluid-dynamics/compressible-flow/shock-waves
+    title: Shock waves
+    summary: Thin surfaces across which pressure, density and velocity of a flow jump almost discontinuously.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/sound-waves
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/compressible-flow/rankine-hugoniot-relations
+    title: Rankine-Hugoniot relations
+    summary: Conservation laws across a shock that connect the states of the fluid on its two sides.
+    prerequisites:
+    - fluid-dynamics/compressible-flow/shock-waves
+  - id: fluid-dynamics/compressible-flow/supersonic-flow
+    title: Supersonic flow
+    summary: Flow faster than sound, with Mach number above one, Mach cones and nozzle behaviour.
+    prerequisites:
+    - fluid-dynamics/compressible-flow/rankine-hugoniot-relations
+- id: fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics
+  title: Geophysical and astrophysical fluid dynamics
+  from: FLU.06
+  pages:
+  - id: fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/coriolis-effect
+    title: Coriolis effect
+    summary: The deflection of moving fluid in a rotating frame, central to atmospheric and ocean dynamics.
+    prerequisites:
+    - fluid-dynamics/ideal-fluids/euler-equation
+  - id: fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/rotating-flows
+    title: Rotating flows
+    summary: Fluid motion in a rotating frame, with Rossby number, Taylor-Proudman rigidity and inertial waves.
+    prerequisites:
+    - fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/coriolis-effect
+  - id: fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/stratification
+    title: Stratification
+    summary: Vertical variation of fluid density, giving buoyancy oscillations and internal gravity waves.
+    prerequisites:
+    - fluid-dynamics/fluid-statics/hydrostatic-pressure
+    - fluid-dynamics/ideal-fluids/euler-equation
+  - id: fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/geostrophic-balance
+    title: Geostrophic balance
+    summary: The balance between the Coriolis force and the pressure gradient that governs large-scale atmospheric and ocean flows.
+    prerequisites:
+    - fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/coriolis-effect
+    - fluid-dynamics/geophysical-and-astrophysical-fluid-dynamics/rotating-flows
+- id: fluid-dynamics/complex-fluids-and-microfluidics
+  title: Complex fluids and microfluidics
+  from: FLU.07
+  pages:
+  - id: fluid-dynamics/complex-fluids-and-microfluidics/non-newtonian-fluids
+    title: Non-Newtonian fluids
+    summary: Fluids whose viscosity depends on the rate of deformation or its history, such as polymer solutions and suspensions.
+    prerequisites:
+    - fluid-dynamics/viscous-fluids/navier-stokes-equations
+  - id: fluid-dynamics/complex-fluids-and-microfluidics/rheology
+    title: Rheology
+    summary: The study of deformation and flow of matter, with constitutive models for viscoelastic and yield-stress materials.
+    prerequisites:
+    - fluid-dynamics/complex-fluids-and-microfluidics/non-newtonian-fluids

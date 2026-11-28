@@ -1,0 +1,234 @@
+area: astrophysics
+title: Astrophysics
+sections:
+- id: astrophysics/observational-foundations
+  title: Observational foundations
+  from: AST.01
+  pages:
+  - id: astrophysics/observational-foundations/celestial-coordinates
+    title: Celestial coordinates
+    summary: Coordinate systems on the celestial sphere, such as equatorial and galactic coordinates, used to locate
+      objects in the sky.
+    prerequisites: []
+  - id: astrophysics/observational-foundations/magnitudes
+    title: Magnitudes
+    summary: The logarithmic scale of apparent and absolute brightness used in astronomy, including color indices.
+    prerequisites:
+    - astrophysics/observational-foundations/celestial-coordinates
+  - id: astrophysics/observational-foundations/astronomical-distances
+    title: Astronomical distances
+    summary: The distance ladder from parallax to standard candles, used to measure distances from the solar system
+      to remote galaxies.
+    prerequisites:
+    - astrophysics/observational-foundations/magnitudes
+  - id: astrophysics/observational-foundations/astronomical-spectroscopy
+    title: Astronomical spectroscopy
+    summary: Dispersing light into spectra to infer composition, temperature, density and radial velocity of celestial
+      sources.
+    prerequisites:
+    - astrophysics/observational-foundations/magnitudes
+  - id: astrophysics/observational-foundations/telescopes-and-multi-messenger-astronomy
+    title: Telescopes and multi-messenger astronomy
+    summary: Telescope optics and detectors across the electromagnetic spectrum, combined with neutrinos, cosmic
+      rays and gravitational waves.
+    prerequisites:
+    - astrophysics/observational-foundations/astronomical-spectroscopy
+- id: astrophysics/radiative-processes
+  title: Radiative processes
+  from: AST.02
+  pages:
+  - id: astrophysics/radiative-processes/radiative-transfer
+    title: Radiative transfer
+    summary: The equation describing how radiation intensity changes through emission, absorption and scattering
+      in a medium.
+    prerequisites: []
+  - id: astrophysics/radiative-processes/blackbody-radiation-in-astrophysics
+    title: Blackbody radiation in astrophysics
+    summary: Thermal emission of stars and other bodies, characterized by the Planck law and effective temperature.
+    prerequisites:
+    - astrophysics/radiative-processes/radiative-transfer
+  - id: astrophysics/radiative-processes/thermal-bremsstrahlung
+    title: Thermal bremsstrahlung
+    summary: Radiation emitted by free charges accelerated in the Coulomb field of other charges, as in hot ionized
+      gas.
+    prerequisites:
+    - astrophysics/radiative-processes/radiative-transfer
+  - id: astrophysics/radiative-processes/astrophysical-synchrotron-emission
+    title: Synchrotron emission in astrophysics
+    summary: Radiation from relativistic electrons spiraling in a magnetic field, with a characteristic power-law
+      spectrum and polarization.
+    prerequisites:
+    - astrophysics/radiative-processes/radiative-transfer
+  - id: astrophysics/radiative-processes/inverse-compton-scattering
+    title: Inverse Compton scattering
+    summary: Upscattering of low-energy photons to high energies by relativistic electrons.
+    prerequisites:
+    - astrophysics/radiative-processes/astrophysical-synchrotron-emission
+- id: astrophysics/stars
+  title: Stars
+  from: AST.03
+  pages:
+  - id: astrophysics/stars/stellar-structure
+    title: Stellar structure
+    summary: The overall picture of a star as a self-gravitating gaseous sphere in which gravity is balanced by
+      pressure.
+    prerequisites: []
+  - id: astrophysics/stars/stellar-equilibrium-equations
+    title: Stellar equilibrium equations
+    summary: The coupled equations of hydrostatic equilibrium, mass conservation, energy generation and energy transport
+      that determine stellar interiors.
+    prerequisites:
+    - astrophysics/stars/stellar-structure
+  - id: astrophysics/stars/stellar-nucleosynthesis
+    title: Stellar nucleosynthesis
+    summary: Nuclear fusion chains in stars, from hydrogen burning to heavier elements, that power stars and build
+      the elements.
+    prerequisites:
+    - astrophysics/stars/stellar-equilibrium-equations
+  - id: astrophysics/stars/stellar-atmospheres
+    title: Stellar atmospheres
+    summary: The outer layers of a star where radiation escapes, shaping its observed spectrum and absorption lines.
+    prerequisites:
+    - astrophysics/stars/stellar-structure
+  - id: astrophysics/stars/hertzsprung-russell-diagram
+    title: Hertzsprung-Russell diagram
+    summary: The plot of stellar luminosity against temperature that organizes stars into main sequence, giants
+      and white dwarfs.
+    prerequisites:
+    - astrophysics/stars/stellar-atmospheres
+  - id: astrophysics/stars/stellar-evolution
+    title: Stellar evolution
+    summary: The life cycle of stars from formation through main sequence and giant phases to their final remnants,
+      depending on mass.
+    prerequisites:
+    - astrophysics/stars/stellar-nucleosynthesis
+    - astrophysics/stars/hertzsprung-russell-diagram
+- id: astrophysics/compact-objects
+  title: Compact objects
+  from: AST.04
+  pages:
+  - id: astrophysics/compact-objects/white-dwarfs
+    title: White dwarfs
+    summary: Stellar remnants supported by electron degeneracy pressure, with a maximum mass given by the Chandrasekhar
+      limit.
+    prerequisites: []
+  - id: astrophysics/compact-objects/neutron-stars
+    title: Neutron stars
+    summary: Ultra-dense stellar remnants supported by neutron degeneracy pressure and nuclear forces.
+    prerequisites:
+    - astrophysics/compact-objects/white-dwarfs
+  - id: astrophysics/compact-objects/pulsars
+    title: Pulsars
+    summary: Rapidly rotating magnetized neutron stars that emit beams of radiation observed as periodic pulses.
+    prerequisites:
+    - astrophysics/compact-objects/neutron-stars
+  - id: astrophysics/compact-objects/astrophysical-black-holes
+    title: Astrophysical black holes
+    summary: Regions of spacetime from which nothing escapes, formed by the collapse of massive stars or by mergers.
+    prerequisites:
+    - astrophysics/compact-objects/neutron-stars
+  - id: astrophysics/compact-objects/accretion
+    title: Accretion
+    summary: Infall of matter onto a compact object, often through a disk, releasing gravitational energy as radiation.
+    prerequisites:
+    - astrophysics/compact-objects/astrophysical-black-holes
+- id: astrophysics/interstellar-medium-and-star-formation
+  title: Interstellar medium and star formation
+  from: AST.05
+  pages:
+  - id: astrophysics/interstellar-medium-and-star-formation/interstellar-medium-phases
+    title: Phases of the interstellar medium
+    summary: The coexisting cold, warm and hot gas phases and dust that fill the space between stars.
+    prerequisites: []
+  - id: astrophysics/interstellar-medium-and-star-formation/hii-regions
+    title: HII regions
+    summary: Clouds of ionized hydrogen surrounding hot young stars, shaped by photoionization and recombination.
+    prerequisites:
+    - astrophysics/interstellar-medium-and-star-formation/interstellar-medium-phases
+  - id: astrophysics/interstellar-medium-and-star-formation/interstellar-dust-and-extinction
+    title: Interstellar dust and extinction
+    summary: Small solid grains that absorb, scatter and re-emit starlight, reddening and dimming distant objects.
+    prerequisites:
+    - astrophysics/interstellar-medium-and-star-formation/interstellar-medium-phases
+  - id: astrophysics/interstellar-medium-and-star-formation/molecular-clouds
+    title: Molecular clouds
+    summary: Cold dense clouds of molecular gas that are the birthplaces of stars.
+    prerequisites:
+    - astrophysics/interstellar-medium-and-star-formation/interstellar-medium-phases
+  - id: astrophysics/interstellar-medium-and-star-formation/jeans-instability
+    title: Jeans instability
+    summary: The criterion for gravitational collapse of a gas cloud when self-gravity overcomes thermal pressure.
+    prerequisites:
+    - astrophysics/interstellar-medium-and-star-formation/molecular-clouds
+  - id: astrophysics/interstellar-medium-and-star-formation/star-formation
+    title: Star formation
+    summary: The collapse and fragmentation of molecular cloud cores into protostars and the resulting stellar mass
+      distribution.
+    prerequisites:
+    - astrophysics/interstellar-medium-and-star-formation/jeans-instability
+- id: astrophysics/galaxies
+  title: Galaxies
+  from: AST.06
+  pages:
+  - id: astrophysics/galaxies/milky-way
+    title: The Milky Way
+    summary: Structure of our Galaxy, with its disk, bulge, halo and spiral arms, and our position within it.
+    prerequisites: []
+  - id: astrophysics/galaxies/galactic-dynamics
+    title: Galactic dynamics
+    summary: Orbits and collisionless dynamics of stars in galactic gravitational potentials.
+    prerequisites:
+    - astrophysics/galaxies/milky-way
+  - id: astrophysics/galaxies/galaxy-rotation-curves
+    title: Galaxy rotation curves
+    summary: The profile of orbital speed versus radius in galaxies, whose flatness points to unseen matter.
+    prerequisites:
+    - astrophysics/galaxies/galactic-dynamics
+  - id: astrophysics/galaxies/active-galactic-nuclei
+    title: Active galactic nuclei
+    summary: Compact galactic centers powered by accretion onto supermassive black holes, including quasars and
+      blazars.
+    prerequisites:
+    - astrophysics/galaxies/galactic-dynamics
+- id: astrophysics/planetary-systems-and-exoplanets
+  title: Planetary systems and exoplanets
+  from: AST.07
+  pages:
+  - id: astrophysics/planetary-systems-and-exoplanets/planet-formation
+    title: Planet formation
+    summary: How planets build up from protoplanetary disks through dust growth, planetesimals and core accretion.
+    prerequisites: []
+  - id: astrophysics/planetary-systems-and-exoplanets/solar-system-dynamics
+    title: Solar system dynamics
+    summary: Orbital mechanics, resonances and long-term stability of planets, moons and small bodies.
+    prerequisites:
+    - astrophysics/planetary-systems-and-exoplanets/planet-formation
+  - id: astrophysics/planetary-systems-and-exoplanets/exoplanet-detection-methods
+    title: Exoplanet detection methods
+    summary: Radial velocity, transit, microlensing and direct imaging techniques used to find planets around other
+      stars.
+    prerequisites:
+    - astrophysics/planetary-systems-and-exoplanets/planet-formation
+  - id: astrophysics/planetary-systems-and-exoplanets/exoplanet-atmospheres-and-habitability
+    title: Exoplanet atmospheres and habitability
+    summary: Characterization of exoplanet atmospheres and the conditions allowing liquid water on a planetary surface.
+    prerequisites:
+    - astrophysics/planetary-systems-and-exoplanets/exoplanet-detection-methods
+- id: astrophysics/high-energy-astrophysics
+  title: High-energy astrophysics and astroparticles
+  from: AST.08
+  pages:
+  - id: astrophysics/high-energy-astrophysics/cosmic-rays
+    title: Cosmic rays
+    summary: High-energy charged particles arriving from space, with their energy spectrum, composition and acceleration
+      mechanisms.
+    prerequisites: []
+  - id: astrophysics/high-energy-astrophysics/astrophysical-neutrinos
+    title: Astrophysical neutrinos
+    summary: Neutrinos produced in the Sun, supernovae and distant sources, serving as probes of dense and energetic
+      environments.
+    prerequisites: []
+  - id: astrophysics/high-energy-astrophysics/gamma-ray-bursts
+    title: Gamma-ray bursts
+    summary: Brief, extremely energetic flashes of gamma rays from stellar collapse or compact object mergers.
+    prerequisites: []

@@ -1,0 +1,597 @@
+area: quantum-mechanics
+title: Quantum mechanics
+sections:
+- id: quantum-mechanics/origins
+  title: Origins of quantum theory
+  from: QM.01
+  pages:
+  - id: quantum-mechanics/origins/photoelectric-effect
+    title: Photoelectric effect
+    summary: Emission of electrons from a metal under light, with energy set by frequency rather than intensity,
+      showing light comes in quanta.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/blackbody-radiation
+  - id: quantum-mechanics/origins/compton-scattering
+    title: Compton scattering
+    summary: Scattering of an X-ray photon off a free electron, with a wavelength shift that demonstrates photon
+      momentum.
+    prerequisites:
+    - quantum-mechanics/origins/photoelectric-effect
+  - id: quantum-mechanics/origins/bohr-model
+    title: Bohr model
+    summary: Early model of hydrogen with quantized circular orbits and emission lines from jumps between energy
+      levels.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/blackbody-radiation
+  - id: quantum-mechanics/origins/de-broglie-hypothesis
+    title: De Broglie hypothesis
+    summary: The proposal that matter has an associated wavelength inversely proportional to its momentum.
+    prerequisites:
+    - quantum-mechanics/origins/bohr-model
+  - id: quantum-mechanics/origins/davisson-germer-experiment
+    title: Davisson-Germer experiment
+    summary: Electron diffraction from a nickel crystal, the first direct confirmation of the wave nature of matter.
+    prerequisites:
+    - quantum-mechanics/origins/de-broglie-hypothesis
+  - id: quantum-mechanics/origins/stern-gerlach-experiment
+    title: Stern-Gerlach experiment
+    summary: Deflection of a beam of atoms in an inhomogeneous magnetic field into discrete spots, revealing quantized
+      spin.
+    prerequisites:
+    - quantum-mechanics/origins/bohr-model
+- id: quantum-mechanics/postulates-and-formalism
+  title: Postulates and formalism
+  from: QM.02
+  pages:
+  - id: quantum-mechanics/postulates-and-formalism/dirac-notation
+    title: Dirac notation
+    summary: Bra-ket notation for quantum states and linear operators on a Hilbert space.
+    prerequisites: []
+  - id: quantum-mechanics/postulates-and-formalism/postulates-of-quantum-mechanics
+    title: Postulates of quantum mechanics
+    summary: The rules linking states, observables, measurement outcomes, probabilities and time evolution.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/dirac-notation
+  - id: quantum-mechanics/postulates-and-formalism/observables-and-operators
+    title: Observables and operators
+    summary: Hermitian operators representing measurable quantities, whose eigenvalues are the possible measurement
+      results.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/dirac-notation
+  - id: quantum-mechanics/postulates-and-formalism/quantum-measurement
+    title: Quantum measurement
+    summary: Projective measurement, Born rule probabilities and the state update after an outcome is obtained.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/observables-and-operators
+  - id: quantum-mechanics/postulates-and-formalism/commutators
+    title: Commutators
+    summary: The operator difference AB minus BA, which determines whether two observables can be measured together.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/observables-and-operators
+  - id: quantum-mechanics/postulates-and-formalism/uncertainty-principle
+    title: Uncertainty principle
+    summary: Lower bound on the product of the spreads of two non-commuting observables, such as position and momentum.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/commutators
+  - id: quantum-mechanics/postulates-and-formalism/position-and-momentum-representations
+    title: Position and momentum representations
+    summary: Descriptions of a state as a wave function in position or momentum space, related by Fourier transform.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/commutators
+  - id: quantum-mechanics/postulates-and-formalism/schrodinger-equation
+    title: Schrodinger equation
+    summary: The equation governing the time evolution of a quantum state, in time-dependent and stationary form.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/position-and-momentum-representations
+  - id: quantum-mechanics/postulates-and-formalism/schrodinger-and-heisenberg-pictures
+    title: Schrodinger and Heisenberg pictures
+    summary: Equivalent descriptions of dynamics that place the time dependence in the states or in the operators.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/postulates-and-formalism/interaction-picture
+    title: Interaction picture
+    summary: Intermediate picture where operators evolve with the free Hamiltonian and states with the perturbation.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-and-heisenberg-pictures
+  - id: quantum-mechanics/postulates-and-formalism/ehrenfest-theorem
+    title: Ehrenfest theorem
+    summary: Equations showing that expectation values of position and momentum follow classical-like laws of motion.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-and-heisenberg-pictures
+- id: quantum-mechanics/one-dimensional-problems
+  title: One-dimensional problems
+  from: QM.03
+  pages:
+  - id: quantum-mechanics/one-dimensional-problems/infinite-square-well
+    title: Infinite square well
+    summary: A particle confined between impenetrable walls, with discrete energies and standing-wave states.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/one-dimensional-problems/finite-square-well
+    title: Finite square well
+    summary: A particle in a well of finite depth, with a finite number of bound states and wave function leaking
+      into the walls.
+    prerequisites:
+    - quantum-mechanics/one-dimensional-problems/infinite-square-well
+  - id: quantum-mechanics/one-dimensional-problems/potential-barrier-and-tunneling
+    title: Potential barrier and tunneling
+    summary: Transmission of a particle through a classically forbidden region, with probability decaying with barrier
+      width.
+    prerequisites:
+    - quantum-mechanics/one-dimensional-problems/finite-square-well
+  - id: quantum-mechanics/one-dimensional-problems/quantum-harmonic-oscillator
+    title: Quantum harmonic oscillator
+    summary: A particle in a quadratic potential, with equally spaced energy levels and Hermite-function eigenstates.
+    prerequisites:
+    - quantum-mechanics/one-dimensional-problems/finite-square-well
+  - id: quantum-mechanics/one-dimensional-problems/ladder-operators
+    title: Ladder operators for the harmonic oscillator
+    summary: Creation and annihilation operators that raise and lower the oscillator energy and solve it algebraically.
+    prerequisites:
+    - quantum-mechanics/one-dimensional-problems/quantum-harmonic-oscillator
+    - quantum-mechanics/postulates-and-formalism/commutators
+  - id: quantum-mechanics/one-dimensional-problems/delta-potential
+    title: Delta potential
+    summary: A point-like attractive or repulsive potential, the simplest model with a single bound state or a discontinuous
+      derivative.
+    prerequisites:
+    - quantum-mechanics/one-dimensional-problems/finite-square-well
+  - id: quantum-mechanics/one-dimensional-problems/periodic-potentials
+    title: Periodic potentials
+    summary: Motion in a lattice of identical wells, giving Bloch states and energy bands separated by gaps.
+    prerequisites:
+    - quantum-mechanics/one-dimensional-problems/potential-barrier-and-tunneling
+- id: quantum-mechanics/angular-momentum
+  title: Angular momentum
+  from: QM.04
+  pages:
+  - id: quantum-mechanics/angular-momentum/angular-momentum-algebra
+    title: Angular momentum algebra
+    summary: Commutation relations of angular momentum operators and the resulting quantized eigenvalues, including
+      half-integers.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/commutators
+  - id: quantum-mechanics/angular-momentum/spin
+    title: Spin
+    summary: Intrinsic angular momentum of a particle with no classical counterpart, such as spin one half for the
+      electron.
+    prerequisites:
+    - quantum-mechanics/angular-momentum/angular-momentum-algebra
+    - quantum-mechanics/origins/stern-gerlach-experiment
+  - id: quantum-mechanics/angular-momentum/pauli-matrices
+    title: Pauli matrices
+    summary: The three two-by-two Hermitian matrices that represent spin one half operators.
+    prerequisites:
+    - quantum-mechanics/angular-momentum/spin
+  - id: quantum-mechanics/angular-momentum/addition-of-angular-momenta
+    title: Addition of angular momenta
+    summary: Combining two angular momenta into total angular momentum states, with allowed values from the triangle
+      rule.
+    prerequisites:
+    - quantum-mechanics/angular-momentum/spin
+  - id: quantum-mechanics/angular-momentum/tensor-operators
+    title: Tensor operators
+    summary: Sets of operators that transform under rotations like the components of spherical tensors.
+    prerequisites:
+    - mathematical-methods/lie-groups-and-lie-algebras/clebsch-gordan-coefficients
+- id: quantum-mechanics/three-dimensional-problems
+  title: Three-dimensional problems
+  from: QM.05
+  pages:
+  - id: quantum-mechanics/three-dimensional-problems/central-potentials
+    title: Central potentials
+    summary: Separation of the Schrodinger equation in spherical coordinates into a radial equation with centrifugal
+      barrier.
+    prerequisites:
+    - mathematical-methods/special-functions/spherical-harmonics
+    - quantum-mechanics/one-dimensional-problems/infinite-square-well
+  - id: quantum-mechanics/three-dimensional-problems/hydrogen-atom
+    title: Hydrogen atom
+    summary: Bound states of an electron in a Coulomb potential, with energy levels set by the principal quantum
+      number.
+    prerequisites:
+    - quantum-mechanics/three-dimensional-problems/central-potentials
+  - id: quantum-mechanics/three-dimensional-problems/charged-particle-in-magnetic-field
+    title: Charged particle in a magnetic field
+    summary: Quantum Hamiltonian with the vector potential, minimal coupling and gauge invariance.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/three-dimensional-problems/landau-levels
+    title: Landau levels
+    summary: Discrete, highly degenerate energy levels of a charged particle in a uniform magnetic field.
+    prerequisites:
+    - quantum-mechanics/three-dimensional-problems/charged-particle-in-magnetic-field
+    - quantum-mechanics/one-dimensional-problems/quantum-harmonic-oscillator
+  - id: quantum-mechanics/three-dimensional-problems/aharonov-bohm-effect
+    title: Aharonov-Bohm effect
+    summary: Phase shift of a charged particle encircling a magnetic flux even where the field itself vanishes.
+    prerequisites:
+    - quantum-mechanics/three-dimensional-problems/charged-particle-in-magnetic-field
+- id: quantum-mechanics/symmetries
+  title: Symmetries
+  from: QM.06
+  pages:
+  - id: quantum-mechanics/symmetries/translations
+    title: Translations
+    summary: Spatial translations generated by the momentum operator and the conservation of momentum.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+    - quantum-mechanics/postulates-and-formalism/commutators
+  - id: quantum-mechanics/symmetries/rotations
+    title: Rotations
+    summary: Rotation operators generated by angular momentum, and how states and operators transform under them.
+    prerequisites:
+    - quantum-mechanics/angular-momentum/angular-momentum-algebra
+    - quantum-mechanics/symmetries/translations
+  - id: quantum-mechanics/symmetries/parity
+    title: Parity
+    summary: Spatial inversion operator, whose eigenvalues plus or minus one classify states and constrain transitions.
+    prerequisites:
+    - quantum-mechanics/symmetries/translations
+  - id: quantum-mechanics/symmetries/time-reversal
+    title: Time reversal
+    summary: Antiunitary operation reversing the direction of motion, with consequences such as Kramers degeneracy.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/symmetries/degeneracy-and-symmetry
+    title: Degeneracy and symmetry
+    summary: How symmetry groups of the Hamiltonian explain degenerate energy levels through irreducible representations.
+    prerequisites:
+    - quantum-mechanics/symmetries/rotations
+  - id: quantum-mechanics/symmetries/hydrogen-so4-symmetry
+    title: Hidden SO(4) symmetry of hydrogen
+    summary: The extra conserved Runge-Lenz vector that explains the accidental degeneracy of hydrogen levels.
+    prerequisites:
+    - quantum-mechanics/three-dimensional-problems/hydrogen-atom
+    - quantum-mechanics/symmetries/degeneracy-and-symmetry
+- id: quantum-mechanics/approximation-methods
+  title: Approximation methods
+  from: QM.07
+  pages:
+  - id: quantum-mechanics/approximation-methods/time-independent-perturbation-theory
+    title: Time-independent perturbation theory
+    summary: Series corrections to energies and states of a Hamiltonian that is a small perturbation of a solvable
+      one.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/approximation-methods/degenerate-perturbation-theory
+    title: Degenerate perturbation theory
+    summary: Perturbative treatment when levels are degenerate, requiring diagonalization of the perturbation within
+      the subspace.
+    prerequisites:
+    - quantum-mechanics/approximation-methods/time-independent-perturbation-theory
+  - id: quantum-mechanics/approximation-methods/variational-method
+    title: Variational method
+    summary: Upper bound on the ground state energy obtained by minimizing the energy over a family of trial states.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/observables-and-operators
+  - id: quantum-mechanics/approximation-methods/time-dependent-perturbation-theory
+    title: Time-dependent perturbation theory
+    summary: Transition amplitudes between states under a time-varying perturbation, computed order by order.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/interaction-picture
+  - id: quantum-mechanics/approximation-methods/fermis-golden-rule
+    title: Fermi's golden rule
+    summary: Transition rate from an initial state to a continuum of final states, proportional to the squared matrix
+      element.
+    prerequisites:
+    - quantum-mechanics/approximation-methods/time-dependent-perturbation-theory
+  - id: quantum-mechanics/approximation-methods/adiabatic-approximation
+    title: Adiabatic approximation
+    summary: For slowly varying Hamiltonians, a system stays in the instantaneous eigenstate of its energy level.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/approximation-methods/sudden-approximation
+    title: Sudden approximation
+    summary: For abrupt changes of the Hamiltonian the state is unchanged at the moment of change and then projected
+      onto new eigenstates.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/approximation-methods/berry-phase
+    title: Berry phase
+    summary: Geometric phase acquired by a state transported adiabatically around a closed loop in parameter space.
+    prerequisites:
+    - quantum-mechanics/approximation-methods/adiabatic-approximation
+- id: quantum-mechanics/scattering
+  title: Scattering
+  from: QM.08
+  pages:
+  - id: quantum-mechanics/scattering/scattering-cross-section
+    title: Scattering cross section
+    summary: Measure of the scattering probability, defined as the ratio of scattered flux per solid angle to incident
+      flux.
+    prerequisites:
+    - quantum-mechanics/three-dimensional-problems/central-potentials
+  - id: quantum-mechanics/scattering/lippmann-schwinger-equation
+    title: Lippmann-Schwinger equation
+    summary: Integral equation for scattering states that includes the outgoing boundary condition.
+    prerequisites:
+    - quantum-mechanics/scattering/scattering-cross-section
+    - quantum-mechanics/postulates-and-formalism/dirac-notation
+  - id: quantum-mechanics/scattering/born-approximation
+    title: Born approximation
+    summary: First-order solution of the scattering problem, with amplitude given by the Fourier transform of the
+      potential.
+    prerequisites:
+    - quantum-mechanics/scattering/lippmann-schwinger-equation
+  - id: quantum-mechanics/scattering/partial-wave-expansion
+    title: Partial wave expansion
+    summary: Decomposition of the scattering wave into angular momentum components for central potentials.
+    prerequisites:
+    - quantum-mechanics/scattering/scattering-cross-section
+    - mathematical-methods/special-functions/spherical-harmonics
+  - id: quantum-mechanics/scattering/phase-shifts
+    title: Phase shifts
+    summary: Phase changes of each partial wave caused by the potential, which determine the cross section.
+    prerequisites:
+    - quantum-mechanics/scattering/partial-wave-expansion
+  - id: quantum-mechanics/scattering/scattering-resonances
+    title: Scattering resonances
+    summary: Sharp peaks in the cross section where the phase shift rises through pi over two, signaling quasi-bound
+      states.
+    prerequisites:
+    - quantum-mechanics/scattering/phase-shifts
+  - id: quantum-mechanics/scattering/s-matrix
+    title: Scattering matrix
+    summary: Unitary operator that maps incoming asymptotic states to outgoing ones and encodes all scattering information.
+    prerequisites:
+    - quantum-mechanics/scattering/phase-shifts
+  - id: quantum-mechanics/scattering/optical-theorem
+    title: Optical theorem
+    summary: Relation between the total cross section and the imaginary part of the forward scattering amplitude,
+      from unitarity.
+    prerequisites:
+    - quantum-mechanics/scattering/s-matrix
+- id: quantum-mechanics/identical-particles
+  title: Identical particles
+  from: QM.09
+  pages:
+  - id: quantum-mechanics/identical-particles/symmetrization-postulate
+    title: Symmetrization postulate
+    summary: States of identical particles are symmetric for bosons and antisymmetric for fermions.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/postulates-of-quantum-mechanics
+  - id: quantum-mechanics/identical-particles/pauli-exclusion-principle
+    title: Pauli exclusion principle
+    summary: No two identical fermions can occupy the same quantum state.
+    prerequisites:
+    - quantum-mechanics/identical-particles/symmetrization-postulate
+  - id: quantum-mechanics/identical-particles/slater-determinants
+    title: Slater determinants
+    summary: Antisymmetrized products of single-particle states used to describe many-fermion systems.
+    prerequisites:
+    - quantum-mechanics/identical-particles/pauli-exclusion-principle
+  - id: quantum-mechanics/identical-particles/second-quantization
+    title: Second quantization
+    summary: Description of many-particle systems with creation and annihilation operators acting on a Fock space.
+    prerequisites:
+    - quantum-mechanics/identical-particles/symmetrization-postulate
+    - quantum-mechanics/one-dimensional-problems/ladder-operators
+- id: quantum-mechanics/path-integral
+  title: Path integral
+  from: QM.10
+  pages:
+  - id: quantum-mechanics/path-integral/propagator
+    title: Propagator
+    summary: The amplitude for a particle to go from one point to another in a given time, the kernel of time evolution.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+    - quantum-mechanics/postulates-and-formalism/position-and-momentum-representations
+  - id: quantum-mechanics/path-integral/feynman-path-integral
+    title: Feynman path integral
+    summary: Formulation of quantum mechanics as a sum over all paths weighted by the exponential of the classical
+      action.
+    prerequisites:
+    - quantum-mechanics/path-integral/propagator
+  - id: quantum-mechanics/path-integral/semiclassical-limit-of-path-integral
+    title: Semiclassical limit of the path integral
+    summary: Stationary phase evaluation of the path integral, dominated by classical paths as Planck's constant
+      becomes small.
+    prerequisites:
+    - quantum-mechanics/path-integral/feynman-path-integral
+- id: quantum-mechanics/relativistic-quantum-mechanics
+  title: Relativistic quantum mechanics
+  from: QM.11
+  pages:
+  - id: quantum-mechanics/relativistic-quantum-mechanics/klein-gordon-equation
+    title: Klein-Gordon equation
+    summary: Relativistic wave equation for spin zero particles, with negative-energy solutions and probability
+      density issues.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/schrodinger-equation
+  - id: quantum-mechanics/relativistic-quantum-mechanics/dirac-equation
+    title: Dirac equation
+    summary: Relativistic wave equation for spin one half particles, using four-component spinors and gamma matrices.
+    prerequisites:
+    - quantum-mechanics/relativistic-quantum-mechanics/klein-gordon-equation
+    - quantum-mechanics/angular-momentum/pauli-matrices
+  - id: quantum-mechanics/relativistic-quantum-mechanics/fine-structure-from-dirac-theory
+    title: Fine structure from Dirac theory
+    summary: Exact hydrogen energy levels from the Dirac equation, reproducing spin-orbit and relativistic corrections.
+    prerequisites:
+    - quantum-mechanics/relativistic-quantum-mechanics/dirac-equation
+    - quantum-mechanics/three-dimensional-problems/hydrogen-atom
+  - id: quantum-mechanics/relativistic-quantum-mechanics/klein-paradox
+    title: Klein paradox
+    summary: Unexpectedly large transmission of relativistic particles through a high potential step, linked to
+      pair creation.
+    prerequisites:
+    - quantum-mechanics/relativistic-quantum-mechanics/dirac-equation
+- id: quantum-mechanics/open-systems
+  title: Open systems
+  from: QM.12
+  pages:
+  - id: quantum-mechanics/open-systems/density-matrix
+    title: Density matrix
+    summary: Operator describing pure and mixed states, allowing statistical ensembles and subsystems to be treated.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/quantum-measurement
+  - id: quantum-mechanics/open-systems/partial-trace
+    title: Partial trace
+    summary: Operation that removes one subsystem from a composite state to obtain the reduced state of the other.
+    prerequisites:
+    - quantum-mechanics/open-systems/density-matrix
+  - id: quantum-mechanics/open-systems/cptp-maps
+    title: Completely positive trace-preserving maps
+    summary: The most general physical evolution of a quantum system, written with Kraus operators.
+    prerequisites:
+    - quantum-mechanics/open-systems/partial-trace
+  - id: quantum-mechanics/open-systems/lindblad-equation
+    title: Lindblad equation
+    summary: Master equation for the density matrix of a system interacting with a Markovian environment.
+    prerequisites:
+    - quantum-mechanics/open-systems/cptp-maps
+  - id: quantum-mechanics/open-systems/decoherence
+    title: Decoherence
+    summary: Loss of quantum coherence through entanglement with the environment, explaining the emergence of classical
+      behavior.
+    prerequisites:
+    - quantum-mechanics/open-systems/partial-trace
+  - id: quantum-mechanics/open-systems/povm
+    title: Generalized measurements and POVMs
+    summary: Measurements described by positive operators that sum to the identity, going beyond projective measurement.
+    prerequisites:
+    - quantum-mechanics/open-systems/density-matrix
+- id: quantum-mechanics/foundations-and-interpretations
+  title: Foundations and interpretations
+  from: QM.13
+  pages:
+  - id: quantum-mechanics/foundations-and-interpretations/epr-paradox
+    title: EPR paradox
+    summary: Argument by Einstein, Podolsky and Rosen that quantum mechanics is incomplete, based on correlated
+      particles.
+    prerequisites:
+    - quantum-mechanics/open-systems/partial-trace
+  - id: quantum-mechanics/foundations-and-interpretations/bell-theorem
+    title: Bell's theorem
+    summary: Result showing that no local hidden variable theory can reproduce all quantum correlations.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/epr-paradox
+  - id: quantum-mechanics/foundations-and-interpretations/chsh-inequality
+    title: CHSH inequality
+    summary: Experimentally testable Bell inequality bounding correlations by two, violated by quantum states up
+      to two root two.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/bell-theorem
+  - id: quantum-mechanics/foundations-and-interpretations/kochen-specker-theorem
+    title: Kochen-Specker theorem
+    summary: Proof that noncontextual hidden variables assigning definite values to all observables are impossible.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/observables-and-operators
+  - id: quantum-mechanics/foundations-and-interpretations/contextuality
+    title: Contextuality
+    summary: Dependence of measurement outcomes on which compatible measurements are made alongside them.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/kochen-specker-theorem
+  - id: quantum-mechanics/foundations-and-interpretations/measurement-problem
+    title: Measurement problem
+    summary: The tension between unitary evolution and the apparent collapse of the state on measurement.
+    prerequisites:
+    - quantum-mechanics/postulates-and-formalism/quantum-measurement
+    - quantum-mechanics/open-systems/decoherence
+  - id: quantum-mechanics/foundations-and-interpretations/copenhagen-interpretation
+    title: Copenhagen interpretation
+    summary: The standard view that the wave function encodes knowledge and measurement yields probabilistic outcomes.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/measurement-problem
+  - id: quantum-mechanics/foundations-and-interpretations/many-worlds-interpretation
+    title: Many-worlds interpretation
+    summary: Interpretation without collapse in which all outcomes occur in branching components of a universal
+      wave function.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/measurement-problem
+  - id: quantum-mechanics/foundations-and-interpretations/bohmian-mechanics
+    title: Bohmian mechanics
+    summary: Hidden variable theory where particles have definite trajectories guided by the wave function.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/measurement-problem
+  - id: quantum-mechanics/foundations-and-interpretations/objective-collapse-theories
+    title: Objective collapse theories
+    summary: Modifications of the Schrodinger equation that cause spontaneous, physical collapse of the wave function.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/measurement-problem
+  - id: quantum-mechanics/foundations-and-interpretations/qbism
+    title: QBism
+    summary: Interpretation in which quantum states express an agent's personal degrees of belief about measurement
+      outcomes.
+    prerequisites:
+    - quantum-mechanics/foundations-and-interpretations/measurement-problem
+- id: quantum-mechanics/quantum-information-and-computation
+  title: Quantum information and computation
+  from: QM.14
+  pages:
+  - id: quantum-mechanics/quantum-information-and-computation/qubit
+    title: Qubit
+    summary: A two-level quantum system, the basic unit of quantum information, represented on the Bloch sphere.
+    prerequisites:
+    - quantum-mechanics/angular-momentum/pauli-matrices
+    - quantum-mechanics/open-systems/density-matrix
+  - id: quantum-mechanics/quantum-information-and-computation/entanglement
+    title: Entanglement
+    summary: Correlations between parts of a composite system that cannot be written as a product of individual
+      states.
+    prerequisites:
+    - quantum-mechanics/open-systems/partial-trace
+  - id: quantum-mechanics/quantum-information-and-computation/von-neumann-entropy
+    title: Von Neumann entropy
+    summary: Quantum analogue of Shannon entropy, defined from the eigenvalues of the density matrix.
+    prerequisites:
+    - quantum-mechanics/open-systems/density-matrix
+  - id: quantum-mechanics/quantum-information-and-computation/entanglement-measures
+    title: Entanglement measures
+    summary: Quantities such as concurrence and entanglement entropy that quantify how entangled a state is.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/entanglement
+    - quantum-mechanics/quantum-information-and-computation/von-neumann-entropy
+  - id: quantum-mechanics/quantum-information-and-computation/quantum-teleportation
+    title: Quantum teleportation
+    summary: Transfer of an unknown qubit state using a shared entangled pair and classical communication.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/entanglement
+    - quantum-mechanics/quantum-information-and-computation/qubit
+  - id: quantum-mechanics/quantum-information-and-computation/quantum-cryptography-bb84
+    title: Quantum cryptography and BB84
+    summary: Key distribution protocol whose security rests on the disturbance caused by measuring quantum states.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/qubit
+    - quantum-mechanics/postulates-and-formalism/quantum-measurement
+  - id: quantum-mechanics/quantum-information-and-computation/quantum-circuits
+    title: Quantum circuits
+    summary: Computation as a sequence of unitary gates acting on qubits, followed by measurement.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/qubit
+  - id: quantum-mechanics/quantum-information-and-computation/deutsch-jozsa-algorithm
+    title: Deutsch-Jozsa algorithm
+    summary: First algorithm to show exponential quantum advantage, deciding whether a function is constant or balanced.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/quantum-circuits
+  - id: quantum-mechanics/quantum-information-and-computation/grover-algorithm
+    title: Grover's algorithm
+    summary: Quantum search of an unstructured database in a number of steps that scales as the square root of its
+      size.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/quantum-circuits
+  - id: quantum-mechanics/quantum-information-and-computation/shor-algorithm
+    title: Shor's algorithm
+    summary: Quantum algorithm for integer factoring in polynomial time, based on the quantum Fourier transform.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/quantum-circuits
+  - id: quantum-mechanics/quantum-information-and-computation/quantum-error-correction
+    title: Quantum error correction
+    summary: Encoding logical qubits in many physical ones so that errors can be detected and corrected without
+      measuring the data.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/quantum-circuits
+    - quantum-mechanics/quantum-information-and-computation/entanglement
+  - id: quantum-mechanics/quantum-information-and-computation/quantum-channels
+    title: Quantum channels
+    summary: Noisy quantum operations such as depolarizing and amplitude damping, and their capacities.
+    prerequisites:
+    - quantum-mechanics/open-systems/cptp-maps
+    - quantum-mechanics/quantum-information-and-computation/qubit
+  - id: quantum-mechanics/quantum-information-and-computation/quantum-computing-platforms
+    title: Quantum computing platforms
+    summary: Physical implementations of qubits such as superconducting circuits, trapped ions, photons and neutral
+      atoms.
+    prerequisites:
+    - quantum-mechanics/quantum-information-and-computation/quantum-circuits

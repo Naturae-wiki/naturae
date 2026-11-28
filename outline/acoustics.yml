@@ -1,0 +1,35 @@
+area: acoustics
+title: "Acoustics"
+sections:
+  - id: acoustics/acoustics
+    title: "Acoustics"
+    from: ACU.01
+    pages:
+      - id: acoustics/acoustics/acoustic-wave-equation
+        title: "Acoustic wave equation"
+        summary: "The linearized equation governing small pressure disturbances propagating through a fluid."
+        prerequisites: []
+      - id: acoustics/acoustics/acoustic-impedance
+        title: "Acoustic impedance"
+        summary: "The ratio of pressure to particle velocity, controlling reflection and transmission at interfaces."
+        prerequisites: [acoustics/acoustics/acoustic-wave-equation]
+      - id: acoustics/acoustics/acoustic-resonators
+        title: "Acoustic resonators"
+        summary: "Cavities and pipes that support standing waves at characteristic frequencies, such as Helmholtz resonators."
+        prerequisites: [acoustics/acoustics/acoustic-impedance]
+      - id: acoustics/acoustics/musical-acoustics
+        title: "Musical acoustics"
+        summary: "Physics of musical sound: pitch, harmonics, timbre and the behavior of strings, pipes and percussion."
+        prerequisites: [acoustics/acoustics/acoustic-resonators]
+      - id: acoustics/acoustics/architectural-acoustics
+        title: "Architectural acoustics"
+        summary: "Sound behavior in rooms, with reverberation time, absorption and sound insulation."
+        prerequisites: [acoustics/acoustics/acoustic-impedance]
+      - id: acoustics/acoustics/ultrasound
+        title: "Ultrasound"
+        summary: "Sound above human hearing, used for imaging, sensing and material processing."
+        prerequisites: [acoustics/acoustics/acoustic-impedance]
+      - id: acoustics/acoustics/nonlinear-acoustics
+        title: "Nonlinear acoustics"
+        summary: "Finite-amplitude sound waves, with waveform distortion, shock formation and harmonic generation."
+        prerequisites: [acoustics/acoustics/acoustic-wave-equation]

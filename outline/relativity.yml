@@ -1,0 +1,223 @@
+area: relativity
+title: Relativity
+sections:
+- id: relativity/special-relativity
+  title: Special relativity
+  from: REL.01
+  pages:
+  - id: relativity/special-relativity/postulates-of-special-relativity
+    title: Postulates of special relativity
+    summary: The principle of relativity and the constancy of the speed of light, which replace Galilean assumptions.
+    prerequisites: []
+  - id: relativity/special-relativity/lorentz-transformations
+    title: Lorentz transformations
+    summary: The coordinate transformations between inertial frames that preserve the speed of light.
+    prerequisites:
+    - relativity/special-relativity/postulates-of-special-relativity
+  - id: relativity/special-relativity/relativity-of-simultaneity
+    title: Relativity of simultaneity
+    summary: Events simultaneous in one inertial frame are in general not simultaneous in another.
+    prerequisites:
+    - relativity/special-relativity/lorentz-transformations
+  - id: relativity/special-relativity/time-dilation
+    title: Time dilation
+    summary: 'Moving clocks tick slower: proper time versus coordinate time.'
+    prerequisites:
+    - relativity/special-relativity/lorentz-transformations
+  - id: relativity/special-relativity/length-contraction
+    title: Length contraction
+    summary: Lengths measured along the direction of motion are shorter than proper length.
+    prerequisites:
+    - relativity/special-relativity/lorentz-transformations
+  - id: relativity/special-relativity/relativistic-velocity-addition
+    title: Relativistic velocity addition
+    summary: The composition law for velocities that never exceeds the speed of light.
+    prerequisites:
+    - relativity/special-relativity/lorentz-transformations
+  - id: relativity/special-relativity/minkowski-diagrams
+    title: Minkowski diagrams
+    summary: Spacetime diagrams showing events, worldlines, light cones and the geometry of boosts.
+    prerequisites:
+    - relativity/special-relativity/lorentz-transformations
+  - id: relativity/special-relativity/four-vectors
+    title: Four-vectors
+    summary: Vectors in spacetime whose norm is invariant under Lorentz transformations, such as four-position and four-velocity.
+    prerequisites:
+    - relativity/special-relativity/lorentz-transformations
+    - relativity/special-relativity/minkowski-diagrams
+  - id: relativity/special-relativity/relativistic-dynamics
+    title: Relativistic dynamics
+    summary: Relativistic momentum, energy and force, and the four-momentum.
+    prerequisites:
+    - relativity/special-relativity/four-vectors
+  - id: relativity/special-relativity/mass-energy-equivalence
+    title: Mass-energy equivalence
+    summary: The rest energy of a body equals its mass times the square of the speed of light.
+    prerequisites:
+    - relativity/special-relativity/relativistic-dynamics
+  - id: relativity/special-relativity/relativistic-collisions
+    title: Relativistic collisions
+    summary: Conservation of four-momentum in elastic and inelastic collisions at high speed.
+    prerequisites:
+    - relativity/special-relativity/mass-energy-equivalence
+  - id: relativity/special-relativity/reaction-kinematics
+    title: Kinematics of reactions and decays
+    summary: Threshold energies, invariant mass and energy-momentum balance in particle reactions and decays.
+    prerequisites:
+    - relativity/special-relativity/relativistic-collisions
+  - id: relativity/special-relativity/relativistic-doppler-effect
+    title: Relativistic Doppler effect
+    summary: The frequency shift of light due to relative motion, including the transverse effect and aberration.
+    prerequisites:
+    - relativity/special-relativity/four-vectors
+  - id: relativity/special-relativity/thomas-precession
+    title: Thomas precession
+    summary: A relativistic kinematic rotation of a spinning body in accelerated motion, arising from composing non-collinear boosts.
+    prerequisites:
+    - relativity/special-relativity/relativistic-velocity-addition
+- id: relativity/foundations-of-general-relativity
+  title: Foundations of general relativity
+  from: REL.02
+  pages:
+  - id: relativity/foundations-of-general-relativity/equivalence-principle
+    title: Equivalence principle
+    summary: Locally, gravitation is indistinguishable from acceleration, and inertial and gravitational mass are equal.
+    prerequisites: []
+  - id: relativity/foundations-of-general-relativity/curved-spacetime
+    title: Curved spacetime and the metric
+    summary: Gravity as the geometry of spacetime, described by a metric tensor.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/equivalence-principle
+    - relativity/special-relativity/four-vectors
+  - id: relativity/foundations-of-general-relativity/christoffel-symbols
+    title: Christoffel symbols
+    summary: The connection coefficients built from the metric that define covariant differentiation.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/curved-spacetime
+  - id: relativity/foundations-of-general-relativity/geodesics
+    title: Geodesics
+    summary: Paths of free particles and light in curved spacetime, the generalization of straight lines.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/christoffel-symbols
+  - id: relativity/foundations-of-general-relativity/riemann-curvature-tensor
+    title: Riemann curvature tensor
+    summary: The tensor measuring the curvature of spacetime through the failure of parallel transport to commute.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/christoffel-symbols
+  - id: relativity/foundations-of-general-relativity/ricci-tensor
+    title: Ricci tensor and scalar
+    summary: Contractions of the Riemann tensor that enter the field equations, and the Einstein tensor.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/riemann-curvature-tensor
+  - id: relativity/foundations-of-general-relativity/einstein-field-equations
+    title: Einstein field equations
+    summary: The equations relating spacetime curvature to the energy and momentum of matter.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/ricci-tensor
+    - relativity/foundations-of-general-relativity/equivalence-principle
+  - id: relativity/foundations-of-general-relativity/newtonian-limit
+    title: Newtonian limit
+    summary: Recovering Newtonian gravity and the Poisson equation from general relativity for weak fields and slow motion.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/einstein-field-equations
+    - relativity/foundations-of-general-relativity/geodesics
+- id: relativity/solutions
+  title: Solutions of the field equations
+  from: REL.03
+  pages:
+  - id: relativity/solutions/schwarzschild-solution
+    title: Schwarzschild solution
+    summary: The vacuum spacetime outside a spherical non-rotating mass.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/einstein-field-equations
+    - relativity/foundations-of-general-relativity/geodesics
+  - id: relativity/solutions/perihelion-precession
+    title: Perihelion precession
+    summary: The anomalous advance of planetary orbits, notably Mercury's, explained by general relativity.
+    prerequisites:
+    - relativity/solutions/schwarzschild-solution
+  - id: relativity/solutions/gravitational-light-deflection
+    title: Gravitational deflection of light
+    summary: The bending of light rays by a mass, the basis of gravitational lensing.
+    prerequisites:
+    - relativity/solutions/schwarzschild-solution
+  - id: relativity/solutions/gravitational-redshift
+    title: Gravitational redshift
+    summary: The change in frequency of light climbing out of a gravitational potential.
+    prerequisites:
+    - relativity/solutions/schwarzschild-solution
+  - id: relativity/solutions/shapiro-delay
+    title: Shapiro delay
+    summary: The extra travel time of signals passing near a massive body.
+    prerequisites:
+    - relativity/solutions/schwarzschild-solution
+  - id: relativity/solutions/event-horizons
+    title: Event horizons and black holes
+    summary: Boundaries of spacetime regions from which nothing can escape, and the structure of the Schwarzschild black hole.
+    prerequisites:
+    - relativity/solutions/schwarzschild-solution
+  - id: relativity/solutions/kerr-solution
+    title: Kerr solution
+    summary: The spacetime of a rotating black hole, with ergosphere and frame dragging.
+    prerequisites:
+    - relativity/solutions/event-horizons
+  - id: relativity/solutions/reissner-nordstrom-solution
+    title: Reissner-Nordstrom solution
+    summary: The spacetime of a charged, non-rotating black hole, with inner and outer horizons.
+    prerequisites:
+    - relativity/solutions/event-horizons
+  - id: relativity/solutions/penrose-diagrams
+    title: Penrose diagrams
+    summary: Conformal diagrams that compactify spacetime to display causal structure and horizons.
+    prerequisites:
+    - relativity/solutions/event-horizons
+- id: relativity/gravitational-waves
+  title: Gravitational waves
+  from: REL.04
+  pages:
+  - id: relativity/gravitational-waves/linearized-gravity
+    title: Linearized gravity
+    summary: Weak-field expansion of the field equations around flat spacetime, giving a wave equation for metric perturbations.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/einstein-field-equations
+    - relativity/foundations-of-general-relativity/newtonian-limit
+  - id: relativity/gravitational-waves/quadrupole-formula
+    title: Quadrupole formula
+    summary: The gravitational-wave power emitted by a system in terms of the third time derivative of its mass quadrupole.
+    prerequisites:
+    - relativity/gravitational-waves/linearized-gravity
+  - id: relativity/gravitational-waves/interferometric-detectors
+    title: Interferometric gravitational-wave detectors
+    summary: Laser interferometers that measure the tiny strain produced by passing gravitational waves.
+    prerequisites:
+    - relativity/gravitational-waves/linearized-gravity
+- id: relativity/advanced-topics
+  title: Advanced topics
+  from: REL.05
+  pages:
+  - id: relativity/advanced-topics/adm-formalism
+    title: ADM formalism
+    summary: A Hamiltonian formulation of general relativity splitting spacetime into space and time.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/einstein-field-equations
+  - id: relativity/advanced-topics/singularity-theorems
+    title: Singularity theorems
+    summary: Theorems of Penrose and Hawking showing that singularities are generic under reasonable conditions.
+    prerequisites:
+    - relativity/solutions/event-horizons
+    - relativity/foundations-of-general-relativity/geodesics
+  - id: relativity/advanced-topics/black-hole-thermodynamics
+    title: Black hole thermodynamics
+    summary: The laws governing horizon area, surface gravity and mass, analogous to the laws of thermodynamics.
+    prerequisites:
+    - relativity/solutions/event-horizons
+  - id: relativity/advanced-topics/hawking-radiation
+    title: Hawking radiation
+    summary: Thermal emission from black holes predicted by quantum field theory near the horizon.
+    prerequisites:
+    - relativity/advanced-topics/black-hole-thermodynamics
+  - id: relativity/advanced-topics/qft-in-curved-spacetime
+    title: Quantum field theory in curved spacetime
+    summary: Quantum fields on a fixed curved background, with particle creation and the Unruh effect.
+    prerequisites:
+    - relativity/foundations-of-general-relativity/curved-spacetime

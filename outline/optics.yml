@@ -1,0 +1,319 @@
+area: optics
+title: Optics
+sections:
+- id: optics/geometrical-optics
+  title: Geometrical optics
+  from: OTT.01
+  pages:
+  - id: optics/geometrical-optics/fermats-principle
+    title: Fermat's principle
+    summary: Light follows paths of stationary optical path length between two points.
+    prerequisites: []
+  - id: optics/geometrical-optics/reflection-and-refraction
+    title: Reflection and refraction
+    summary: The laws of reflection and Snell's law of refraction, including total internal reflection.
+    prerequisites:
+    - optics/geometrical-optics/fermats-principle
+  - id: optics/geometrical-optics/mirrors-and-lenses
+    title: Mirrors and lenses
+    summary: Image formation by spherical mirrors and thin lenses in the paraxial approximation.
+    prerequisites:
+    - optics/geometrical-optics/reflection-and-refraction
+  - id: optics/geometrical-optics/compound-optical-systems
+    title: Thick lenses and compound optical systems
+    summary: Cardinal points, principal planes and combined focal lengths of multi-element systems.
+    prerequisites:
+    - optics/geometrical-optics/mirrors-and-lenses
+  - id: optics/geometrical-optics/ray-transfer-matrices
+    title: Ray transfer matrices
+    summary: Matrix (ABCD) description of paraxial ray propagation through optical elements.
+    prerequisites:
+    - optics/geometrical-optics/compound-optical-systems
+  - id: optics/geometrical-optics/optical-aberrations
+    title: Optical aberrations
+    summary: 'Departures from ideal imaging: spherical aberration, coma, astigmatism, field curvature and chromatic aberration.'
+    prerequisites:
+    - optics/geometrical-optics/mirrors-and-lenses
+  - id: optics/geometrical-optics/optical-instruments
+    title: Optical instruments
+    summary: 'Magnifier, microscope, telescope and camera: design principles, magnification and aperture.'
+    prerequisites:
+    - optics/geometrical-optics/compound-optical-systems
+    - optics/geometrical-optics/optical-aberrations
+- id: optics/wave-optics
+  title: Wave optics
+  from: OTT.02
+  pages:
+  - id: optics/wave-optics/huygens-fresnel-principle
+    title: Huygens-Fresnel principle
+    summary: Each point of a wavefront acts as a source of secondary spherical waves whose superposition gives the next wavefront.
+    prerequisites: []
+  - id: optics/wave-optics/youngs-double-slit
+    title: Young's double-slit experiment
+    summary: Two-source interference producing fringes whose spacing depends on wavelength and slit separation.
+    prerequisites:
+    - optics/wave-optics/huygens-fresnel-principle
+  - id: optics/wave-optics/thin-film-interference
+    title: Thin-film interference
+    summary: Interference between waves reflected from the two surfaces of a thin film, as in soap bubbles and coatings.
+    prerequisites:
+    - optics/wave-optics/youngs-double-slit
+  - id: optics/wave-optics/michelson-interferometer
+    title: Michelson interferometer
+    summary: An amplitude-splitting interferometer measuring path differences and coherence.
+    prerequisites:
+    - optics/wave-optics/youngs-double-slit
+  - id: optics/wave-optics/fabry-perot-interferometer
+    title: Fabry-Perot interferometer
+    summary: Multiple-beam interference between two parallel reflecting surfaces, giving sharp resonances.
+    prerequisites:
+    - optics/wave-optics/thin-film-interference
+  - id: optics/wave-optics/fraunhofer-diffraction
+    title: Fraunhofer diffraction
+    summary: Far-field diffraction from apertures such as slits and circular holes.
+    prerequisites:
+    - optics/wave-optics/huygens-fresnel-principle
+  - id: optics/wave-optics/fresnel-diffraction
+    title: Fresnel diffraction
+    summary: Near-field diffraction patterns, described using Fresnel zones and the Fresnel integrals.
+    prerequisites:
+    - optics/wave-optics/huygens-fresnel-principle
+  - id: optics/wave-optics/diffraction-gratings
+    title: Diffraction gratings
+    summary: Periodic structures producing sharp diffraction orders used to disperse light into spectra.
+    prerequisites:
+    - optics/wave-optics/fraunhofer-diffraction
+    - optics/wave-optics/youngs-double-slit
+  - id: optics/wave-optics/resolving-power
+    title: Resolving power
+    summary: The ability of an optical instrument to separate close sources, limited by diffraction (Rayleigh criterion).
+    prerequisites:
+    - optics/wave-optics/fraunhofer-diffraction
+    - optics/wave-optics/diffraction-gratings
+  - id: optics/wave-optics/polarization-of-light
+    title: Polarization of light
+    summary: Linear, circular and elliptical polarization states of light, polarizers and Malus's law.
+    prerequisites: []
+  - id: optics/wave-optics/birefringence
+    title: Birefringence
+    summary: Materials with direction-dependent refractive index split light into two polarized beams; waveplates.
+    prerequisites:
+    - optics/wave-optics/polarization-of-light
+- id: optics/fourier-optics
+  title: Fourier optics
+  from: OTT.03
+  pages:
+  - id: optics/fourier-optics/scalar-diffraction-theory
+    title: Scalar diffraction theory
+    summary: Diffraction treated by Fresnel and Fraunhofer integrals and the angular spectrum of plane waves.
+    prerequisites:
+    - optics/wave-optics/fresnel-diffraction
+    - optics/wave-optics/fraunhofer-diffraction
+  - id: optics/fourier-optics/optical-transfer-functions
+    title: Transfer functions
+    summary: Describing optical systems as linear filters through impulse response and transfer functions in the Fourier domain.
+    prerequisites:
+    - optics/fourier-optics/scalar-diffraction-theory
+  - id: optics/fourier-optics/image-formation
+    title: Image formation
+    summary: Coherent and incoherent imaging as filtering of spatial frequencies, and the role of the lens as a Fourier transformer.
+    prerequisites:
+    - optics/fourier-optics/optical-transfer-functions
+    - optics/geometrical-optics/mirrors-and-lenses
+  - id: optics/fourier-optics/holography
+    title: Holography
+    summary: Recording the amplitude and phase of a wave by interference with a reference beam, then reconstructing it.
+    prerequisites:
+    - optics/fourier-optics/image-formation
+    - optics/wave-optics/youngs-double-slit
+- id: optics/coherence
+  title: Coherence
+  from: OTT.04
+  pages:
+  - id: optics/coherence/temporal-coherence
+    title: Temporal coherence
+    summary: Correlation of a light field with itself at different times, characterized by coherence time and spectral bandwidth.
+    prerequisites:
+    - optics/wave-optics/michelson-interferometer
+  - id: optics/coherence/spatial-coherence
+    title: Spatial coherence
+    summary: Correlation of the field at different points, characterized by coherence area and fringe visibility.
+    prerequisites:
+    - optics/wave-optics/youngs-double-slit
+  - id: optics/coherence/van-cittert-zernike-theorem
+    title: Van Cittert-Zernike theorem
+    summary: The spatial coherence of light from an incoherent source is the Fourier transform of the source intensity.
+    prerequisites:
+    - optics/coherence/spatial-coherence
+    - optics/fourier-optics/scalar-diffraction-theory
+  - id: optics/coherence/intensity-interferometry
+    title: Intensity interferometry
+    summary: The Hanbury Brown-Twiss technique, measuring correlations of intensities rather than fields.
+    prerequisites:
+    - optics/coherence/spatial-coherence
+- id: optics/optics-of-media
+  title: Optics of media
+  from: OTT.05
+  pages:
+  - id: optics/optics-of-media/optical-dispersion
+    title: Optical dispersion
+    summary: Dependence of the refractive index on wavelength, normal and anomalous dispersion.
+    prerequisites:
+    - optics/geometrical-optics/reflection-and-refraction
+  - id: optics/optics-of-media/lorentz-oscillator-model
+    title: Lorentz oscillator model
+    summary: A classical model of bound electrons driven by light that explains the refractive index and absorption.
+    prerequisites:
+    - optics/optics-of-media/optical-dispersion
+  - id: optics/optics-of-media/crystal-optics
+    title: Crystal optics
+    summary: 'Propagation of light in anisotropic crystals: index ellipsoid, uniaxial and biaxial media.'
+    prerequisites:
+    - optics/wave-optics/birefringence
+    - optics/optics-of-media/lorentz-oscillator-model
+  - id: optics/optics-of-media/optics-of-metals
+    title: Optics of metals
+    summary: Reflection and absorption of light by metals described by the complex dielectric function.
+    prerequisites:
+    - optics/optics-of-media/lorentz-oscillator-model
+  - id: optics/optics-of-media/plasmonics
+    title: Plasmonics
+    summary: Collective electron oscillations at metal surfaces and nanoparticles that confine light below the diffraction limit.
+    prerequisites:
+    - optics/optics-of-media/optics-of-metals
+- id: optics/lasers
+  title: Lasers
+  from: OTT.06
+  pages:
+  - id: optics/lasers/stimulated-emission
+    title: Stimulated emission
+    summary: Emission of a photon induced by an incoming photon, identical in phase, direction and frequency.
+    prerequisites: []
+  - id: optics/lasers/einstein-coefficients
+    title: Einstein coefficients
+    summary: Rates of absorption, spontaneous and stimulated emission and the relations among them.
+    prerequisites:
+    - optics/lasers/stimulated-emission
+  - id: optics/lasers/population-inversion
+    title: Population inversion
+    summary: A non-equilibrium state with more atoms in the upper than in the lower level, needed for optical gain.
+    prerequisites:
+    - optics/lasers/einstein-coefficients
+  - id: optics/lasers/optical-resonators
+    title: Optical resonators
+    summary: Cavities of mirrors providing feedback for lasing, with longitudinal modes and stability conditions.
+    prerequisites:
+    - optics/lasers/population-inversion
+    - optics/wave-optics/fabry-perot-interferometer
+  - id: optics/lasers/gaussian-beams
+    title: Gaussian beams
+    summary: The fundamental transverse mode of laser resonators, with beam waist, divergence and Rayleigh range.
+    prerequisites:
+    - optics/lasers/optical-resonators
+    - optics/geometrical-optics/ray-transfer-matrices
+  - id: optics/lasers/q-switching
+    title: Q-switching
+    summary: Producing short, intense laser pulses by temporarily spoiling the cavity quality factor.
+    prerequisites:
+    - optics/lasers/optical-resonators
+  - id: optics/lasers/mode-locking
+    title: Mode-locking
+    summary: Locking the phases of many longitudinal modes to produce a train of ultrashort pulses.
+    prerequisites:
+    - optics/lasers/optical-resonators
+- id: optics/nonlinear-optics
+  title: Nonlinear optics
+  from: OTT.07
+  pages:
+  - id: optics/nonlinear-optics/second-order-susceptibility
+    title: Second-order susceptibility
+    summary: Quadratic dependence of polarization on the field, allowed in media without inversion symmetry.
+    prerequisites:
+    - optics/optics-of-media/lorentz-oscillator-model
+  - id: optics/nonlinear-optics/third-order-susceptibility
+    title: Third-order susceptibility
+    summary: Cubic dependence of polarization on the field, present in all media, leading to intensity-dependent effects.
+    prerequisites:
+    - optics/nonlinear-optics/second-order-susceptibility
+  - id: optics/nonlinear-optics/second-harmonic-generation
+    title: Second-harmonic generation
+    summary: Conversion of light of frequency w into light of frequency 2w in a nonlinear medium.
+    prerequisites:
+    - optics/nonlinear-optics/second-order-susceptibility
+  - id: optics/nonlinear-optics/phase-matching
+    title: Phase matching
+    summary: Conditions on wave vectors for efficient nonlinear conversion, achieved for example with birefringence.
+    prerequisites:
+    - optics/nonlinear-optics/second-harmonic-generation
+    - optics/optics-of-media/crystal-optics
+  - id: optics/nonlinear-optics/kerr-effect
+    title: Optical Kerr effect
+    summary: Intensity-dependent refractive index, leading to self-focusing and self-phase modulation.
+    prerequisites:
+    - optics/nonlinear-optics/third-order-susceptibility
+  - id: optics/nonlinear-optics/optical-solitons
+    title: Optical solitons
+    summary: Pulses that keep their shape by balancing dispersion with the Kerr nonlinearity.
+    prerequisites:
+    - optics/nonlinear-optics/kerr-effect
+    - optics/optics-of-media/optical-dispersion
+- id: optics/fibers-and-photonics
+  title: Fibers and photonics
+  from: OTT.08
+  pages:
+  - id: optics/fibers-and-photonics/dielectric-waveguides
+    title: Dielectric waveguides and optical fibers
+    summary: Guiding of light by total internal reflection in slabs and fibers, with modes, attenuation and dispersion.
+    prerequisites:
+    - optics/geometrical-optics/reflection-and-refraction
+  - id: optics/fibers-and-photonics/photonic-crystals
+    title: Photonic crystals
+    summary: Periodic dielectric structures with photonic band gaps that control the propagation of light.
+    prerequisites:
+    - optics/fibers-and-photonics/dielectric-waveguides
+    - optics/wave-optics/diffraction-gratings
+- id: optics/quantum-optics
+  title: Quantum optics
+  from: OTT.09
+  pages:
+  - id: optics/quantum-optics/field-quantization
+    title: Quantization of the electromagnetic field
+    summary: Describing the modes of the field as harmonic oscillators, with photons as their quanta.
+    prerequisites: []
+  - id: optics/quantum-optics/fock-states
+    title: Fock states
+    summary: Number states of definite photon number, with no classical analogue.
+    prerequisites:
+    - optics/quantum-optics/field-quantization
+  - id: optics/quantum-optics/coherent-states
+    title: Coherent states
+    summary: Minimum-uncertainty states of the field that most closely resemble classical light, with Poissonian photon statistics.
+    prerequisites:
+    - optics/quantum-optics/fock-states
+  - id: optics/quantum-optics/squeezed-states
+    title: Squeezed states
+    summary: States with reduced noise in one quadrature at the expense of the other.
+    prerequisites:
+    - optics/quantum-optics/coherent-states
+  - id: optics/quantum-optics/photodetection
+    title: Photodetection
+    summary: Quantum theory of photon counting and the statistics of detection events.
+    prerequisites:
+    - optics/quantum-optics/coherent-states
+  - id: optics/quantum-optics/photon-correlations
+    title: Photon correlations and g2
+    summary: The second-order correlation function distinguishing bunched, coherent and antibunched light.
+    prerequisites:
+    - optics/quantum-optics/photodetection
+    - optics/coherence/intensity-interferometry
+  - id: optics/quantum-optics/jaynes-cummings-model
+    title: Jaynes-Cummings model
+    summary: A two-level atom coupled to a single quantized field mode, with vacuum Rabi oscillations.
+    prerequisites:
+    - optics/quantum-optics/fock-states
+  - id: optics/quantum-optics/cavity-qed
+    title: Cavity quantum electrodynamics
+    summary: Atoms strongly coupled to cavity modes, altering emission and enabling control of single photons.
+    prerequisites:
+    - optics/quantum-optics/jaynes-cummings-model
+    - optics/lasers/optical-resonators

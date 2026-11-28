@@ -1,0 +1,201 @@
+area: nuclear-physics
+title: Nuclear physics
+sections:
+- id: nuclear-physics/nuclear-properties
+  title: Nuclear properties
+  from: NUC.01
+  pages:
+  - id: nuclear-physics/nuclear-properties/nuclear-size
+    title: Nuclear size
+    summary: Nuclear radii scale with the cube root of mass number, measured by electron scattering and hadronic probes.
+    prerequisites: []
+  - id: nuclear-physics/nuclear-properties/nuclear-mass
+    title: Nuclear mass
+    summary: Masses of nuclei and their measurement, with the atomic mass unit and the mass defect.
+    prerequisites: []
+  - id: nuclear-physics/nuclear-properties/nuclear-binding-energy
+    title: Nuclear binding energy
+    summary: Energy needed to separate a nucleus into its nucleons, with the binding energy per nucleon curve peaking near iron.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-mass
+  - id: nuclear-physics/nuclear-properties/semi-empirical-mass-formula
+    title: Semi-empirical mass formula
+    summary: Weizsacker formula for nuclear binding energy with volume, surface, Coulomb, asymmetry and pairing terms.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-binding-energy
+  - id: nuclear-physics/nuclear-properties/nuclear-spin
+    title: Nuclear spin
+    summary: Total angular momentum of a nucleus, with rules for ground-state spin and parity.
+    prerequisites: []
+  - id: nuclear-physics/nuclear-properties/nuclear-electromagnetic-moments
+    title: Nuclear electromagnetic moments
+    summary: Magnetic dipole and electric quadrupole moments that reveal nuclear structure and shape.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-spin
+- id: nuclear-physics/nuclear-force
+  title: Nuclear force
+  from: NUC.02
+  pages:
+  - id: nuclear-physics/nuclear-force/deuteron
+    title: Deuteron
+    summary: The only bound two-nucleon system, whose properties reveal the spin dependence and tensor character of the nuclear force.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-binding-energy
+  - id: nuclear-physics/nuclear-force/nucleon-nucleon-scattering
+    title: Nucleon-nucleon scattering
+    summary: Low-energy scattering of two nucleons described by phase shifts, scattering lengths and effective range.
+    prerequisites:
+    - nuclear-physics/nuclear-force/deuteron
+  - id: nuclear-physics/nuclear-force/nuclear-isospin
+    title: Isospin in nuclei
+    summary: Treating proton and neutron as two states of one particle, with approximate charge independence of the nuclear force.
+    prerequisites:
+    - nuclear-physics/nuclear-force/nucleon-nucleon-scattering
+  - id: nuclear-physics/nuclear-force/yukawa-potential
+    title: Yukawa potential
+    summary: Short-range potential from the exchange of a massive meson, linking the force range to the pion mass.
+    prerequisites:
+    - nuclear-physics/nuclear-force/nucleon-nucleon-scattering
+  - id: nuclear-physics/nuclear-force/three-nucleon-forces
+    title: Three-nucleon forces
+    summary: Interactions among three nucleons that cannot be reduced to pairwise forces, needed for accurate nuclear binding.
+    prerequisites:
+    - nuclear-physics/nuclear-force/yukawa-potential
+- id: nuclear-physics/nuclear-models
+  title: Nuclear models
+  from: NUC.03
+  pages:
+  - id: nuclear-physics/nuclear-models/liquid-drop-model
+    title: Liquid drop model
+    summary: Treats the nucleus as an incompressible charged droplet, explaining binding energies and fission.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/semi-empirical-mass-formula
+  - id: nuclear-physics/nuclear-models/nuclear-shell-model
+    title: Nuclear shell model
+    summary: Nucleons move in a mean-field potential with spin-orbit coupling, filling energy shells.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-spin
+  - id: nuclear-physics/nuclear-models/magic-numbers
+    title: Magic numbers
+    summary: Proton or neutron counts at closed shells give enhanced stability.
+    prerequisites:
+    - nuclear-physics/nuclear-models/nuclear-shell-model
+  - id: nuclear-physics/nuclear-models/collective-model
+    title: Collective model
+    summary: Vibrations and rotations of the nuclear surface account for low-lying excitations.
+    prerequisites:
+    - nuclear-physics/nuclear-models/liquid-drop-model
+    - nuclear-physics/nuclear-models/nuclear-shell-model
+  - id: nuclear-physics/nuclear-models/deformed-nuclei
+    title: Deformed nuclei
+    summary: Nuclei with non-spherical shapes show rotational bands and large quadrupole moments.
+    prerequisites:
+    - nuclear-physics/nuclear-models/collective-model
+    - nuclear-physics/nuclear-properties/nuclear-electromagnetic-moments
+- id: nuclear-physics/decays
+  title: Decays
+  from: NUC.04
+  pages:
+  - id: nuclear-physics/decays/radioactive-decay-law
+    title: Radioactive decay law
+    summary: Exponential decrease of unstable nuclei with a constant decay probability, defined by half-life and mean lifetime.
+    prerequisites: []
+  - id: nuclear-physics/decays/alpha-decay
+    title: Alpha decay
+    summary: Emission of a helium nucleus by quantum tunneling through the Coulomb barrier, with Gamow's theory.
+    prerequisites:
+    - nuclear-physics/decays/radioactive-decay-law
+    - nuclear-physics/nuclear-properties/nuclear-binding-energy
+  - id: nuclear-physics/decays/beta-decay
+    title: Beta decay
+    summary: Conversion of a neutron into a proton or vice versa with emission of an electron or positron and a neutrino, treated by Fermi theory.
+    prerequisites:
+    - nuclear-physics/decays/radioactive-decay-law
+  - id: nuclear-physics/decays/parity-violation-in-beta-decay
+    title: Parity violation in beta decay
+    summary: Experimental demonstration that weak interactions distinguish left from right, as in the Wu experiment.
+    prerequisites:
+    - nuclear-physics/decays/beta-decay
+  - id: nuclear-physics/decays/gamma-decay
+    title: Gamma decay
+    summary: Electromagnetic de-excitation of a nucleus with emission of photons, subject to multipole selection rules.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-spin
+  - id: nuclear-physics/decays/internal-conversion
+    title: Internal conversion
+    summary: Transfer of nuclear excitation energy directly to an atomic electron, competing with gamma emission.
+    prerequisites:
+    - nuclear-physics/decays/gamma-decay
+  - id: nuclear-physics/decays/decay-chains
+    title: Decay chains
+    summary: Sequences of radioactive decays with parent and daughter activities, including secular and transient equilibrium.
+    prerequisites:
+    - nuclear-physics/decays/radioactive-decay-law
+- id: nuclear-physics/nuclear-reactions
+  title: Nuclear reactions
+  from: NUC.05
+  pages:
+  - id: nuclear-physics/nuclear-reactions/nuclear-reaction-kinematics
+    title: Nuclear reaction kinematics
+    summary: Energy and momentum conservation in nuclear reactions, the Q-value and reaction thresholds.
+    prerequisites:
+    - nuclear-physics/nuclear-properties/nuclear-mass
+  - id: nuclear-physics/nuclear-reactions/compound-nucleus-reactions
+    title: Compound nucleus reactions
+    summary: Reactions through a long-lived intermediate state that forgets how it was formed, giving resonances.
+    prerequisites:
+    - nuclear-physics/nuclear-reactions/nuclear-reaction-kinematics
+  - id: nuclear-physics/nuclear-reactions/direct-reactions
+    title: Direct reactions
+    summary: Fast one-step processes such as stripping and pick-up that probe single-particle structure.
+    prerequisites:
+    - nuclear-physics/nuclear-reactions/nuclear-reaction-kinematics
+  - id: nuclear-physics/nuclear-reactions/nuclear-fission
+    title: Nuclear fission
+    summary: Splitting of a heavy nucleus into two fragments with release of energy and neutrons.
+    prerequisites:
+    - nuclear-physics/nuclear-models/liquid-drop-model
+    - nuclear-physics/nuclear-reactions/nuclear-reaction-kinematics
+  - id: nuclear-physics/nuclear-reactions/nuclear-fusion
+    title: Nuclear fusion
+    summary: Joining of light nuclei overcoming the Coulomb barrier, releasing energy and powering stars.
+    prerequisites:
+    - nuclear-physics/nuclear-reactions/nuclear-reaction-kinematics
+    - nuclear-physics/nuclear-properties/nuclear-binding-energy
+  - id: nuclear-physics/nuclear-reactions/nuclear-reactors
+    title: Nuclear reactors
+    summary: Devices sustaining a controlled fission chain reaction, with moderators, criticality and control.
+    prerequisites:
+    - nuclear-physics/nuclear-reactions/nuclear-fission
+- id: nuclear-physics/nuclear-astrophysics
+  title: Nuclear astrophysics
+  from: NUC.06
+  pages:
+  - id: nuclear-physics/nuclear-astrophysics/nucleosynthesis
+    title: Nucleosynthesis
+    summary: Formation of the chemical elements in the Big Bang, stars and explosive events.
+    prerequisites:
+    - nuclear-physics/nuclear-reactions/nuclear-fusion
+  - id: nuclear-physics/nuclear-astrophysics/pp-chain-and-cno-cycle
+    title: The pp chain and CNO cycle
+    summary: Hydrogen-burning sequences converting protons into helium in stars, dominant at different temperatures.
+    prerequisites:
+    - nuclear-physics/nuclear-astrophysics/nucleosynthesis
+  - id: nuclear-physics/nuclear-astrophysics/r-and-s-processes
+    title: The r and s processes
+    summary: Neutron-capture routes producing heavy elements beyond iron, slow or rapid relative to beta decay.
+    prerequisites:
+    - nuclear-physics/nuclear-astrophysics/nucleosynthesis
+    - nuclear-physics/decays/beta-decay
+- id: nuclear-physics/radiation-matter-interaction
+  title: Radiation-matter interaction
+  from: NUC.07
+  pages:
+  - id: nuclear-physics/radiation-matter-interaction/energy-loss-bethe-bloch
+    title: Energy loss and the Bethe-Bloch formula
+    summary: Stopping power of charged particles in matter from ionization, with the Bragg peak.
+    prerequisites: []
+  - id: nuclear-physics/radiation-matter-interaction/photon-attenuation
+    title: Photon attenuation
+    summary: Exponential absorption of photons via the photoelectric effect, Compton scattering and pair production.
+    prerequisites: []

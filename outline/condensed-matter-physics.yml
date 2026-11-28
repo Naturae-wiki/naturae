@@ -1,0 +1,503 @@
+area: condensed-matter-physics
+title: Condensed matter physics
+sections:
+- id: condensed-matter-physics/crystal-structure
+  title: Crystal structure
+  from: CMT.01
+  pages:
+  - id: condensed-matter-physics/crystal-structure/crystal-lattices
+    title: Crystal lattices and the unit cell
+    summary: A crystal as a periodic arrangement of atoms described by a lattice plus a basis, with primitive and
+      conventional unit cells.
+    prerequisites: []
+  - id: condensed-matter-physics/crystal-structure/bravais-lattices
+    title: Bravais lattices
+    summary: The 14 distinct lattice types in three dimensions, classified by their point-group symmetry and centering.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/crystal-lattices
+  - id: condensed-matter-physics/crystal-structure/reciprocal-lattice
+    title: Reciprocal lattice
+    summary: The Fourier-space lattice of wave vectors that leave a lattice-periodic function unchanged, and the
+      Brillouin zone built from it.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/bravais-lattices
+  - id: condensed-matter-physics/crystal-structure/bragg-and-laue-diffraction
+    title: Bragg and Laue diffraction
+    summary: Conditions for constructive scattering of waves from a crystal, equivalent in real-space (Bragg) and
+      reciprocal-space (Laue) forms.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/reciprocal-lattice
+  - id: condensed-matter-physics/crystal-structure/structure-factor
+    title: Structure factor
+    summary: The amplitude of scattering from the atoms of a unit cell, setting which Bragg peaks are allowed and
+      their intensities.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/bragg-and-laue-diffraction
+  - id: condensed-matter-physics/crystal-structure/crystal-defects
+    title: Crystal defects
+    summary: Departures from perfect periodicity such as vacancies, interstitials, dislocations and grain boundaries,
+      and their effect on material properties.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/crystal-lattices
+- id: condensed-matter-physics/lattice-dynamics
+  title: Lattice dynamics
+  from: CMT.02
+  pages:
+  - id: condensed-matter-physics/lattice-dynamics/phonons
+    title: Phonons
+    summary: Quantized normal modes of lattice vibrations, behaving as bosonic quasiparticles carrying energy and
+      crystal momentum.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/bravais-lattices
+  - id: condensed-matter-physics/lattice-dynamics/phonon-dispersion-relations
+    title: Phonon dispersion relations
+    summary: Frequency as a function of wave vector for acoustic and optical branches of a crystal, from the monatomic
+      and diatomic chains.
+    prerequisites:
+    - condensed-matter-physics/lattice-dynamics/phonons
+    - condensed-matter-physics/crystal-structure/reciprocal-lattice
+  - id: condensed-matter-physics/lattice-dynamics/lattice-heat-capacity
+    title: Lattice heat capacity
+    summary: Contribution of lattice vibrations to specific heat, from the Einstein and Debye models and the T-cubed
+      law at low temperature.
+    prerequisites:
+    - condensed-matter-physics/lattice-dynamics/phonon-dispersion-relations
+  - id: condensed-matter-physics/lattice-dynamics/anharmonicity
+    title: Anharmonicity
+    summary: Effects of non-quadratic terms in the interatomic potential, such as thermal expansion and phonon-phonon
+      interactions.
+    prerequisites:
+    - condensed-matter-physics/lattice-dynamics/phonons
+  - id: condensed-matter-physics/lattice-dynamics/lattice-thermal-conductivity
+    title: Lattice thermal conductivity
+    summary: Heat transport by phonons, limited by umklapp and defect scattering, and its temperature dependence.
+    prerequisites:
+    - condensed-matter-physics/lattice-dynamics/anharmonicity
+    - condensed-matter-physics/lattice-dynamics/lattice-heat-capacity
+- id: condensed-matter-physics/electrons-in-solids
+  title: Electrons in solids
+  from: CMT.03
+  pages:
+  - id: condensed-matter-physics/electrons-in-solids/free-fermi-gas
+    title: Free Fermi gas
+    summary: Non-interacting electrons filling states up to the Fermi energy, giving the density of states and electronic
+      specific heat of metals.
+    prerequisites: []
+  - id: condensed-matter-physics/electrons-in-solids/blochs-theorem
+    title: Bloch's theorem
+    summary: Eigenstates of an electron in a periodic potential are plane waves modulated by a lattice-periodic
+      function, labelled by crystal momentum.
+    prerequisites:
+    - condensed-matter-physics/crystal-structure/reciprocal-lattice
+    - condensed-matter-physics/electrons-in-solids/free-fermi-gas
+  - id: condensed-matter-physics/electrons-in-solids/nearly-free-electron-model
+    title: Nearly free electron model
+    summary: Weak periodic potential opens gaps at Brillouin zone boundaries, producing the band structure of simple
+      metals.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/blochs-theorem
+  - id: condensed-matter-physics/electrons-in-solids/tight-binding-model
+    title: Tight-binding model
+    summary: Band structure built from linear combinations of localized atomic orbitals with hopping between neighboring
+      sites.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/blochs-theorem
+  - id: condensed-matter-physics/electrons-in-solids/fermi-surfaces
+    title: Fermi surfaces
+    summary: The surface in reciprocal space separating occupied from empty states at zero temperature, which controls
+      metallic properties.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/nearly-free-electron-model
+  - id: condensed-matter-physics/electrons-in-solids/effective-mass
+    title: Effective mass
+    summary: The parameter that makes an electron near a band extremum respond to forces as a free particle with
+      a modified mass.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/blochs-theorem
+  - id: condensed-matter-physics/electrons-in-solids/metals-insulators-and-semiconductors
+    title: Metals, insulators and semiconductors
+    summary: Classification of solids by band filling and the size of the gap at the Fermi level.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/fermi-surfaces
+  - id: condensed-matter-physics/electrons-in-solids/semiclassical-electron-dynamics
+    title: Semiclassical electron dynamics
+    summary: Equations of motion for wave packets in bands under external fields, leading to Bloch oscillations
+      and holes.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/effective-mass
+    - condensed-matter-physics/electrons-in-solids/metals-insulators-and-semiconductors
+  - id: condensed-matter-physics/electrons-in-solids/hall-effect
+    title: Hall effect
+    summary: Transverse voltage in a conductor carrying current in a magnetic field, used to measure carrier sign
+      and density.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/semiclassical-electron-dynamics
+  - id: condensed-matter-physics/electrons-in-solids/de-haas-van-alphen-effect
+    title: De Haas-van Alphen effect
+    summary: Oscillations of magnetization with inverse magnetic field due to Landau level quantization, probing
+      Fermi surface geometry.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/fermi-surfaces
+    - condensed-matter-physics/electrons-in-solids/hall-effect
+- id: condensed-matter-physics/semiconductors
+  title: Semiconductors
+  from: CMT.04
+  pages:
+  - id: condensed-matter-physics/semiconductors/doping
+    title: Doping
+    summary: Introduction of donor or acceptor impurities that control carrier type and density in a semiconductor.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/metals-insulators-and-semiconductors
+  - id: condensed-matter-physics/semiconductors/pn-junction
+    title: p-n junction
+    summary: Interface between p-type and n-type material with a depletion region, a built-in potential and rectifying
+      current-voltage behavior.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/doping
+  - id: condensed-matter-physics/semiconductors/semiconductor-devices
+    title: Semiconductor devices
+    summary: Operating principles of diodes, bipolar and field-effect transistors, LEDs and solar cells based on
+      junctions and gates.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/pn-junction
+  - id: condensed-matter-physics/semiconductors/heterostructures
+    title: Heterostructures
+    summary: Interfaces between different semiconductors with band offsets that confine carriers and enable engineered
+      devices.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/pn-junction
+  - id: condensed-matter-physics/semiconductors/quantum-wells
+    title: Quantum wells
+    summary: Thin semiconductor layers confining carriers in one direction, producing discrete subbands and enhanced
+      optical properties.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/heterostructures
+  - id: condensed-matter-physics/semiconductors/two-dimensional-electron-gas
+    title: Two-dimensional electron gas
+    summary: Electrons free to move in a plane but confined in the perpendicular direction, as at semiconductor
+      interfaces.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/quantum-wells
+- id: condensed-matter-physics/optical-and-dielectric-properties
+  title: Optical and dielectric properties
+  from: CMT.05
+  pages:
+  - id: condensed-matter-physics/optical-and-dielectric-properties/dielectric-function
+    title: Dielectric function
+    summary: The frequency- and wave-vector-dependent response of a solid to electromagnetic fields, linking to
+      refractive index and absorption.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/metals-insulators-and-semiconductors
+  - id: condensed-matter-physics/optical-and-dielectric-properties/plasmons
+    title: Plasmons
+    summary: Quantized collective oscillations of the electron density in a metal, setting its plasma frequency
+      and optical reflectivity.
+    prerequisites:
+    - condensed-matter-physics/optical-and-dielectric-properties/dielectric-function
+  - id: condensed-matter-physics/optical-and-dielectric-properties/excitons
+    title: Excitons
+    summary: Bound electron-hole pairs in insulators and semiconductors that give absorption features below the
+      band gap.
+    prerequisites:
+    - condensed-matter-physics/optical-and-dielectric-properties/dielectric-function
+  - id: condensed-matter-physics/optical-and-dielectric-properties/polaritons
+    title: Polaritons
+    summary: Hybrid modes from strong coupling of light with material excitations such as phonons or excitons.
+    prerequisites:
+    - condensed-matter-physics/optical-and-dielectric-properties/dielectric-function
+    - condensed-matter-physics/lattice-dynamics/phonons
+- id: condensed-matter-physics/magnetism
+  title: Magnetism
+  from: CMT.06
+  pages:
+  - id: condensed-matter-physics/magnetism/diamagnetism
+    title: Diamagnetism
+    summary: Weak magnetic response opposing an applied field, arising from induced orbital currents in all materials.
+    prerequisites: []
+  - id: condensed-matter-physics/magnetism/paramagnetism
+    title: Paramagnetism
+    summary: Alignment of permanent magnetic moments with an applied field, giving the Curie law and Pauli paramagnetism
+      in metals.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/free-fermi-gas
+  - id: condensed-matter-physics/magnetism/exchange-interaction
+    title: Exchange interaction
+    summary: Electrostatic energy difference between spin configurations arising from the Pauli principle, the origin
+      of magnetic order.
+    prerequisites:
+    - condensed-matter-physics/magnetism/paramagnetism
+  - id: condensed-matter-physics/magnetism/heisenberg-and-ising-models
+    title: Heisenberg and Ising models
+    summary: Lattice spin models with coupled moments, the standard descriptions of magnetic ordering.
+    prerequisites:
+    - condensed-matter-physics/magnetism/exchange-interaction
+  - id: condensed-matter-physics/magnetism/ferromagnetism-and-antiferromagnetism
+    title: Ferromagnetism and antiferromagnetism
+    summary: Ordered magnetic states with parallel or antiparallel neighboring moments, with a transition at the
+      Curie or Neel temperature.
+    prerequisites:
+    - condensed-matter-physics/magnetism/heisenberg-and-ising-models
+  - id: condensed-matter-physics/magnetism/spin-waves
+    title: Spin waves
+    summary: Collective excitations of an ordered magnet whose quanta, magnons, modify its low-temperature magnetization
+      and heat capacity.
+    prerequisites:
+    - condensed-matter-physics/magnetism/ferromagnetism-and-antiferromagnetism
+  - id: condensed-matter-physics/magnetism/magnetic-domains
+    title: Magnetic domains
+    summary: Regions of uniform magnetization separated by domain walls, accounting for hysteresis in ferromagnets.
+    prerequisites:
+    - condensed-matter-physics/magnetism/ferromagnetism-and-antiferromagnetism
+- id: condensed-matter-physics/superconductivity
+  title: Superconductivity
+  from: CMT.07
+  pages:
+  - id: condensed-matter-physics/superconductivity/superconductivity-phenomenology
+    title: Phenomenology of superconductivity
+    summary: Zero resistance, the Meissner effect, critical field and temperature, and the thermodynamics of the
+      superconducting state.
+    prerequisites: []
+  - id: condensed-matter-physics/superconductivity/london-theory
+    title: London theory
+    summary: Phenomenological equations explaining the Meissner effect and magnetic field penetration depth in a
+      superconductor.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/superconductivity-phenomenology
+  - id: condensed-matter-physics/superconductivity/ginzburg-landau-theory
+    title: Ginzburg-Landau theory
+    summary: Order-parameter theory of superconductivity giving the coherence length, penetration depth and spatial
+      variation near the transition.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/london-theory
+  - id: condensed-matter-physics/superconductivity/bcs-theory
+    title: BCS theory
+    summary: Microscopic theory in which phonon-mediated attraction binds electrons into Cooper pairs, producing
+      an energy gap.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/superconductivity-phenomenology
+    - condensed-matter-physics/electrons-in-solids/free-fermi-gas
+    - condensed-matter-physics/lattice-dynamics/phonons
+  - id: condensed-matter-physics/superconductivity/josephson-effect
+    title: Josephson effect
+    summary: Supercurrent tunneling between two superconductors across a thin barrier, governed by their phase difference.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/bcs-theory
+  - id: condensed-matter-physics/superconductivity/vortices
+    title: Vortices
+    summary: Quantized flux tubes carrying a magnetic flux quantum, with a normal core surrounded by circulating
+      supercurrent.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/ginzburg-landau-theory
+  - id: condensed-matter-physics/superconductivity/type-ii-superconductors
+    title: Type-II superconductors
+    summary: Superconductors with two critical fields and a mixed state of vortex lattice, enabling high-field applications.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/vortices
+  - id: condensed-matter-physics/superconductivity/high-temperature-superconductors
+    title: High-temperature superconductors
+    summary: Cuprates and related materials with critical temperatures above conventional limits and unconventional
+      pairing.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/bcs-theory
+    - condensed-matter-physics/superconductivity/type-ii-superconductors
+- id: condensed-matter-physics/many-body-physics
+  title: Many-body physics
+  from: CMT.08
+  pages:
+  - id: condensed-matter-physics/many-body-physics/hartree-fock-approximation
+    title: Hartree-Fock approximation
+    summary: Mean-field treatment of interacting electrons with a single Slater determinant including direct and
+      exchange terms.
+    prerequisites:
+    - quantum-mechanics/identical-particles/second-quantization
+  - id: condensed-matter-physics/many-body-physics/fermi-liquid-theory
+    title: Fermi liquid theory
+    summary: Description of interacting fermions at low energy in terms of long-lived quasiparticles that resemble
+      a free Fermi gas.
+    prerequisites:
+    - condensed-matter-physics/many-body-physics/hartree-fock-approximation
+  - id: condensed-matter-physics/many-body-physics/many-body-greens-functions
+    title: Green's functions in many-body theory
+    summary: Propagators of creation and annihilation operators that encode excitation spectra and response functions.
+    prerequisites:
+    - quantum-mechanics/identical-particles/second-quantization
+  - id: condensed-matter-physics/many-body-physics/feynman-diagrams-in-many-body-theory
+    title: Feynman diagrams in many-body theory
+    summary: Diagrammatic expansion of Green's functions in the interaction strength, with self-energy and Dyson
+      equation.
+    prerequisites:
+    - condensed-matter-physics/many-body-physics/many-body-greens-functions
+  - id: condensed-matter-physics/many-body-physics/random-phase-approximation
+    title: Random phase approximation
+    summary: Resummation of bubble diagrams giving screening of the Coulomb interaction and collective plasma modes.
+    prerequisites:
+    - condensed-matter-physics/many-body-physics/feynman-diagrams-in-many-body-theory
+  - id: condensed-matter-physics/many-body-physics/density-functional-theory
+    title: Density functional theory
+    summary: Reformulation of the electronic ground state problem in terms of the density, as in the Hohenberg-Kohn
+      theorems and Kohn-Sham equations.
+    prerequisites:
+    - condensed-matter-physics/many-body-physics/hartree-fock-approximation
+  - id: condensed-matter-physics/many-body-physics/hubbard-model
+    title: Hubbard model
+    summary: Lattice model of electrons with hopping and on-site repulsion, a minimal model of strongly correlated
+      materials.
+    prerequisites:
+    - quantum-mechanics/identical-particles/second-quantization
+    - condensed-matter-physics/electrons-in-solids/tight-binding-model
+  - id: condensed-matter-physics/many-body-physics/mott-insulators
+    title: Mott insulators
+    summary: Materials that are insulating because of strong electron repulsion even though band theory predicts
+      a metal.
+    prerequisites:
+    - condensed-matter-physics/many-body-physics/hubbard-model
+  - id: condensed-matter-physics/many-body-physics/luttinger-liquids
+    title: Luttinger liquids
+    summary: One-dimensional interacting electron systems without quasiparticles, with spin-charge separation and
+      power-law correlations.
+    prerequisites:
+    - condensed-matter-physics/many-body-physics/fermi-liquid-theory
+  - id: condensed-matter-physics/many-body-physics/kondo-effect
+    title: Kondo effect
+    summary: Screening of a magnetic impurity by conduction electrons, giving a resistivity minimum and a characteristic
+      Kondo temperature.
+    prerequisites:
+    - condensed-matter-physics/magnetism/paramagnetism
+    - condensed-matter-physics/electrons-in-solids/free-fermi-gas
+- id: condensed-matter-physics/topological-phases
+  title: Topological phases
+  from: CMT.09
+  pages:
+  - id: condensed-matter-physics/topological-phases/berry-curvature-of-bloch-bands
+    title: Berry curvature of Bloch bands
+    summary: Geometric phase acquired by a quantum state following a closed path in parameter space, with Berry
+      curvature in Bloch bands.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/blochs-theorem
+  - id: condensed-matter-physics/topological-phases/chern-number
+    title: Chern number
+    summary: Integer topological invariant obtained by integrating the Berry curvature over the Brillouin zone.
+    prerequisites:
+    - condensed-matter-physics/topological-phases/berry-curvature-of-bloch-bands
+  - id: condensed-matter-physics/topological-phases/integer-quantum-hall-effect
+    title: Integer quantum Hall effect
+    summary: Quantization of Hall conductance in integer multiples of e squared over h for a two-dimensional electron
+      gas in strong field.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/two-dimensional-electron-gas
+    - condensed-matter-physics/electrons-in-solids/hall-effect
+    - condensed-matter-physics/topological-phases/chern-number
+  - id: condensed-matter-physics/topological-phases/fractional-quantum-hall-effect
+    title: Fractional quantum Hall effect
+    summary: Hall plateaus at fractional filling arising from strongly correlated states such as Laughlin's wavefunction.
+    prerequisites:
+    - condensed-matter-physics/topological-phases/integer-quantum-hall-effect
+  - id: condensed-matter-physics/topological-phases/ssh-model
+    title: SSH model
+    summary: One-dimensional dimerized chain showing a topological phase with protected edge states.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/tight-binding-model
+    - condensed-matter-physics/topological-phases/berry-curvature-of-bloch-bands
+  - id: condensed-matter-physics/topological-phases/topological-insulators
+    title: Topological insulators
+    summary: Materials insulating in the bulk with protected conducting surface or edge states guaranteed by symmetry
+      and topology.
+    prerequisites:
+    - condensed-matter-physics/topological-phases/chern-number
+  - id: condensed-matter-physics/topological-phases/weyl-semimetals
+    title: Weyl semimetals
+    summary: Three-dimensional band structures with nondegenerate linear crossings acting as monopoles of Berry
+      curvature, with Fermi arc surface states.
+    prerequisites:
+    - condensed-matter-physics/topological-phases/topological-insulators
+  - id: condensed-matter-physics/topological-phases/topological-order
+    title: Topological order
+    summary: Quantum phases characterized by ground-state degeneracy and long-range entanglement rather than local
+      order parameters.
+    prerequisites:
+    - condensed-matter-physics/topological-phases/fractional-quantum-hall-effect
+  - id: condensed-matter-physics/topological-phases/anyons
+    title: Anyons
+    summary: Quasiparticles in two dimensions with exchange statistics beyond bosons and fermions, abelian or non-abelian.
+    prerequisites:
+    - condensed-matter-physics/topological-phases/topological-order
+- id: condensed-matter-physics/soft-matter
+  title: Soft matter
+  from: CMT.10
+  pages:
+  - id: condensed-matter-physics/soft-matter/polymers
+    title: Polymers
+    summary: Long chain molecules whose size and elasticity are described statistically, as in ideal chains and
+      random walks.
+    prerequisites: []
+  - id: condensed-matter-physics/soft-matter/colloids
+    title: Colloids
+    summary: Suspensions of micrometer-scale particles undergoing Brownian motion, with stability set by interparticle
+      forces.
+    prerequisites: []
+  - id: condensed-matter-physics/soft-matter/liquid-crystals
+    title: Liquid crystals
+    summary: Phases with orientational order but partial or no positional order, such as nematic and smectic states.
+    prerequisites: []
+  - id: condensed-matter-physics/soft-matter/membranes
+    title: Membranes
+    summary: Fluid sheets of amphiphilic molecules with bending rigidity and fluctuations, like lipid bilayers.
+    prerequisites: []
+  - id: condensed-matter-physics/soft-matter/gels
+    title: Gels
+    summary: Cross-linked polymer networks swollen by solvent, showing elasticity and volume phase transitions.
+    prerequisites:
+    - condensed-matter-physics/soft-matter/polymers
+  - id: condensed-matter-physics/soft-matter/granular-matter
+    title: Granular matter
+    summary: Collections of macroscopic particles whose dissipative interactions give jamming, avalanches and non-thermal
+      behavior.
+    prerequisites: []
+- id: condensed-matter-physics/superfluidity
+  title: Superfluidity
+  from: CMT.11
+  pages:
+  - id: condensed-matter-physics/superfluidity/superfluid-helium-4
+    title: Superfluid helium-4
+    summary: Frictionless flow of liquid helium below the lambda point, described by the two-fluid model and quantized
+      vortices.
+    prerequisites: []
+  - id: condensed-matter-physics/superfluidity/superfluid-helium-3
+    title: Superfluid helium-3
+    summary: Fermionic superfluid forming through Cooper pairing in a p-wave state with multiple phases.
+    prerequisites:
+    - condensed-matter-physics/superconductivity/bcs-theory
+    - condensed-matter-physics/superfluidity/superfluid-helium-4
+  - id: condensed-matter-physics/superfluidity/superfluidity-in-atomic-gases
+    title: Superfluidity in atomic gases
+    summary: Bose-Einstein condensation and fermionic pairing in ultracold gases, with tunable interactions.
+    prerequisites:
+    - condensed-matter-physics/superfluidity/superfluid-helium-4
+- id: condensed-matter-physics/nanostructures-and-mesoscopics
+  title: Nanostructures and mesoscopics
+  from: CMT.12
+  pages:
+  - id: condensed-matter-physics/nanostructures-and-mesoscopics/landauer-transport
+    title: Landauer transport
+    summary: Conductance of a coherent conductor as a sum of transmission probabilities of its channels, in units
+      of e squared over h.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/two-dimensional-electron-gas
+  - id: condensed-matter-physics/nanostructures-and-mesoscopics/coulomb-blockade
+    title: Coulomb blockade
+    summary: Suppression of electron tunneling onto a small island due to the charging energy of a single electron.
+    prerequisites:
+    - condensed-matter-physics/nanostructures-and-mesoscopics/landauer-transport
+  - id: condensed-matter-physics/nanostructures-and-mesoscopics/quantum-dots
+    title: Quantum dots
+    summary: Nanoscale semiconductor structures confining electrons in all three directions with atom-like discrete
+      levels.
+    prerequisites:
+    - condensed-matter-physics/semiconductors/quantum-wells
+    - condensed-matter-physics/nanostructures-and-mesoscopics/coulomb-blockade
+  - id: condensed-matter-physics/nanostructures-and-mesoscopics/graphene
+    title: Graphene
+    summary: A one-atom-thick carbon honeycomb lattice with massless Dirac electrons and unusual transport properties.
+    prerequisites:
+    - condensed-matter-physics/electrons-in-solids/tight-binding-model
+    - condensed-matter-physics/topological-phases/berry-curvature-of-bloch-bands

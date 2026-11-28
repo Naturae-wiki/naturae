@@ -1,0 +1,119 @@
+area: cosmology
+title: "Cosmology"
+sections:
+  - id: cosmology/homogeneous-universe
+    title: "The homogeneous universe"
+    from: COS.01
+    pages:
+      - id: cosmology/homogeneous-universe/cosmological-principle
+        title: "Cosmological principle"
+        summary: "The assumption that the universe is homogeneous and isotropic on large scales."
+        prerequisites: []
+      - id: cosmology/homogeneous-universe/flrw-metric
+        title: "FLRW metric"
+        summary: "The spacetime metric of a homogeneous and isotropic expanding universe, with a scale factor and spatial curvature."
+        prerequisites: [cosmology/homogeneous-universe/cosmological-principle]
+      - id: cosmology/homogeneous-universe/friedmann-equations
+        title: "Friedmann equations"
+        summary: "The equations from general relativity governing the expansion rate of the universe given its matter and energy content."
+        prerequisites: [cosmology/homogeneous-universe/flrw-metric]
+      - id: cosmology/homogeneous-universe/cosmological-redshift
+        title: "Cosmological redshift"
+        summary: "The stretching of photon wavelengths due to expansion of space, relating observed redshift to the scale factor."
+        prerequisites: [cosmology/homogeneous-universe/flrw-metric]
+      - id: cosmology/homogeneous-universe/cosmological-distances
+        title: "Cosmological distances"
+        summary: "Comoving, luminosity and angular diameter distances and their dependence on the expansion history."
+        prerequisites: [cosmology/homogeneous-universe/cosmological-redshift, cosmology/homogeneous-universe/friedmann-equations]
+      - id: cosmology/homogeneous-universe/cosmological-parameters
+        title: "Cosmological parameters"
+        summary: "The Hubble constant and density parameters that characterize the content and geometry of the universe."
+        prerequisites: [cosmology/homogeneous-universe/friedmann-equations]
+  - id: cosmology/thermal-history
+    title: "Thermal history of the universe"
+    from: COS.02
+    pages:
+      - id: cosmology/thermal-history/early-universe-thermodynamics
+        title: "Early universe thermodynamics"
+        summary: "Temperature evolution and equilibrium of species in the hot expanding universe, with relativistic degrees of freedom."
+        prerequisites: []
+      - id: cosmology/thermal-history/neutrino-decoupling
+        title: "Neutrino decoupling"
+        summary: "The epoch when neutrinos stopped interacting with the plasma, leaving a cosmic neutrino background."
+        prerequisites: [cosmology/thermal-history/early-universe-thermodynamics]
+      - id: cosmology/thermal-history/big-bang-nucleosynthesis
+        title: "Big Bang nucleosynthesis"
+        summary: "The formation of light nuclei in the first minutes and the predicted primordial abundances."
+        prerequisites: [cosmology/thermal-history/neutrino-decoupling]
+      - id: cosmology/thermal-history/recombination
+        title: "Recombination"
+        summary: "The formation of neutral hydrogen about 380,000 years after the Big Bang that made the universe transparent."
+        prerequisites: [cosmology/thermal-history/early-universe-thermodynamics]
+      - id: cosmology/thermal-history/cosmic-microwave-background
+        title: "Cosmic microwave background"
+        summary: "The relic blackbody radiation from recombination, observed uniformly at about 2.7 K."
+        prerequisites: [cosmology/thermal-history/recombination]
+  - id: cosmology/inflation
+    title: "Inflation"
+    from: COS.03
+    pages:
+      - id: cosmology/inflation/horizon-and-flatness-problems
+        title: "Horizon and flatness problems"
+        summary: "Puzzles of the standard Big Bang model, namely causally disconnected regions with equal temperature and fine-tuned flatness."
+        prerequisites: []
+      - id: cosmology/inflation/inflationary-expansion
+        title: "Inflationary expansion"
+        summary: "A phase of accelerated, quasi-exponential expansion in the early universe that solves the horizon and flatness problems."
+        prerequisites: [cosmology/inflation/horizon-and-flatness-problems]
+      - id: cosmology/inflation/slow-roll-inflation
+        title: "Slow-roll inflation"
+        summary: "Inflation driven by a scalar field rolling slowly down a flat potential, characterized by slow-roll parameters."
+        prerequisites: [cosmology/inflation/inflationary-expansion]
+      - id: cosmology/inflation/primordial-perturbations-from-inflation
+        title: "Primordial perturbations from inflation"
+        summary: "Quantum fluctuations stretched to cosmic scales that seed density perturbations and primordial gravitational waves."
+        prerequisites: [cosmology/inflation/slow-roll-inflation]
+  - id: cosmology/large-scale-structure
+    title: "Large-scale structure"
+    from: COS.04
+    pages:
+      - id: cosmology/large-scale-structure/cosmological-perturbations
+        title: "Cosmological perturbations"
+        summary: "Linear growth of small density fluctuations under gravity in an expanding universe."
+        prerequisites: []
+      - id: cosmology/large-scale-structure/matter-power-spectrum
+        title: "Matter power spectrum"
+        summary: "The statistical description of density fluctuations in Fourier space, shaped by primordial spectrum and transfer function."
+        prerequisites: [cosmology/large-scale-structure/cosmological-perturbations]
+      - id: cosmology/large-scale-structure/cmb-anisotropies
+        title: "CMB anisotropies"
+        summary: "Small temperature fluctuations in the cosmic microwave background and their angular power spectrum with acoustic peaks."
+        prerequisites: [cosmology/large-scale-structure/cosmological-perturbations]
+      - id: cosmology/large-scale-structure/gravitational-lensing
+        title: "Gravitational lensing"
+        summary: "Bending of light by mass concentrations, used to map matter distribution including dark matter."
+        prerequisites: [cosmology/large-scale-structure/matter-power-spectrum]
+  - id: cosmology/dark-matter-and-dark-energy
+    title: "Dark matter and dark energy"
+    from: COS.05
+    pages:
+      - id: cosmology/dark-matter-and-dark-energy/dark-matter-evidence
+        title: "Evidence for dark matter"
+        summary: "Observations from rotation curves, lensing, clusters and the CMB indicating non-luminous matter."
+        prerequisites: []
+      - id: cosmology/dark-matter-and-dark-energy/dark-matter-candidates
+        title: "Dark matter candidates"
+        summary: "Hypothetical particles such as WIMPs and axions, and other proposals for the nature of dark matter."
+        prerequisites: [cosmology/dark-matter-and-dark-energy/dark-matter-evidence]
+      - id: cosmology/dark-matter-and-dark-energy/dark-matter-searches
+        title: "Dark matter searches"
+        summary: "Direct, indirect and collider experiments looking for non-gravitational signals of dark matter."
+        prerequisites: [cosmology/dark-matter-and-dark-energy/dark-matter-candidates]
+      - id: cosmology/dark-matter-and-dark-energy/accelerating-expansion
+        title: "Accelerating expansion"
+        summary: "Observations of distant supernovae and other probes showing that cosmic expansion is speeding up."
+        prerequisites: []
+      - id: cosmology/dark-matter-and-dark-energy/dark-energy-and-cosmological-constant
+        title: "Dark energy and the cosmological constant"
+        summary: "The unknown component driving cosmic acceleration, modeled by a cosmological constant or dynamical fields."
+        prerequisites: [cosmology/dark-matter-and-dark-energy/accelerating-expansion]

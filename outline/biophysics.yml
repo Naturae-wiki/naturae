@@ -1,0 +1,39 @@
+area: biophysics
+title: "Biophysics"
+sections:
+  - id: biophysics/biophysics
+    title: "Biophysics"
+    from: BIO.01
+    pages:
+      - id: biophysics/biophysics/biomolecules-and-statistical-mechanics
+        title: "Biomolecules and their statistical mechanics"
+        summary: "Statistical mechanics of DNA, RNA and proteins as polymers, including elasticity and thermal fluctuations."
+        prerequisites: []
+      - id: biophysics/biophysics/protein-folding
+        title: "Protein folding"
+        summary: "How a protein chain finds its native structure, described by energy landscapes and folding kinetics."
+        prerequisites: [biophysics/biophysics/biomolecules-and-statistical-mechanics]
+      - id: biophysics/biophysics/biological-membranes
+        title: "Biological membranes"
+        summary: "Lipid bilayers as fluid two-dimensional structures with bending elasticity and selective permeability."
+        prerequisites: [biophysics/biophysics/biomolecules-and-statistical-mechanics]
+      - id: biophysics/biophysics/molecular-motors
+        title: "Molecular motors"
+        summary: "Proteins such as kinesin and myosin that convert chemical energy into directed mechanical motion."
+        prerequisites: [biophysics/biophysics/biomolecules-and-statistical-mechanics]
+      - id: biophysics/biophysics/ion-channels
+        title: "Ion channels"
+        summary: "Membrane proteins that selectively conduct ions and gate in response to voltage or ligands."
+        prerequisites: [biophysics/biophysics/biological-membranes]
+      - id: biophysics/biophysics/hodgkin-huxley-model
+        title: "Hodgkin-Huxley model"
+        summary: "Model of the nerve action potential based on voltage-dependent sodium and potassium conductances."
+        prerequisites: [biophysics/biophysics/ion-channels]
+      - id: biophysics/biophysics/optical-tweezers
+        title: "Optical tweezers"
+        summary: "Focused laser beams that trap and manipulate microscopic particles and measure piconewton forces."
+        prerequisites: [biophysics/biophysics/molecular-motors]
+      - id: biophysics/biophysics/fluorescence-microscopy
+        title: "Fluorescence microscopy"
+        summary: "Imaging technique using fluorescent labels to visualize molecules and structures in cells."
+        prerequisites: [biophysics/biophysics/biological-membranes]

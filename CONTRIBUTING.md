@@ -62,6 +62,7 @@ Naturae uses AI agents to write first drafts, under strict rules:
 - their pages start as `ai-draft` with `generated_by`;
 - they can **never** mark a page `reviewed` or add entries to `reviews`;
 - a draft becomes `reviewed` only through a separate PR by a reviewer, after reading it.
+- when they check a page against a source, they list it in `references` (title, author, `https` url, license, optional note). Only public-domain or CC0 / CC BY / CC BY-SA works are allowed there; the page text is always original.
 
 ## Checking locally
 

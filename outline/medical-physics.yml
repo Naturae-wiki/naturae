@@ -1,0 +1,43 @@
+area: medical-physics
+title: "Medical physics"
+sections:
+  - id: medical-physics/medical-physics
+    title: "Medical physics"
+    from: MED.01
+    pages:
+      - id: medical-physics/medical-physics/radiation-dosimetry
+        title: "Dosimetry"
+        summary: "Quantities and methods for measuring the energy that ionizing radiation deposits in matter and tissue."
+        prerequisites: []
+      - id: medical-physics/medical-physics/radiation-protection
+        title: "Radiation protection"
+        summary: "Principles and limits for protecting people from ionizing radiation, based on dose and risk."
+        prerequisites: [medical-physics/medical-physics/radiation-dosimetry]
+      - id: medical-physics/medical-physics/photon-radiotherapy
+        title: "Photon radiotherapy"
+        summary: "Treatment of cancer with high-energy photon beams, including dose delivery and treatment planning."
+        prerequisites: [medical-physics/medical-physics/radiation-dosimetry]
+      - id: medical-physics/medical-physics/hadron-therapy
+        title: "Hadron therapy"
+        summary: "Cancer treatment with protons or heavy ions exploiting the Bragg peak to spare healthy tissue."
+        prerequisites: [medical-physics/medical-physics/photon-radiotherapy]
+      - id: medical-physics/medical-physics/x-ray-imaging-and-ct
+        title: "X-ray imaging and CT"
+        summary: "Imaging based on X-ray attenuation, with tomographic reconstruction in computed tomography."
+        prerequisites: [medical-physics/medical-physics/radiation-dosimetry]
+      - id: medical-physics/medical-physics/pet-and-spect
+        title: "PET and SPECT"
+        summary: "Nuclear medicine imaging that detects radiotracer emissions to map physiological function."
+        prerequisites: [medical-physics/medical-physics/x-ray-imaging-and-ct]
+      - id: medical-physics/medical-physics/magnetic-resonance-imaging
+        title: "Magnetic resonance imaging"
+        summary: "Imaging using nuclear magnetic resonance of hydrogen nuclei to produce detailed soft-tissue images."
+        prerequisites: []
+      - id: medical-physics/medical-physics/ultrasound-imaging
+        title: "Ultrasound imaging"
+        summary: "Imaging with high-frequency sound waves reflected by tissue interfaces, including Doppler measurements."
+        prerequisites: []
+      - id: medical-physics/medical-physics/medical-image-processing
+        title: "Medical image processing"
+        summary: "Reconstruction, filtering, segmentation and registration techniques applied to medical images."
+        prerequisites: [medical-physics/medical-physics/x-ray-imaging-and-ct]
