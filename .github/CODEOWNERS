@@ -1,0 +1,13 @@
+# Chi deve approvare cosa. Il ruleset su main richiede l'approvazione dei code owner.
+# L'ultima regola che corrisponde vince.
+
+*                       @Naturae-wiki/maintainers
+
+/content/               @Naturae-wiki/reviewers
+/figures/               @Naturae-wiki/reviewers
+/conventions.md         @Naturae-wiki/reviewers
+
+/schema/                @Naturae-wiki/maintainers
+/scripts/               @Naturae-wiki/maintainers
+/katex-macros.json      @Naturae-wiki/maintainers
+/.github/               @Naturae-wiki/maintainers

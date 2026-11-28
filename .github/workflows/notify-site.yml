@@ -1,0 +1,38 @@
+name: notify-site
+
+# Dopo ogni merge su main avvisa il repo privato del sito, che rifà build e deploy.
+# Gira solo su push a main, quindi mai con codice di una PR non approvata.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "figures/**"
+      - "katex-macros.json"
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    if: vars.SITE_REPO != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ vars.SITE_REPO }}
+
+      - name: repository_dispatch → sito
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          OWNER: ${{ github.repository_owner }}
+          SITE_REPO: ${{ vars.SITE_REPO }}
+          SHA: ${{ github.sha }}
+        run: |
+          gh api "repos/$OWNER/$SITE_REPO/dispatches" \
+            -f event_type=content-updated \
+            -f "client_payload[sha]=$SHA"

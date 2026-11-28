@@ -1,0 +1,33 @@
+name: Proponi una pagina
+description: Un concetto che manca
+title: "[nuova pagina] "
+labels: [nuova-pagina]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Titolo
+      placeholder: Moto circolare uniforme
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: id proposto
+      placeholder: meccanica/cinematica/moto-circolare-uniforme
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: Prerequisiti
+      description: Pagine (esistenti o da creare) che bisogna conoscere prima
+  - type: textarea
+    id: content
+    attributes:
+      label: Cosa dovrebbe contenere
+  - type: dropdown
+    id: write
+    attributes:
+      label: Vuoi scriverla tu?
+      options:
+        - Sì, apro una PR
+        - No, la propongo soltanto

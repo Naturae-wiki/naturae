@@ -1,0 +1,42 @@
+name: embed
+
+# Aggiorna l'indice vettoriale per l'API RAG dopo ogni merge su main.
+# Disattivato finché la variabile EMBED_ENABLED del repo non vale "true".
+on:
+  push:
+    branches: [main]
+    paths: ["content/**"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC verso AWS, nessuna chiave salvata
+  contents: read
+
+concurrency:
+  group: embed
+  cancel-in-progress: false
+
+jobs:
+  embed:
+    if: vars.EMBED_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements-embed.txt
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_EMBED_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - run: python scripts/embed.py
+        env:
+          VECTOR_BUCKET: ${{ vars.VECTOR_BUCKET }}
+          VECTOR_INDEX: ${{ vars.VECTOR_INDEX }}
+          BEDROCK_REGION: ${{ vars.BEDROCK_REGION }}
+          EMBED_MODEL_ID: ${{ vars.EMBED_MODEL_ID }}

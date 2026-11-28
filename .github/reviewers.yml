@@ -1,0 +1,7 @@
+# Revisori umani autorizzati a registrare revisioni (`reviews`) e a impostare `status: reviewed`.
+# validate.py legge questo file dal branch BASE della PR: aggiungersi qui in una PR non basta.
+# Tienilo allineato con il team @Naturae-wiki/reviewers (questo file è protetto da CODEOWNERS).
+# Non inserire mai account di agenti o bot.
+
+reviewers:
+  - INSERISCI-QUI-IL-TUO-USERNAME-GITHUB
