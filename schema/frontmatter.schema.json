@@ -28,6 +28,22 @@
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
     },
+    "references": {
+      "description": "Sources actually consulted to check this page. Only public-domain or openly licensed works: the page text stays original.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "author", "url", "license"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "author": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "license": { "enum": ["public-domain", "CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "CC-BY-SA-4.0", "CC-BY-SA-3.0"] },
+          "note": { "type": "string", "maxLength": 200, "description": "What was checked, e.g. chapter and equations." }
+        }
+      }
+    },
     "status": {
       "enum": ["ai-draft", "in-review", "reviewed"]
     },

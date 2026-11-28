@@ -9,6 +9,7 @@ Writing and notation rules for every page. If a page needs something that isn't 
 - **Minimal prerequisites:** only the pages *really* needed to understand this one, not everything related.
 - Sections use `##` headings. Each section must stand on its own: it becomes a chunk for the RAG API.
 - Internal links use paths relative to the `.md` file, e.g. `[velocity](velocity.md)`, so they also work on GitHub.
+- **`references`** (optional) lists only the sources actually used to check the page, never a generic reading list. Allowed licenses: public domain, CC0, CC BY, CC BY-SA. Words stay ours: facts and equations can be checked against a source, sentences are not copied or closely paraphrased.
 - Language: English (British or American spelling, but consistent within a page).
 
 ## Formulas (KaTeX)

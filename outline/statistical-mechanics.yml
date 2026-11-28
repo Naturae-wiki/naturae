@@ -35,12 +35,14 @@ sections:
   pages:
   - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
     title: Canonical ensemble and partition function
-    summary: The ensemble of a system at fixed temperature, with all thermodynamics obtained from the partition function.
+    summary: The ensemble of a system at fixed temperature, with all thermodynamics obtained from the partition
+      function.
     prerequisites:
     - statistical-mechanics/foundations/boltzmann-entropy
   - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
     title: Grand canonical ensemble
-    summary: The ensemble of a system exchanging energy and particles with a reservoir, with fixed temperature and chemical potential.
+    summary: The ensemble of a system exchanging energy and particles with a reservoir, with fixed temperature and
+      chemical potential.
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
   - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/fluctuations
@@ -50,7 +52,8 @@ sections:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
   - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/equipartition-theorem
     title: Equipartition theorem
-    summary: Each quadratic degree of freedom contributes half the Boltzmann constant times temperature to the mean energy.
+    summary: Each quadratic degree of freedom contributes half the Boltzmann constant times temperature to the mean
+      energy.
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
   - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/classical-ideal-gas
@@ -59,8 +62,8 @@ sections:
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/equipartition-theorem
-  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/paramagnetism
-    title: Paramagnetism
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/ideal-paramagnet
+    title: Ideal paramagnet
     summary: Alignment of independent magnetic moments with an applied field, giving Curie's law.
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
@@ -73,23 +76,18 @@ sections:
   title: Quantum statistics
   from: STA.03
   pages:
-  - id: statistical-mechanics/quantum-statistics/density-matrix
-    title: Density matrix
-    summary: An operator describing pure and mixed quantum states, giving quantum statistical ensembles.
-    prerequisites:
-    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
   - id: statistical-mechanics/quantum-statistics/bose-einstein-statistics
     title: Bose-Einstein statistics
     summary: The distribution of identical bosons over single-particle states, favouring multiple occupation.
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
-    - statistical-mechanics/quantum-statistics/density-matrix
+    - quantum-mechanics/open-systems/density-matrix
   - id: statistical-mechanics/quantum-statistics/fermi-dirac-statistics
     title: Fermi-Dirac statistics
     summary: The distribution of identical fermions, limited to one particle per state by the Pauli principle.
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
-    - statistical-mechanics/quantum-statistics/density-matrix
+    - quantum-mechanics/open-systems/density-matrix
   - id: statistical-mechanics/quantum-statistics/degenerate-fermi-gas
     title: Degenerate Fermi gas
     summary: A fermion gas at low temperature, filling states up to the Fermi energy.
@@ -105,15 +103,16 @@ sections:
     summary: The thermal spectrum of a photon gas, given by Planck's law.
     prerequisites:
     - statistical-mechanics/quantum-statistics/bose-einstein-statistics
-  - id: statistical-mechanics/quantum-statistics/phonons
-    title: Phonons
+  - id: statistical-mechanics/quantum-statistics/phonon-gas
+    title: Phonon gas
     summary: Quantised lattice vibrations treated as a gas of bosonic quasiparticles.
     prerequisites:
     - statistical-mechanics/quantum-statistics/bose-einstein-statistics
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/einstein-and-debye-solids
   - id: statistical-mechanics/quantum-statistics/electron-gas-in-metals
     title: Electron gas in metals
-    summary: Free-electron model of conduction electrons as a degenerate Fermi gas, explaining specific heat and Pauli paramagnetism.
+    summary: Free-electron model of conduction electrons as a degenerate Fermi gas, explaining specific heat and
+      Pauli paramagnetism.
     prerequisites:
     - statistical-mechanics/quantum-statistics/degenerate-fermi-gas
   - id: statistical-mechanics/quantum-statistics/compact-stars
@@ -146,7 +145,8 @@ sections:
   pages:
   - id: statistical-mechanics/critical-phenomena/ising-model
     title: Ising model
-    summary: A lattice of binary spins with nearest-neighbour interactions, the simplest model of a phase transition, solved exactly in one and two dimensions.
+    summary: A lattice of binary spins with nearest-neighbour interactions, the simplest model of a phase transition,
+      solved exactly in one and two dimensions.
     prerequisites:
     - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
   - id: statistical-mechanics/critical-phenomena/mean-field-theory
@@ -166,7 +166,8 @@ sections:
     - statistical-mechanics/critical-phenomena/landau-theory
   - id: statistical-mechanics/critical-phenomena/scaling-hypothesis
     title: Scaling
-    summary: The hypothesis that singular parts of thermodynamic functions are homogeneous, relating different critical exponents.
+    summary: The hypothesis that singular parts of thermodynamic functions are homogeneous, relating different critical
+      exponents.
     prerequisites:
     - statistical-mechanics/critical-phenomena/critical-exponents
   - id: statistical-mechanics/critical-phenomena/universality
@@ -174,16 +175,17 @@ sections:
     summary: Different systems share the same critical exponents when they have the same symmetry and dimensionality.
     prerequisites:
     - statistical-mechanics/critical-phenomena/scaling-hypothesis
-  - id: statistical-mechanics/critical-phenomena/renormalization-group
-    title: Renormalization group
-    summary: Coarse-graining procedure of Kadanoff and Wilson that explains scaling and universality through flows in parameter space.
+  - id: statistical-mechanics/critical-phenomena/renormalization-group-and-universality
+    title: Renormalization group and universality
+    summary: Coarse-graining procedure of Kadanoff and Wilson that explains scaling and universality through flows
+      in parameter space.
     prerequisites:
     - statistical-mechanics/critical-phenomena/universality
   - id: statistical-mechanics/critical-phenomena/on-models
     title: O(n) models
     summary: Spin models with continuous O(n) symmetry, including XY and Heisenberg models.
     prerequisites:
-    - statistical-mechanics/critical-phenomena/renormalization-group
+    - statistical-mechanics/critical-phenomena/renormalization-group-and-universality
   - id: statistical-mechanics/critical-phenomena/bkt-transition
     title: Berezinskii-Kosterlitz-Thouless transition
     summary: A topological transition in two-dimensional XY systems driven by the unbinding of vortex pairs.
@@ -300,7 +302,8 @@ sections:
     - statistical-mechanics/disordered-and-complex-systems/spin-glasses
   - id: statistical-mechanics/disordered-and-complex-systems/networks
     title: Networks
-    summary: Graphs of nodes and links studied with statistical tools, including degree distributions and small-world and scale-free structure.
+    summary: Graphs of nodes and links studied with statistical tools, including degree distributions and small-world
+      and scale-free structure.
     prerequisites:
     - statistical-mechanics/critical-phenomena/percolation
   - id: statistical-mechanics/disordered-and-complex-systems/information-and-statistical-mechanics

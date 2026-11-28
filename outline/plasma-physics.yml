@@ -1,127 +1,151 @@
 area: plasma-physics
-title: "Plasma physics"
+title: Plasma physics
 sections:
-  - id: plasma-physics/basic-concepts
-    title: "Basic concepts"
-    from: PLA.01
-    pages:
-      - id: plasma-physics/basic-concepts/plasma-state
-        title: "The plasma state"
-        summary: "An ionized gas of free charges that exhibits collective behavior and quasi-neutrality."
-        prerequisites: []
-      - id: plasma-physics/basic-concepts/debye-length
-        title: "Debye length"
-        summary: "The distance over which a plasma screens an electric charge, setting the scale of quasi-neutrality."
-        prerequisites: [plasma-physics/basic-concepts/plasma-state]
-      - id: plasma-physics/basic-concepts/plasma-frequency
-        title: "Plasma frequency"
-        summary: "The natural frequency of collective electron oscillations in a plasma."
-        prerequisites: [plasma-physics/basic-concepts/debye-length]
-      - id: plasma-physics/basic-concepts/single-particle-motion-in-fields
-        title: "Single-particle motion in fields"
-        summary: "Motion of a charged particle in electric and magnetic fields, including gyration around field lines."
-        prerequisites: [plasma-physics/basic-concepts/plasma-state]
-      - id: plasma-physics/basic-concepts/guiding-center-drifts
-        title: "Guiding center drifts"
-        summary: "Slow drift of the gyration center due to field gradients, curvature and external forces such as E cross B."
-        prerequisites: [plasma-physics/basic-concepts/single-particle-motion-in-fields]
-      - id: plasma-physics/basic-concepts/magnetic-mirrors-and-adiabatic-invariants
-        title: "Magnetic mirrors and adiabatic invariants"
-        summary: "Conserved quantities such as the magnetic moment that explain particle trapping in magnetic mirrors."
-        prerequisites: [plasma-physics/basic-concepts/guiding-center-drifts]
-  - id: plasma-physics/kinetic-theory-of-plasmas
-    title: "Kinetic theory of plasmas"
-    from: PLA.02
-    pages:
-      - id: plasma-physics/kinetic-theory-of-plasmas/vlasov-equation
-        title: "Vlasov equation"
-        summary: "The collisionless kinetic equation for the particle distribution function in phase space under self-consistent fields."
-        prerequisites: []
-      - id: plasma-physics/kinetic-theory-of-plasmas/landau-damping
-        title: "Landau damping"
-        summary: "Collisionless damping of plasma waves through resonant energy exchange with particles."
-        prerequisites: [plasma-physics/kinetic-theory-of-plasmas/vlasov-equation]
-      - id: plasma-physics/kinetic-theory-of-plasmas/plasma-collisions
-        title: "Coulomb collisions"
-        summary: "Cumulative small-angle Coulomb scattering that relaxes plasmas toward equilibrium."
-        prerequisites: [plasma-physics/kinetic-theory-of-plasmas/vlasov-equation]
-      - id: plasma-physics/kinetic-theory-of-plasmas/fokker-planck-equation
-        title: "Fokker-Planck equation"
-        summary: "The kinetic equation describing collisional diffusion and drag in velocity space."
-        prerequisites: [plasma-physics/kinetic-theory-of-plasmas/plasma-collisions]
-  - id: plasma-physics/magnetohydrodynamics
-    title: "Magnetohydrodynamics"
-    from: PLA.03
-    pages:
-      - id: plasma-physics/magnetohydrodynamics/fluid-description-of-plasmas
-        title: "Fluid description of plasmas"
-        summary: "Moment equations that reduce kinetic theory to fluid equations for density, flow and pressure."
-        prerequisites: []
-      - id: plasma-physics/magnetohydrodynamics/mhd-equations
-        title: "MHD equations"
-        summary: "Single-fluid equations coupling fluid motion to Maxwell's equations for a conducting plasma."
-        prerequisites: [plasma-physics/magnetohydrodynamics/fluid-description-of-plasmas]
-      - id: plasma-physics/magnetohydrodynamics/frozen-in-flux
-        title: "Frozen-in magnetic flux"
-        summary: "In ideal MHD, magnetic field lines are carried with the fluid flow."
-        prerequisites: [plasma-physics/magnetohydrodynamics/mhd-equations]
-      - id: plasma-physics/magnetohydrodynamics/alfven-waves
-        title: "Alfven waves"
-        summary: "Transverse waves propagating along magnetic field lines, with magnetic tension as the restoring force."
-        prerequisites: [plasma-physics/magnetohydrodynamics/mhd-equations]
-      - id: plasma-physics/magnetohydrodynamics/magnetic-reconnection
-        title: "Magnetic reconnection"
-        summary: "Rearrangement of magnetic field topology that converts magnetic energy into heat and kinetic energy."
-        prerequisites: [plasma-physics/magnetohydrodynamics/frozen-in-flux]
-      - id: plasma-physics/magnetohydrodynamics/dynamo-theory
-        title: "Dynamo theory"
-        summary: "Generation and maintenance of magnetic fields by the motion of conducting fluids."
-        prerequisites: [plasma-physics/magnetohydrodynamics/frozen-in-flux]
-  - id: plasma-physics/waves-and-instabilities
-    title: "Waves and instabilities"
-    from: PLA.04
-    pages:
-      - id: plasma-physics/waves-and-instabilities/langmuir-waves
-        title: "Langmuir waves"
-        summary: "Electrostatic electron oscillations in a plasma with thermal dispersion."
-        prerequisites: []
-      - id: plasma-physics/waves-and-instabilities/electromagnetic-waves-in-plasmas
-        title: "Electromagnetic waves in plasmas"
-        summary: "Propagation of light in plasmas, with cutoffs, dispersion and magnetized modes."
-        prerequisites: [plasma-physics/waves-and-instabilities/langmuir-waves]
-      - id: plasma-physics/waves-and-instabilities/ion-acoustic-waves
-        title: "Ion acoustic waves"
-        summary: "Low-frequency electrostatic waves where ion inertia and electron pressure provide the restoring force."
-        prerequisites: [plasma-physics/waves-and-instabilities/langmuir-waves]
-      - id: plasma-physics/waves-and-instabilities/two-stream-instability
-        title: "Two-stream instability"
-        summary: "Instability driven by counter-streaming particle beams that amplifies electrostatic waves."
-        prerequisites: [plasma-physics/waves-and-instabilities/langmuir-waves]
-      - id: plasma-physics/waves-and-instabilities/mhd-instabilities
-        title: "MHD instabilities"
-        summary: "Macroscopic instabilities of magnetized plasmas such as kink, sausage and interchange modes."
-        prerequisites: [plasma-physics/magnetohydrodynamics/mhd-equations]
-  - id: plasma-physics/fusion-and-space-plasmas
-    title: "Fusion and space plasmas"
-    from: PLA.05
-    pages:
-      - id: plasma-physics/fusion-and-space-plasmas/fusion-energy-conditions
-        title: "Conditions for fusion"
-        summary: "Reaction rates and the Lawson criterion for net energy gain from thermonuclear fusion."
-        prerequisites: []
-      - id: plasma-physics/fusion-and-space-plasmas/magnetic-confinement-and-tokamaks
-        title: "Magnetic confinement and tokamaks"
-        summary: "Toroidal magnetic configurations that confine hot plasma, with the tokamak as the leading design."
-        prerequisites: [plasma-physics/fusion-and-space-plasmas/fusion-energy-conditions, plasma-physics/basic-concepts/guiding-center-drifts]
-      - id: plasma-physics/fusion-and-space-plasmas/inertial-confinement-fusion
-        title: "Inertial confinement fusion"
-        summary: "Compression of fuel capsules by lasers or other drivers to reach fusion conditions briefly."
-        prerequisites: [plasma-physics/fusion-and-space-plasmas/fusion-energy-conditions]
-      - id: plasma-physics/fusion-and-space-plasmas/solar-wind
-        title: "Solar wind"
-        summary: "The continuous outflow of magnetized plasma from the Sun filling the heliosphere."
-        prerequisites: [plasma-physics/magnetohydrodynamics/mhd-equations]
-      - id: plasma-physics/fusion-and-space-plasmas/planetary-magnetospheres
-        title: "Planetary magnetospheres"
-        summary: "Regions dominated by a planet's magnetic field and shaped by interaction with the solar wind."
-        prerequisites: [plasma-physics/fusion-and-space-plasmas/solar-wind]
+- id: plasma-physics/basic-concepts
+  title: Basic concepts
+  from: PLA.01
+  pages:
+  - id: plasma-physics/basic-concepts/plasma-state
+    title: The plasma state
+    summary: An ionized gas of free charges that exhibits collective behavior and quasi-neutrality.
+    prerequisites: []
+  - id: plasma-physics/basic-concepts/debye-length
+    title: Debye length
+    summary: The distance over which a plasma screens an electric charge, setting the scale of quasi-neutrality.
+    prerequisites:
+    - plasma-physics/basic-concepts/plasma-state
+  - id: plasma-physics/basic-concepts/plasma-frequency
+    title: Plasma frequency
+    summary: The natural frequency of collective electron oscillations in a plasma.
+    prerequisites:
+    - plasma-physics/basic-concepts/debye-length
+  - id: plasma-physics/basic-concepts/single-particle-motion-in-fields
+    title: Single-particle motion in fields
+    summary: Motion of a charged particle in electric and magnetic fields, including gyration around field lines.
+    prerequisites:
+    - plasma-physics/basic-concepts/plasma-state
+  - id: plasma-physics/basic-concepts/guiding-center-drifts
+    title: Guiding center drifts
+    summary: Slow drift of the gyration center due to field gradients, curvature and external forces such as E cross
+      B.
+    prerequisites:
+    - plasma-physics/basic-concepts/single-particle-motion-in-fields
+  - id: plasma-physics/basic-concepts/magnetic-mirrors-and-adiabatic-invariants
+    title: Magnetic mirrors and adiabatic invariants
+    summary: Conserved quantities such as the magnetic moment that explain particle trapping in magnetic mirrors.
+    prerequisites:
+    - plasma-physics/basic-concepts/guiding-center-drifts
+- id: plasma-physics/kinetic-theory-of-plasmas
+  title: Kinetic theory of plasmas
+  from: PLA.02
+  pages:
+  - id: plasma-physics/kinetic-theory-of-plasmas/vlasov-equation
+    title: Vlasov equation
+    summary: The collisionless kinetic equation for the particle distribution function in phase space under self-consistent
+      fields.
+    prerequisites: []
+  - id: plasma-physics/kinetic-theory-of-plasmas/landau-damping
+    title: Landau damping
+    summary: Collisionless damping of plasma waves through resonant energy exchange with particles.
+    prerequisites:
+    - plasma-physics/kinetic-theory-of-plasmas/vlasov-equation
+  - id: plasma-physics/kinetic-theory-of-plasmas/plasma-collisions
+    title: Coulomb collisions
+    summary: Cumulative small-angle Coulomb scattering that relaxes plasmas toward equilibrium.
+    prerequisites:
+    - plasma-physics/kinetic-theory-of-plasmas/vlasov-equation
+  - id: plasma-physics/kinetic-theory-of-plasmas/fokker-planck-collision-operator
+    title: Fokker-Planck collision operator
+    summary: The kinetic equation describing collisional diffusion and drag in velocity space.
+    prerequisites:
+    - plasma-physics/kinetic-theory-of-plasmas/plasma-collisions
+- id: plasma-physics/magnetohydrodynamics
+  title: Magnetohydrodynamics
+  from: PLA.03
+  pages:
+  - id: plasma-physics/magnetohydrodynamics/fluid-description-of-plasmas
+    title: Fluid description of plasmas
+    summary: Moment equations that reduce kinetic theory to fluid equations for density, flow and pressure.
+    prerequisites: []
+  - id: plasma-physics/magnetohydrodynamics/mhd-equations
+    title: MHD equations
+    summary: Single-fluid equations coupling fluid motion to Maxwell's equations for a conducting plasma.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/fluid-description-of-plasmas
+  - id: plasma-physics/magnetohydrodynamics/frozen-in-flux
+    title: Frozen-in magnetic flux
+    summary: In ideal MHD, magnetic field lines are carried with the fluid flow.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/mhd-equations
+  - id: plasma-physics/magnetohydrodynamics/alfven-waves
+    title: Alfven waves
+    summary: Transverse waves propagating along magnetic field lines, with magnetic tension as the restoring force.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/mhd-equations
+  - id: plasma-physics/magnetohydrodynamics/magnetic-reconnection
+    title: Magnetic reconnection
+    summary: Rearrangement of magnetic field topology that converts magnetic energy into heat and kinetic energy.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/frozen-in-flux
+  - id: plasma-physics/magnetohydrodynamics/dynamo-theory
+    title: Dynamo theory
+    summary: Generation and maintenance of magnetic fields by the motion of conducting fluids.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/frozen-in-flux
+- id: plasma-physics/waves-and-instabilities
+  title: Waves and instabilities
+  from: PLA.04
+  pages:
+  - id: plasma-physics/waves-and-instabilities/langmuir-waves
+    title: Langmuir waves
+    summary: Electrostatic electron oscillations in a plasma with thermal dispersion.
+    prerequisites: []
+  - id: plasma-physics/waves-and-instabilities/electromagnetic-waves-in-plasmas
+    title: Electromagnetic waves in plasmas
+    summary: Propagation of light in plasmas, with cutoffs, dispersion and magnetized modes.
+    prerequisites:
+    - plasma-physics/waves-and-instabilities/langmuir-waves
+  - id: plasma-physics/waves-and-instabilities/ion-acoustic-waves
+    title: Ion acoustic waves
+    summary: Low-frequency electrostatic waves where ion inertia and electron pressure provide the restoring force.
+    prerequisites:
+    - plasma-physics/waves-and-instabilities/langmuir-waves
+  - id: plasma-physics/waves-and-instabilities/two-stream-instability
+    title: Two-stream instability
+    summary: Instability driven by counter-streaming particle beams that amplifies electrostatic waves.
+    prerequisites:
+    - plasma-physics/waves-and-instabilities/langmuir-waves
+  - id: plasma-physics/waves-and-instabilities/mhd-instabilities
+    title: MHD instabilities
+    summary: Macroscopic instabilities of magnetized plasmas such as kink, sausage and interchange modes.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/mhd-equations
+- id: plasma-physics/fusion-and-space-plasmas
+  title: Fusion and space plasmas
+  from: PLA.05
+  pages:
+  - id: plasma-physics/fusion-and-space-plasmas/fusion-energy-conditions
+    title: Conditions for fusion
+    summary: Reaction rates and the Lawson criterion for net energy gain from thermonuclear fusion.
+    prerequisites: []
+  - id: plasma-physics/fusion-and-space-plasmas/magnetic-confinement-and-tokamaks
+    title: Magnetic confinement and tokamaks
+    summary: Toroidal magnetic configurations that confine hot plasma, with the tokamak as the leading design.
+    prerequisites:
+    - plasma-physics/fusion-and-space-plasmas/fusion-energy-conditions
+    - plasma-physics/basic-concepts/guiding-center-drifts
+  - id: plasma-physics/fusion-and-space-plasmas/inertial-confinement-fusion
+    title: Inertial confinement fusion
+    summary: Compression of fuel capsules by lasers or other drivers to reach fusion conditions briefly.
+    prerequisites:
+    - plasma-physics/fusion-and-space-plasmas/fusion-energy-conditions
+  - id: plasma-physics/fusion-and-space-plasmas/solar-wind
+    title: Solar wind
+    summary: The continuous outflow of magnetized plasma from the Sun filling the heliosphere.
+    prerequisites:
+    - plasma-physics/magnetohydrodynamics/mhd-equations
+  - id: plasma-physics/fusion-and-space-plasmas/planetary-magnetospheres
+    title: Planetary magnetospheres
+    summary: Regions dominated by a planet's magnetic field and shaped by interaction with the solar wind.
+    prerequisites:
+    - plasma-physics/fusion-and-space-plasmas/solar-wind

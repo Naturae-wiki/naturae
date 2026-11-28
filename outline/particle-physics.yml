@@ -41,14 +41,9 @@ sections:
     summary: Transformation exchanging particles with antiparticles, with its eigenvalue C.
     prerequisites:
     - particle-physics/overview/particles-and-interactions
-  - id: particle-physics/symmetries/parity
-    title: Parity
+  - id: particle-physics/symmetries/intrinsic-parity
+    title: Intrinsic parity of particles
     summary: Spatial inversion symmetry and the intrinsic parities of particles.
-    prerequisites:
-    - particle-physics/overview/particles-and-interactions
-  - id: particle-physics/symmetries/time-reversal
-    title: Time reversal
-    summary: Reversal of the direction of time and its consequences for particle processes.
     prerequisites:
     - particle-physics/overview/particles-and-interactions
   - id: particle-physics/symmetries/cpt-theorem
@@ -56,8 +51,8 @@ sections:
     summary: Any Lorentz-invariant local quantum field theory is symmetric under the combination of C, P and T.
     prerequisites:
     - particle-physics/symmetries/charge-conjugation
-    - particle-physics/symmetries/parity
-    - particle-physics/symmetries/time-reversal
+    - particle-physics/symmetries/intrinsic-parity
+    - quantum-mechanics/symmetries/time-reversal
   - id: particle-physics/symmetries/particle-isospin
     title: Isospin of hadrons
     summary: SU(2) symmetry relating up and down quarks and grouping hadrons into charge multiplets.
@@ -70,7 +65,8 @@ sections:
     - particle-physics/symmetries/particle-isospin
   - id: particle-physics/symmetries/quark-model
     title: Quark model
-    summary: Classification of hadrons as bound states of quarks, mesons as quark-antiquark and baryons as three quarks.
+    summary: Classification of hadrons as bound states of quarks, mesons as quark-antiquark and baryons as three
+      quarks.
     prerequisites:
     - particle-physics/symmetries/flavor-su3
   - id: particle-physics/symmetries/hadron-multiplets
@@ -84,7 +80,8 @@ sections:
   pages:
   - id: particle-physics/electromagnetic-and-strong-interactions/phenomenological-qed
     title: Phenomenological QED
-    summary: Electromagnetic scattering and annihilation processes such as Bhabha and Compton scattering, at tree level.
+    summary: Electromagnetic scattering and annihilation processes such as Bhabha and Compton scattering, at tree
+      level.
     prerequisites:
     - particle-physics/overview/cross-sections
     - particle-physics/overview/relativistic-kinematics
@@ -128,7 +125,7 @@ sections:
     summary: The weak current has vector minus axial-vector form, coupling only to left-handed fermions.
     prerequisites:
     - particle-physics/weak-interactions/fermi-theory
-    - particle-physics/symmetries/parity
+    - particle-physics/symmetries/intrinsic-parity
   - id: particle-physics/weak-interactions/w-and-z-bosons
     title: W and Z bosons
     summary: The massive mediators of the weak interaction, their couplings and discovery.
@@ -146,7 +143,7 @@ sections:
     prerequisites:
     - particle-physics/weak-interactions/ckm-matrix
     - particle-physics/symmetries/charge-conjugation
-    - particle-physics/symmetries/parity
+    - particle-physics/symmetries/intrinsic-parity
   - id: particle-physics/weak-interactions/k-and-b-mesons
     title: K and B mesons
     summary: Neutral meson systems showing flavor oscillation and CP violation, key to studying the weak interaction.
@@ -162,29 +159,25 @@ sections:
     prerequisites:
     - particle-physics/electromagnetic-and-strong-interactions/color
     - particle-physics/weak-interactions/w-and-z-bosons
-  - id: particle-physics/standard-model/higgs-mechanism
-    title: Higgs mechanism
-    summary: Spontaneous electroweak symmetry breaking giving mass to W and Z bosons and leaving a physical Higgs boson.
-    prerequisites:
-    - particle-physics/standard-model/standard-model-gauge-group
   - id: particle-physics/standard-model/fermion-masses
     title: Fermion masses
     summary: Masses of quarks and leptons from Yukawa couplings to the Higgs field.
     prerequisites:
-    - particle-physics/standard-model/higgs-mechanism
+    - quantum-field-theory/electroweak-theory/higgs-mechanism
     - particle-physics/weak-interactions/ckm-matrix
   - id: particle-physics/standard-model/precision-tests
     title: Precision tests of the Standard Model
     summary: Comparison of measured electroweak observables with predictions, constraining parameters and new physics.
     prerequisites:
-    - particle-physics/standard-model/higgs-mechanism
+    - quantum-field-theory/electroweak-theory/higgs-mechanism
 - id: particle-physics/neutrinos
   title: Neutrinos
   from: PAR.06
   pages:
   - id: particle-physics/neutrinos/neutrino-oscillations
     title: Neutrino oscillations
-    summary: Flavor change of neutrinos in flight due to mixing and mass differences, evidence for nonzero neutrino mass.
+    summary: Flavor change of neutrinos in flight due to mixing and mass differences, evidence for nonzero neutrino
+      mass.
     prerequisites:
     - particle-physics/weak-interactions/w-and-z-bosons
   - id: particle-physics/neutrinos/pmns-matrix
@@ -210,11 +203,12 @@ sections:
   pages:
   - id: particle-physics/beyond-the-standard-model/grand-unification
     title: Grand unification
-    summary: Merging the three gauge couplings into a single group such as SU(5) at very high energy, predicting proton decay.
+    summary: Merging the three gauge couplings into a single group such as SU(5) at very high energy, predicting
+      proton decay.
     prerequisites:
     - particle-physics/standard-model/standard-model-gauge-group
-  - id: particle-physics/beyond-the-standard-model/supersymmetry
-    title: Supersymmetry
+  - id: particle-physics/beyond-the-standard-model/supersymmetry-phenomenology
+    title: Supersymmetry phenomenology
     summary: Symmetry relating bosons and fermions, doubling the particle spectrum and stabilizing the Higgs mass.
     prerequisites:
     - particle-physics/standard-model/standard-model-gauge-group
@@ -233,4 +227,4 @@ sections:
     title: Hierarchy problem
     summary: The puzzle of why the Higgs mass is so small compared with the Planck scale, requiring large cancellations.
     prerequisites:
-    - particle-physics/standard-model/higgs-mechanism
+    - quantum-field-theory/electroweak-theory/higgs-mechanism
