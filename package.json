@@ -1,0 +1,13 @@
+{
+  "name": "naturae-content",
+  "private": true,
+  "description": "Validation tools for Naturae content",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "validate": "python3 scripts/validate.py"
+  },
+  "devDependencies": {
+    "katex": "^0.16.11"
+  }
+}

@@ -1,0 +1,50 @@
+# Naturae conventions
+
+Writing and notation rules for every page. If a page needs something that isn't here, open an issue labelled `notation` before inventing a new symbol.
+
+## Pages
+
+- **One page = one concept.** If a page grows beyond 4–5 sections, it is probably two concepts.
+- **`id` = path** of the file inside `content/`, without `.md`, lowercase with hyphens: `mechanics/kinematics/velocity`. Never change it after publishing: links, the concept graph and the RAG API depend on it.
+- **Minimal prerequisites:** only the pages *really* needed to understand this one, not everything related.
+- Sections use `##` headings. Each section must stand on its own: it becomes a chunk for the RAG API.
+- Internal links use paths relative to the `.md` file, e.g. `[velocity](velocity.md)`, so they also work on GitHub.
+- Language: English (British or American spelling, but consistent within a page).
+
+## Formulas (KaTeX)
+
+- Inline `$...$`, display `$$...$$` on their own lines.
+- A literal dollar sign is written `\$`.
+- Available macros (defined in `katex-macros.json`, shared by validation and the site):
+
+| Macro | Result | Use |
+|---|---|---|
+| `\dd` | $\mathrm{d}$ | differential: `\frac{\dd x}{\dd t}` |
+| `\uI`, `\uJ`, `\uK` | $\hat\imath, \hat\jmath, \hat k$ | Cartesian unit vectors |
+| `\vers{u}` | $\hat u$ | generic unit vector |
+| `\unit{m/s}` | $\,\mathrm{m/s}$ | unit after a number |
+
+## Notation
+
+- Vectors: `\vec r`; magnitude `|\vec r|`, or `r` when unambiguous.
+- Time derivatives: `\dot x`, `\ddot x`, or `\frac{\dd x}{\dd t}`.
+- Finite changes: `\Delta`.
+- Descriptive subscripts in upright text: `\vec v_\text{avg}`.
+- Quantities: $t$ time, $\vec r$ position, $\vec v$ velocity, $\vec a$ acceleration, $m$ mass, $\vec F$ force, $\vec p$ momentum, $E$ energy, $T$ absolute temperature.
+- Dimensions in square brackets: $[L]$, $[M]$, $[T]$, $[\Theta]$.
+
+## Units
+
+- SI units, set upright (`\mathrm{}` or `\unit{}`), separated from the number by a thin space.
+- Decimal separator: **point**, e.g. `9.81\unit{m/s^2}`.
+
+## Rigour and checks
+
+- Every important result gets a **dimensional check** and, where possible, a **limiting case** (e.g. $\theta \to 0$, $m \to \infty$).
+- In proofs, no "it is easy to see": if a step isn't obvious, write it out.
+- Numerical examples have explicit units and numbers anyone can check.
+
+## Figures
+
+- Generated from code in `figures/` (see `figures/README.md`), never hand-drawn or downloaded from the web.
+- Lightweight SVGs, no colour as the only carrier of information.

@@ -1,0 +1,33 @@
+name: Propose a page
+description: A concept that's missing
+title: "[new page] "
+labels: [new-page]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      placeholder: Uniform circular motion
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Proposed id
+      placeholder: mechanics/kinematics/uniform-circular-motion
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: Prerequisites
+      description: Pages (existing or to be written) one needs to know first
+  - type: textarea
+    id: content
+    attributes:
+      label: What it should cover
+  - type: dropdown
+    id: write
+    attributes:
+      label: Do you want to write it?
+      options:
+        - Yes, I'll open a PR
+        - No, just proposing it

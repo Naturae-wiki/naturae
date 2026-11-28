@@ -1,0 +1,7 @@
+# Human reviewers allowed to record reviews (`reviews`) and set `status: reviewed`.
+# validate.py reads this file from the PR's BASE branch: adding yourself in a PR is not enough.
+# Keep it in sync with the @Naturae-wiki/reviewers team (this file is protected by CODEOWNERS).
+# Never list agent or bot accounts.
+
+reviewers:
+  - YOUR-GITHUB-USERNAME

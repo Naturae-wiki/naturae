@@ -1,0 +1,13 @@
+# Who must approve what. The main ruleset requires code owner approval.
+# The last matching rule wins.
+
+*                       @Naturae-wiki/maintainers
+
+/content/               @Naturae-wiki/reviewers
+/figures/               @Naturae-wiki/reviewers
+/conventions.md         @Naturae-wiki/reviewers
+
+/schema/                @Naturae-wiki/maintainers
+/scripts/               @Naturae-wiki/maintainers
+/katex-macros.json      @Naturae-wiki/maintainers
+/.github/               @Naturae-wiki/maintainers

@@ -1,0 +1,29 @@
+name: Report a mistake
+description: A physics error, a wrong formula, a typo or an unclear step
+title: "[errata] "
+labels: [errata]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Link to the page on naturae.wiki, or its path in content/
+      placeholder: https://naturae.wiki/mechanics/kinematics/velocity
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: You can use LaTeX between $...$
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or reasoning
+      description: A reference text, a calculation, a dimensional check or a limiting case

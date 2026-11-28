@@ -1,0 +1,56 @@
+# EXAMPLE to copy into the PRIVATE site repo as .github/workflows/deploy.yml
+# (this file in naturae/docs is not run).
+# Adapt the build commands to your site generator.
+
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [content-updated]   # sent by naturae/.github/workflows/notify-site.yml
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The content repo is public: no token needed.
+      - uses: actions/checkout@v4
+        with:
+          repository: Naturae-wiki/naturae
+          path: naturae
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build          # reads naturae/content, naturae/figures, naturae/katex-macros.json
+        env:
+          CONTENT_DIR: naturae/content
+      - run: npx pagefind --site dist
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-north-1
+
+      - name: Upload to S3 and invalidate CloudFront
+        env:
+          BUCKET: ${{ vars.SITE_BUCKET }}
+          DISTRIBUTION: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws s3 sync dist "s3://$BUCKET" --delete
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*"
