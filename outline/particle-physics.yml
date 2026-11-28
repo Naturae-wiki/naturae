@@ -1,0 +1,236 @@
+area: particle-physics
+title: Particle physics
+sections:
+- id: particle-physics/overview
+  title: Overview
+  from: PAR.01
+  pages:
+  - id: particle-physics/overview/particles-and-interactions
+    title: Particles and interactions
+    summary: The known elementary particles and the four fundamental forces, with their mediators.
+    prerequisites: []
+  - id: particle-physics/overview/natural-units
+    title: Natural units
+    summary: System where hbar and c are set to one, expressing mass, energy and momentum in electronvolts.
+    prerequisites: []
+  - id: particle-physics/overview/cross-sections
+    title: Cross sections
+    summary: Effective area measuring the probability of a scattering process, related to rate and luminosity.
+    prerequisites: []
+  - id: particle-physics/overview/particle-decays
+    title: Particle decays
+    summary: Decay rates, lifetimes, branching ratios and the Fermi golden rule for unstable particles.
+    prerequisites:
+    - particle-physics/overview/natural-units
+  - id: particle-physics/overview/relativistic-kinematics
+    title: Relativistic kinematics
+    summary: Four-momentum, invariant mass and energy-momentum conservation in particle collisions and decays.
+    prerequisites:
+    - particle-physics/overview/natural-units
+  - id: particle-physics/overview/mandelstam-variables
+    title: Mandelstam variables
+    summary: Lorentz-invariant quantities s, t, u built from four-momenta, describing two-body scattering.
+    prerequisites:
+    - particle-physics/overview/relativistic-kinematics
+- id: particle-physics/symmetries
+  title: Symmetries
+  from: PAR.02
+  pages:
+  - id: particle-physics/symmetries/charge-conjugation
+    title: Charge conjugation
+    summary: Transformation exchanging particles with antiparticles, with its eigenvalue C.
+    prerequisites:
+    - particle-physics/overview/particles-and-interactions
+  - id: particle-physics/symmetries/parity
+    title: Parity
+    summary: Spatial inversion symmetry and the intrinsic parities of particles.
+    prerequisites:
+    - particle-physics/overview/particles-and-interactions
+  - id: particle-physics/symmetries/time-reversal
+    title: Time reversal
+    summary: Reversal of the direction of time and its consequences for particle processes.
+    prerequisites:
+    - particle-physics/overview/particles-and-interactions
+  - id: particle-physics/symmetries/cpt-theorem
+    title: CPT theorem
+    summary: Any Lorentz-invariant local quantum field theory is symmetric under the combination of C, P and T.
+    prerequisites:
+    - particle-physics/symmetries/charge-conjugation
+    - particle-physics/symmetries/parity
+    - particle-physics/symmetries/time-reversal
+  - id: particle-physics/symmetries/particle-isospin
+    title: Isospin of hadrons
+    summary: SU(2) symmetry relating up and down quarks and grouping hadrons into charge multiplets.
+    prerequisites:
+    - particle-physics/overview/particles-and-interactions
+  - id: particle-physics/symmetries/flavor-su3
+    title: Flavor SU(3)
+    summary: Approximate symmetry among up, down and strange quarks organizing hadrons into multiplets.
+    prerequisites:
+    - particle-physics/symmetries/particle-isospin
+  - id: particle-physics/symmetries/quark-model
+    title: Quark model
+    summary: Classification of hadrons as bound states of quarks, mesons as quark-antiquark and baryons as three quarks.
+    prerequisites:
+    - particle-physics/symmetries/flavor-su3
+  - id: particle-physics/symmetries/hadron-multiplets
+    title: Hadron multiplets
+    summary: Octets and decuplets of light mesons and baryons with their masses and quantum numbers.
+    prerequisites:
+    - particle-physics/symmetries/quark-model
+- id: particle-physics/electromagnetic-and-strong-interactions
+  title: Electromagnetic and strong interactions
+  from: PAR.03
+  pages:
+  - id: particle-physics/electromagnetic-and-strong-interactions/phenomenological-qed
+    title: Phenomenological QED
+    summary: Electromagnetic scattering and annihilation processes such as Bhabha and Compton scattering, at tree level.
+    prerequisites:
+    - particle-physics/overview/cross-sections
+    - particle-physics/overview/relativistic-kinematics
+  - id: particle-physics/electromagnetic-and-strong-interactions/deep-inelastic-scattering
+    title: Deep inelastic scattering
+    summary: High-energy lepton scattering off nucleons revealing pointlike constituents and structure functions.
+    prerequisites:
+    - particle-physics/electromagnetic-and-strong-interactions/phenomenological-qed
+  - id: particle-physics/electromagnetic-and-strong-interactions/parton-model
+    title: Parton model
+    summary: Description of the nucleon as a collection of free partons carrying momentum fractions, with scaling.
+    prerequisites:
+    - particle-physics/electromagnetic-and-strong-interactions/deep-inelastic-scattering
+  - id: particle-physics/electromagnetic-and-strong-interactions/color
+    title: Color
+    summary: Quantum number of quarks and gluons that is the charge of the strong interaction, with SU(3) symmetry.
+    prerequisites:
+    - particle-physics/symmetries/quark-model
+  - id: particle-physics/electromagnetic-and-strong-interactions/jets
+    title: Jets
+    summary: Collimated sprays of hadrons from the fragmentation of high-energy quarks and gluons.
+    prerequisites:
+    - particle-physics/electromagnetic-and-strong-interactions/parton-model
+    - particle-physics/electromagnetic-and-strong-interactions/color
+  - id: particle-physics/electromagnetic-and-strong-interactions/confinement
+    title: Confinement
+    summary: The fact that colored particles cannot be isolated and appear only in color-neutral hadrons.
+    prerequisites:
+    - particle-physics/electromagnetic-and-strong-interactions/color
+- id: particle-physics/weak-interactions
+  title: Weak interactions
+  from: PAR.04
+  pages:
+  - id: particle-physics/weak-interactions/fermi-theory
+    title: Fermi theory
+    summary: Four-fermion contact interaction describing beta decay and muon decay at low energy.
+    prerequisites:
+    - particle-physics/overview/particle-decays
+  - id: particle-physics/weak-interactions/v-minus-a-structure
+    title: V-A structure
+    summary: The weak current has vector minus axial-vector form, coupling only to left-handed fermions.
+    prerequisites:
+    - particle-physics/weak-interactions/fermi-theory
+    - particle-physics/symmetries/parity
+  - id: particle-physics/weak-interactions/w-and-z-bosons
+    title: W and Z bosons
+    summary: The massive mediators of the weak interaction, their couplings and discovery.
+    prerequisites:
+    - particle-physics/weak-interactions/v-minus-a-structure
+  - id: particle-physics/weak-interactions/ckm-matrix
+    title: CKM matrix
+    summary: Unitary matrix describing weak mixing of quark flavors, with three angles and one phase.
+    prerequisites:
+    - particle-physics/weak-interactions/w-and-z-bosons
+    - particle-physics/symmetries/flavor-su3
+  - id: particle-physics/weak-interactions/cp-violation
+    title: CP violation
+    summary: Slight asymmetry between matter and antimatter in weak decays, arising from the CKM phase.
+    prerequisites:
+    - particle-physics/weak-interactions/ckm-matrix
+    - particle-physics/symmetries/charge-conjugation
+    - particle-physics/symmetries/parity
+  - id: particle-physics/weak-interactions/k-and-b-mesons
+    title: K and B mesons
+    summary: Neutral meson systems showing flavor oscillation and CP violation, key to studying the weak interaction.
+    prerequisites:
+    - particle-physics/weak-interactions/cp-violation
+- id: particle-physics/standard-model
+  title: Standard Model
+  from: PAR.05
+  pages:
+  - id: particle-physics/standard-model/standard-model-gauge-group
+    title: The Standard Model gauge group
+    summary: The gauge symmetry SU(3) x SU(2) x U(1) and the resulting particle content and couplings.
+    prerequisites:
+    - particle-physics/electromagnetic-and-strong-interactions/color
+    - particle-physics/weak-interactions/w-and-z-bosons
+  - id: particle-physics/standard-model/higgs-mechanism
+    title: Higgs mechanism
+    summary: Spontaneous electroweak symmetry breaking giving mass to W and Z bosons and leaving a physical Higgs boson.
+    prerequisites:
+    - particle-physics/standard-model/standard-model-gauge-group
+  - id: particle-physics/standard-model/fermion-masses
+    title: Fermion masses
+    summary: Masses of quarks and leptons from Yukawa couplings to the Higgs field.
+    prerequisites:
+    - particle-physics/standard-model/higgs-mechanism
+    - particle-physics/weak-interactions/ckm-matrix
+  - id: particle-physics/standard-model/precision-tests
+    title: Precision tests of the Standard Model
+    summary: Comparison of measured electroweak observables with predictions, constraining parameters and new physics.
+    prerequisites:
+    - particle-physics/standard-model/higgs-mechanism
+- id: particle-physics/neutrinos
+  title: Neutrinos
+  from: PAR.06
+  pages:
+  - id: particle-physics/neutrinos/neutrino-oscillations
+    title: Neutrino oscillations
+    summary: Flavor change of neutrinos in flight due to mixing and mass differences, evidence for nonzero neutrino mass.
+    prerequisites:
+    - particle-physics/weak-interactions/w-and-z-bosons
+  - id: particle-physics/neutrinos/pmns-matrix
+    title: PMNS matrix
+    summary: Unitary mixing matrix of lepton flavors, with three angles and phases, analogous to CKM.
+    prerequisites:
+    - particle-physics/neutrinos/neutrino-oscillations
+    - particle-physics/weak-interactions/ckm-matrix
+  - id: particle-physics/neutrinos/dirac-and-majorana-masses
+    title: Dirac and Majorana masses
+    summary: Two possible mass terms for neutrinos, depending on whether neutrinos are their own antiparticles.
+    prerequisites:
+    - particle-physics/neutrinos/pmns-matrix
+  - id: particle-physics/neutrinos/neutrinoless-double-beta-decay
+    title: Neutrinoless double beta decay
+    summary: Hypothetical nuclear decay with lepton number violation, signaling Majorana neutrinos.
+    prerequisites:
+    - particle-physics/neutrinos/dirac-and-majorana-masses
+    - particle-physics/weak-interactions/fermi-theory
+- id: particle-physics/beyond-the-standard-model
+  title: Beyond the Standard Model
+  from: PAR.07
+  pages:
+  - id: particle-physics/beyond-the-standard-model/grand-unification
+    title: Grand unification
+    summary: Merging the three gauge couplings into a single group such as SU(5) at very high energy, predicting proton decay.
+    prerequisites:
+    - particle-physics/standard-model/standard-model-gauge-group
+  - id: particle-physics/beyond-the-standard-model/supersymmetry
+    title: Supersymmetry
+    summary: Symmetry relating bosons and fermions, doubling the particle spectrum and stabilizing the Higgs mass.
+    prerequisites:
+    - particle-physics/standard-model/standard-model-gauge-group
+  - id: particle-physics/beyond-the-standard-model/dark-matter
+    title: Dark matter
+    summary: Non-luminous matter inferred from gravitational effects, with particle candidates such as WIMPs.
+    prerequisites:
+    - particle-physics/overview/particles-and-interactions
+  - id: particle-physics/beyond-the-standard-model/axions
+    title: Axions
+    summary: Light pseudoscalar particles proposed to solve the strong CP problem and as dark matter candidates.
+    prerequisites:
+    - particle-physics/weak-interactions/cp-violation
+    - particle-physics/beyond-the-standard-model/dark-matter
+  - id: particle-physics/beyond-the-standard-model/hierarchy-problem
+    title: Hierarchy problem
+    summary: The puzzle of why the Higgs mass is so small compared with the Planck scale, requiring large cancellations.
+    prerequisites:
+    - particle-physics/standard-model/higgs-mechanism

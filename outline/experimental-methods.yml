@@ -1,0 +1,163 @@
+area: experimental-methods
+title: "Experimental methods"
+sections:
+  - id: experimental-methods/measurement-and-uncertainty
+    title: "Measurement and uncertainty"
+    from: EXP.01
+    pages:
+      - id: experimental-methods/measurement-and-uncertainty/si-units
+        title: "SI units"
+        summary: "The International System of Units and the seven base units, defined by fixed physical constants."
+        prerequisites: []
+      - id: experimental-methods/measurement-and-uncertainty/dimensional-analysis
+        title: "Dimensional analysis"
+        summary: "Using the dimensions of quantities to check equations and deduce relationships between variables."
+        prerequisites: [experimental-methods/measurement-and-uncertainty/si-units]
+      - id: experimental-methods/measurement-and-uncertainty/significant-figures
+        title: "Significant figures"
+        summary: "Conventions for reporting numerical results with appropriate precision."
+        prerequisites: [experimental-methods/measurement-and-uncertainty/si-units]
+      - id: experimental-methods/measurement-and-uncertainty/random-and-systematic-errors
+        title: "Random and systematic errors"
+        summary: "The distinction between statistical fluctuations of measurements and reproducible biases, and how to estimate them."
+        prerequisites: [experimental-methods/measurement-and-uncertainty/significant-figures]
+      - id: experimental-methods/measurement-and-uncertainty/error-propagation
+        title: "Error propagation"
+        summary: "Combining the uncertainties of measured quantities to obtain the uncertainty of a derived quantity."
+        prerequisites: [experimental-methods/measurement-and-uncertainty/random-and-systematic-errors]
+      - id: experimental-methods/measurement-and-uncertainty/gum
+        title: "Guide to the Expression of Uncertainty in Measurement"
+        summary: "The international standard framework for evaluating and reporting measurement uncertainty."
+        prerequisites: [experimental-methods/measurement-and-uncertainty/error-propagation]
+  - id: experimental-methods/statistics-for-physics
+    title: "Statistics for physics"
+    from: EXP.02
+    pages:
+      - id: experimental-methods/statistics-for-physics/maximum-likelihood-estimation
+        title: "Maximum likelihood estimation"
+        summary: "Estimating parameters by maximizing the probability of the observed data under a model."
+        prerequisites: []
+      - id: experimental-methods/statistics-for-physics/least-squares-fitting
+        title: "Least squares fitting"
+        summary: "Fitting a model to data by minimizing the sum of squared residuals."
+        prerequisites: [experimental-methods/statistics-for-physics/maximum-likelihood-estimation]
+      - id: experimental-methods/statistics-for-physics/chi-squared-test
+        title: "Chi-squared test"
+        summary: "A statistic measuring the agreement between data and a model, used to assess goodness of fit."
+        prerequisites: [experimental-methods/statistics-for-physics/least-squares-fitting]
+      - id: experimental-methods/statistics-for-physics/hypothesis-testing
+        title: "Hypothesis testing"
+        summary: "Deciding between hypotheses using test statistics, p-values and significance levels."
+        prerequisites: [experimental-methods/statistics-for-physics/chi-squared-test]
+      - id: experimental-methods/statistics-for-physics/confidence-intervals
+        title: "Confidence intervals"
+        summary: "Ranges constructed from data that cover the true parameter value with a stated frequency."
+        prerequisites: [experimental-methods/statistics-for-physics/maximum-likelihood-estimation]
+      - id: experimental-methods/statistics-for-physics/bayesian-methods
+        title: "Bayesian methods"
+        summary: "Inference that updates prior beliefs with data via Bayes' theorem to obtain posterior distributions."
+        prerequisites: [experimental-methods/statistics-for-physics/maximum-likelihood-estimation]
+      - id: experimental-methods/statistics-for-physics/unfolding
+        title: "Unfolding"
+        summary: "Correcting measured distributions for detector resolution and efficiency to recover the true distribution."
+        prerequisites: [experimental-methods/statistics-for-physics/least-squares-fitting]
+  - id: experimental-methods/classical-laboratory
+    title: "Classical laboratory"
+    from: EXP.03
+    pages:
+      - id: experimental-methods/classical-laboratory/mechanics-experiments
+        title: "Mechanics experiments"
+        summary: "Typical laboratory measurements in mechanics such as pendulums, free fall and elastic oscillations."
+        prerequisites: []
+      - id: experimental-methods/classical-laboratory/thermodynamics-experiments
+        title: "Thermodynamics experiments"
+        summary: "Typical laboratory measurements in thermodynamics such as calorimetry and heat transfer."
+        prerequisites: []
+      - id: experimental-methods/classical-laboratory/electromagnetism-experiments
+        title: "Electromagnetism experiments"
+        summary: "Typical laboratory measurements with circuits, fields and magnetic induction."
+        prerequisites: []
+      - id: experimental-methods/classical-laboratory/optics-experiments
+        title: "Optics experiments"
+        summary: "Typical laboratory measurements in optics such as refraction, interference and diffraction."
+        prerequisites: []
+  - id: experimental-methods/instrumentation
+    title: "Instrumentation"
+    from: EXP.04
+    pages:
+      - id: experimental-methods/instrumentation/sensors-and-transducers
+        title: "Sensors and transducers"
+        summary: "Devices that convert a physical quantity into an electrical signal."
+        prerequisites: []
+      - id: experimental-methods/instrumentation/signals-and-signal-processing
+        title: "Signals and signal processing"
+        summary: "Representation of signals in time and frequency, including filtering and sampling."
+        prerequisites: [experimental-methods/instrumentation/sensors-and-transducers]
+      - id: experimental-methods/instrumentation/noise-in-measurements
+        title: "Noise in measurements"
+        summary: "Sources of noise such as thermal, shot and 1/f noise, and the limits they impose on sensitivity."
+        prerequisites: [experimental-methods/instrumentation/signals-and-signal-processing]
+      - id: experimental-methods/instrumentation/lock-in-amplifier
+        title: "Lock-in amplifier"
+        summary: "An instrument that extracts a signal at a known frequency from noise by phase-sensitive detection."
+        prerequisites: [experimental-methods/instrumentation/noise-in-measurements]
+      - id: experimental-methods/instrumentation/vacuum-technology
+        title: "Vacuum technology"
+        summary: "Pumps, gauges and techniques used to produce and measure low pressures."
+        prerequisites: []
+      - id: experimental-methods/instrumentation/cryogenics
+        title: "Cryogenics"
+        summary: "Techniques for reaching and maintaining very low temperatures using cryogenic liquids and refrigerators."
+        prerequisites: []
+  - id: experimental-methods/modern-physics-laboratory
+    title: "Modern physics laboratory"
+    from: EXP.05
+    pages:
+      - id: experimental-methods/modern-physics-laboratory/electron-charge-to-mass-ratio
+        title: "Electron charge-to-mass ratio"
+        summary: "Measurement of e/m from the deflection of electrons in electric and magnetic fields."
+        prerequisites: []
+      - id: experimental-methods/modern-physics-laboratory/millikan-oil-drop-experiment
+        title: "Millikan oil-drop experiment"
+        summary: "Measurement of the elementary charge from the motion of charged oil droplets in an electric field."
+        prerequisites: []
+      - id: experimental-methods/modern-physics-laboratory/franck-hertz-experiment
+        title: "Franck-Hertz experiment"
+        summary: "Electron collisions with atoms demonstrating quantized atomic energy levels."
+        prerequisites: []
+      - id: experimental-methods/modern-physics-laboratory/photoelectric-effect-experiment
+        title: "Photoelectric effect experiment"
+        summary: "Measurement of stopping potential versus light frequency to determine Planck's constant."
+        prerequisites: []
+      - id: experimental-methods/modern-physics-laboratory/spectroscopy-experiments
+        title: "Spectroscopy experiments"
+        summary: "Measurement of atomic emission and absorption spectra with prisms, gratings and spectrometers."
+        prerequisites: []
+  - id: experimental-methods/detectors-and-accelerators
+    title: "Detectors and accelerators"
+    from: EXP.06
+    pages:
+      - id: experimental-methods/detectors-and-accelerators/gaseous-detectors
+        title: "Gaseous detectors"
+        summary: "Detectors that collect ionization in a gas, including ionization chambers, proportional counters and Geiger counters."
+        prerequisites: []
+      - id: experimental-methods/detectors-and-accelerators/scintillation-detectors
+        title: "Scintillation detectors"
+        summary: "Detectors that convert radiation into light in a scintillator, read out by photodetectors."
+        prerequisites: []
+      - id: experimental-methods/detectors-and-accelerators/semiconductor-detectors
+        title: "Semiconductor detectors"
+        summary: "Silicon and germanium detectors that collect charge from electron-hole pairs created by radiation."
+        prerequisites: []
+      - id: experimental-methods/detectors-and-accelerators/calorimeters
+        title: "Calorimeters"
+        summary: "Detectors that measure particle energy by total absorption in showering material."
+        prerequisites: []
+      - id: experimental-methods/detectors-and-accelerators/trigger-and-data-acquisition
+        title: "Trigger and data acquisition"
+        summary: "Systems that select interesting events in real time and record detector data."
+        prerequisites: []
+      - id: experimental-methods/detectors-and-accelerators/accelerator-physics
+        title: "Accelerator physics"
+        summary: "Principles of particle acceleration and beam dynamics in linear and circular machines."
+        prerequisites: []

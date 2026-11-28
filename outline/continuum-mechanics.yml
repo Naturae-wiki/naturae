@@ -1,0 +1,71 @@
+area: continuum-mechanics
+title: "Continuum mechanics"
+sections:
+  - id: continuum-mechanics/continuum-kinematics
+    title: "Continuum kinematics"
+    from: CON.01
+    pages:
+      - id: continuum-mechanics/continuum-kinematics/lagrangian-and-eulerian-descriptions
+        title: "Lagrangian and Eulerian descriptions"
+        summary: "Describing a continuum by following material points or by observing fixed points of space, with the material derivative."
+        prerequisites: []
+      - id: continuum-mechanics/continuum-kinematics/deformation-gradient
+        title: "Deformation gradient"
+        summary: "The tensor mapping infinitesimal material line elements from the reference to the current configuration."
+        prerequisites: [continuum-mechanics/continuum-kinematics/lagrangian-and-eulerian-descriptions]
+      - id: continuum-mechanics/continuum-kinematics/strain-tensor
+        title: "Strain tensor"
+        summary: "A measure of local stretching and shearing, from finite Green-Lagrange strain to the small-strain tensor."
+        prerequisites: [continuum-mechanics/continuum-kinematics/deformation-gradient]
+  - id: continuum-mechanics/stress-and-constitutive-laws
+    title: "Stress and constitutive laws"
+    from: CON.02
+    pages:
+      - id: continuum-mechanics/stress-and-constitutive-laws/stress-tensor
+        title: "Stress tensor"
+        summary: "The tensor giving the force per unit area on any surface through a point of a continuum, with traction and principal stresses."
+        prerequisites: [continuum-mechanics/continuum-kinematics/strain-tensor]
+      - id: continuum-mechanics/stress-and-constitutive-laws/balance-equations
+        title: "Balance equations"
+        summary: "Conservation of mass, momentum and energy written for a continuum, with Cauchy's equation of motion."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/stress-tensor]
+      - id: continuum-mechanics/stress-and-constitutive-laws/linear-elasticity-and-hookes-law
+        title: "Linear elasticity and Hooke's law"
+        summary: "The linear relation between stress and strain in elastic solids, with the elastic constants."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/stress-tensor]
+      - id: continuum-mechanics/stress-and-constitutive-laws/elastic-moduli
+        title: "Elastic moduli"
+        summary: "Young's modulus, Poisson's ratio, shear and bulk moduli, and the relations among them for isotropic solids."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/linear-elasticity-and-hookes-law]
+      - id: continuum-mechanics/stress-and-constitutive-laws/elastic-waves
+        title: "Elastic waves"
+        summary: "Longitudinal and transverse waves in elastic solids, including P and S waves and their speeds."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/balance-equations, continuum-mechanics/stress-and-constitutive-laws/elastic-moduli]
+      - id: continuum-mechanics/stress-and-constitutive-laws/surface-waves-rayleigh-and-love
+        title: "Rayleigh and Love waves"
+        summary: "Elastic waves guided along a free surface or a layered structure, important in seismology."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/elastic-waves]
+      - id: continuum-mechanics/stress-and-constitutive-laws/beam-bending
+        title: "Beam bending"
+        summary: "Deflection of slender beams under load according to Euler-Bernoulli theory."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/elastic-moduli]
+      - id: continuum-mechanics/stress-and-constitutive-laws/plate-bending
+        title: "Plate bending"
+        summary: "Deformation of thin flat plates under transverse loads, governed by the biharmonic equation."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/beam-bending]
+      - id: continuum-mechanics/stress-and-constitutive-laws/viscoelasticity
+        title: "Viscoelasticity"
+        summary: "Materials that combine elastic and viscous response, modeled by Maxwell and Kelvin-Voigt elements."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/elastic-moduli]
+      - id: continuum-mechanics/stress-and-constitutive-laws/plasticity
+        title: "Plasticity"
+        summary: "Permanent deformation beyond the elastic limit, with yield criteria and hardening."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/elastic-moduli]
+      - id: continuum-mechanics/stress-and-constitutive-laws/fracture-mechanics
+        title: "Fracture mechanics"
+        summary: "The study of crack growth in solids, with stress concentration and the Griffith criterion."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/elastic-moduli]
+      - id: continuum-mechanics/stress-and-constitutive-laws/dislocations
+        title: "Dislocations"
+        summary: "Line defects in crystals whose motion explains plastic deformation."
+        prerequisites: [continuum-mechanics/stress-and-constitutive-laws/plasticity]

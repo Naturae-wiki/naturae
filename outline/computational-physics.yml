@@ -1,0 +1,55 @@
+area: computational-physics
+title: Computational physics
+sections:
+  - id: computational-physics/computational-methods
+    title: Computational methods
+    from: CMP.01
+    pages:
+      - id: computational-physics/computational-methods/numerical-integration-of-odes
+        title: Numerical integration of ODEs
+        summary: Step-by-step methods such as Euler and Runge-Kutta for solving ordinary differential equations.
+        prerequisites: []
+      - id: computational-physics/computational-methods/numerical-solution-of-pdes
+        title: Numerical solution of PDEs
+        summary: Finite difference, finite element and spectral methods for partial differential equations.
+        prerequisites: [computational-physics/computational-methods/numerical-integration-of-odes]
+      - id: computational-physics/computational-methods/symplectic-integrators
+        title: Symplectic integrators
+        summary: Time-stepping schemes for Hamiltonian systems that preserve phase-space structure and give bounded energy error.
+        prerequisites: [computational-physics/computational-methods/numerical-integration-of-odes]
+      - id: computational-physics/computational-methods/monte-carlo-methods
+        title: Monte Carlo methods
+        summary: Estimation of integrals and averages through random sampling.
+        prerequisites: []
+      - id: computational-physics/computational-methods/metropolis-algorithm
+        title: Metropolis algorithm
+        summary: Markov chain sampling method that accepts or rejects moves so that configurations follow a target distribution.
+        prerequisites: [computational-physics/computational-methods/monte-carlo-methods]
+      - id: computational-physics/computational-methods/quantum-monte-carlo
+        title: Quantum Monte Carlo
+        summary: Stochastic methods for the ground state and thermal properties of quantum many-body systems.
+        prerequisites: [computational-physics/computational-methods/metropolis-algorithm]
+      - id: computational-physics/computational-methods/molecular-dynamics
+        title: Molecular dynamics
+        summary: Simulation of many interacting particles by integrating Newton's equations with model force fields.
+        prerequisites: [computational-physics/computational-methods/symplectic-integrators]
+      - id: computational-physics/computational-methods/exact-diagonalization
+        title: Exact diagonalization
+        summary: Numerical solution of a many-body Hamiltonian by diagonalizing its matrix in a finite basis.
+        prerequisites: []
+      - id: computational-physics/computational-methods/tensor-network-methods
+        title: Tensor network methods
+        summary: Compressed representations of many-body states, such as matrix product states, used for one-dimensional systems.
+        prerequisites: [computational-physics/computational-methods/exact-diagonalization]
+      - id: computational-physics/computational-methods/dmrg
+        title: Density matrix renormalization group
+        summary: Variational algorithm over matrix product states that gives accurate ground states of one-dimensional quantum systems.
+        prerequisites: [computational-physics/computational-methods/tensor-network-methods]
+      - id: computational-physics/computational-methods/high-performance-computing
+        title: High-performance computing
+        summary: Parallel computing on clusters and accelerators, including data decomposition and scaling.
+        prerequisites: []
+      - id: computational-physics/computational-methods/machine-learning-for-physics
+        title: Machine learning for physics
+        summary: Use of neural networks and related models to represent physical states, accelerate simulations and analyze data.
+        prerequisites: [computational-physics/computational-methods/monte-carlo-methods]

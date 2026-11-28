@@ -1,0 +1,310 @@
+area: statistical-mechanics
+title: Statistical mechanics
+sections:
+- id: statistical-mechanics/foundations
+  title: Foundations
+  from: STA.01
+  pages:
+  - id: statistical-mechanics/foundations/phase-space-statistics
+    title: Phase space and statistical states
+    summary: Describing a many-particle system by a probability distribution on its phase space.
+    prerequisites: []
+  - id: statistical-mechanics/foundations/ergodic-hypothesis
+    title: Ergodic hypothesis
+    summary: Time averages along a trajectory equal averages over the accessible phase-space region.
+    prerequisites:
+    - statistical-mechanics/foundations/phase-space-statistics
+  - id: statistical-mechanics/foundations/microcanonical-ensemble
+    title: Microcanonical ensemble
+    summary: The ensemble of an isolated system at fixed energy, with equal probability for all accessible microstates.
+    prerequisites:
+    - statistical-mechanics/foundations/ergodic-hypothesis
+  - id: statistical-mechanics/foundations/boltzmann-entropy
+    title: Boltzmann entropy
+    summary: Entropy as Boltzmann's constant times the logarithm of the number of microstates.
+    prerequisites:
+    - statistical-mechanics/foundations/microcanonical-ensemble
+  - id: statistical-mechanics/foundations/gibbs-paradox
+    title: Gibbs paradox
+    summary: The spurious entropy of mixing for identical gases, resolved by counting particles as indistinguishable.
+    prerequisites:
+    - statistical-mechanics/foundations/boltzmann-entropy
+- id: statistical-mechanics/canonical-and-grand-canonical-ensembles
+  title: Canonical and grand canonical ensembles
+  from: STA.02
+  pages:
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+    title: Canonical ensemble and partition function
+    summary: The ensemble of a system at fixed temperature, with all thermodynamics obtained from the partition function.
+    prerequisites:
+    - statistical-mechanics/foundations/boltzmann-entropy
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
+    title: Grand canonical ensemble
+    summary: The ensemble of a system exchanging energy and particles with a reservoir, with fixed temperature and chemical potential.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/fluctuations
+    title: Fluctuations
+    summary: Statistical deviations of energy and particle number from their means, linked to response functions.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/equipartition-theorem
+    title: Equipartition theorem
+    summary: Each quadratic degree of freedom contributes half the Boltzmann constant times temperature to the mean energy.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/classical-ideal-gas
+    title: Classical ideal gas
+    summary: Statistical derivation of the ideal gas equation of state and thermodynamics from the partition function.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/equipartition-theorem
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/paramagnetism
+    title: Paramagnetism
+    summary: Alignment of independent magnetic moments with an applied field, giving Curie's law.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+  - id: statistical-mechanics/canonical-and-grand-canonical-ensembles/einstein-and-debye-solids
+    title: Einstein and Debye models of solids
+    summary: Models of the heat capacity of crystals as independent oscillators or as a spectrum of lattice waves.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+- id: statistical-mechanics/quantum-statistics
+  title: Quantum statistics
+  from: STA.03
+  pages:
+  - id: statistical-mechanics/quantum-statistics/density-matrix
+    title: Density matrix
+    summary: An operator describing pure and mixed quantum states, giving quantum statistical ensembles.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+  - id: statistical-mechanics/quantum-statistics/bose-einstein-statistics
+    title: Bose-Einstein statistics
+    summary: The distribution of identical bosons over single-particle states, favouring multiple occupation.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
+    - statistical-mechanics/quantum-statistics/density-matrix
+  - id: statistical-mechanics/quantum-statistics/fermi-dirac-statistics
+    title: Fermi-Dirac statistics
+    summary: The distribution of identical fermions, limited to one particle per state by the Pauli principle.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/grand-canonical-ensemble
+    - statistical-mechanics/quantum-statistics/density-matrix
+  - id: statistical-mechanics/quantum-statistics/degenerate-fermi-gas
+    title: Degenerate Fermi gas
+    summary: A fermion gas at low temperature, filling states up to the Fermi energy.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/fermi-dirac-statistics
+  - id: statistical-mechanics/quantum-statistics/bose-einstein-condensation
+    title: Bose-Einstein condensation
+    summary: Macroscopic occupation of the ground state of a Bose gas below a critical temperature.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/bose-einstein-statistics
+  - id: statistical-mechanics/quantum-statistics/blackbody-radiation
+    title: Blackbody radiation
+    summary: The thermal spectrum of a photon gas, given by Planck's law.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/bose-einstein-statistics
+  - id: statistical-mechanics/quantum-statistics/phonons
+    title: Phonons
+    summary: Quantised lattice vibrations treated as a gas of bosonic quasiparticles.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/bose-einstein-statistics
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/einstein-and-debye-solids
+  - id: statistical-mechanics/quantum-statistics/electron-gas-in-metals
+    title: Electron gas in metals
+    summary: Free-electron model of conduction electrons as a degenerate Fermi gas, explaining specific heat and Pauli paramagnetism.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/degenerate-fermi-gas
+  - id: statistical-mechanics/quantum-statistics/compact-stars
+    title: Compact stars
+    summary: White dwarfs and neutron stars supported against gravity by degeneracy pressure.
+    prerequisites:
+    - statistical-mechanics/quantum-statistics/degenerate-fermi-gas
+- id: statistical-mechanics/interacting-systems
+  title: Interacting systems
+  from: STA.04
+  pages:
+  - id: statistical-mechanics/interacting-systems/virial-expansion
+    title: Virial expansion
+    summary: Expansion of the equation of state of a gas in powers of density with coefficients from molecular interactions.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/classical-ideal-gas
+  - id: statistical-mechanics/interacting-systems/cluster-expansion
+    title: Cluster expansion
+    summary: Systematic expansion of the partition function of an interacting gas in terms of particle clusters.
+    prerequisites:
+    - statistical-mechanics/interacting-systems/virial-expansion
+  - id: statistical-mechanics/interacting-systems/pair-correlation-function
+    title: Liquids and the pair correlation function
+    summary: The probability of finding two particles at a given separation, characterising structure in liquids.
+    prerequisites:
+    - statistical-mechanics/interacting-systems/cluster-expansion
+- id: statistical-mechanics/critical-phenomena
+  title: Phase transitions and critical phenomena
+  from: STA.05
+  pages:
+  - id: statistical-mechanics/critical-phenomena/ising-model
+    title: Ising model
+    summary: A lattice of binary spins with nearest-neighbour interactions, the simplest model of a phase transition, solved exactly in one and two dimensions.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/partition-function
+  - id: statistical-mechanics/critical-phenomena/mean-field-theory
+    title: Mean-field theory
+    summary: Approximation replacing interactions by an average field, giving a self-consistent description of ordering.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/ising-model
+  - id: statistical-mechanics/critical-phenomena/landau-theory
+    title: Landau theory
+    summary: A phenomenological theory of phase transitions based on expanding the free energy in an order parameter.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/mean-field-theory
+  - id: statistical-mechanics/critical-phenomena/critical-exponents
+    title: Critical exponents
+    summary: Power-law exponents describing divergences of thermodynamic quantities near a critical point.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/landau-theory
+  - id: statistical-mechanics/critical-phenomena/scaling-hypothesis
+    title: Scaling
+    summary: The hypothesis that singular parts of thermodynamic functions are homogeneous, relating different critical exponents.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/critical-exponents
+  - id: statistical-mechanics/critical-phenomena/universality
+    title: Universality
+    summary: Different systems share the same critical exponents when they have the same symmetry and dimensionality.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/scaling-hypothesis
+  - id: statistical-mechanics/critical-phenomena/renormalization-group
+    title: Renormalization group
+    summary: Coarse-graining procedure of Kadanoff and Wilson that explains scaling and universality through flows in parameter space.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/universality
+  - id: statistical-mechanics/critical-phenomena/on-models
+    title: O(n) models
+    summary: Spin models with continuous O(n) symmetry, including XY and Heisenberg models.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/renormalization-group
+  - id: statistical-mechanics/critical-phenomena/bkt-transition
+    title: Berezinskii-Kosterlitz-Thouless transition
+    summary: A topological transition in two-dimensional XY systems driven by the unbinding of vortex pairs.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/on-models
+  - id: statistical-mechanics/critical-phenomena/percolation
+    title: Percolation
+    summary: The formation of a connected cluster spanning a random lattice above a critical occupation probability.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/critical-exponents
+- id: statistical-mechanics/kinetic-theory
+  title: Kinetic theory
+  from: STA.06
+  pages:
+  - id: statistical-mechanics/kinetic-theory/maxwell-boltzmann-distribution
+    title: Maxwell-Boltzmann distribution
+    summary: The distribution of molecular velocities in a gas at thermal equilibrium.
+    prerequisites:
+    - statistical-mechanics/canonical-and-grand-canonical-ensembles/classical-ideal-gas
+  - id: statistical-mechanics/kinetic-theory/mean-free-path
+    title: Mean free path
+    summary: The average distance a molecule travels between collisions.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/maxwell-boltzmann-distribution
+  - id: statistical-mechanics/kinetic-theory/transport-coefficients
+    title: Transport coefficients
+    summary: Diffusion, viscosity and thermal conductivity of a gas estimated from kinetic theory.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/mean-free-path
+  - id: statistical-mechanics/kinetic-theory/boltzmann-equation
+    title: Boltzmann equation
+    summary: The equation for the evolution of the one-particle distribution function under free streaming and collisions.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/maxwell-boltzmann-distribution
+  - id: statistical-mechanics/kinetic-theory/h-theorem
+    title: H-theorem
+    summary: Boltzmann's result that the H functional decreases in time, giving a microscopic arrow of time.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/boltzmann-equation
+  - id: statistical-mechanics/kinetic-theory/bbgky-hierarchy
+    title: BBGKY hierarchy
+    summary: A chain of equations for reduced distribution functions from which the Boltzmann equation is derived.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/boltzmann-equation
+  - id: statistical-mechanics/kinetic-theory/relaxation-time
+    title: Relaxation time
+    summary: The characteristic time over which a system returns to equilibrium after a disturbance.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/boltzmann-equation
+- id: statistical-mechanics/stochastic-and-nonequilibrium-processes
+  title: Stochastic processes and nonequilibrium
+  from: STA.07
+  pages:
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/brownian-motion
+    title: Brownian motion
+    summary: The random motion of a particle suspended in a fluid, caused by molecular collisions.
+    prerequisites:
+    - statistical-mechanics/kinetic-theory/maxwell-boltzmann-distribution
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/langevin-equation
+    title: Langevin equation
+    summary: A stochastic equation of motion with friction and random force, describing Brownian motion.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/brownian-motion
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/fokker-planck-equation
+    title: Fokker-Planck equation
+    summary: The equation for the probability density of a diffusing variable under drift and noise.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/langevin-equation
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/master-equation
+    title: Master equation
+    summary: The equation governing probabilities of a system jumping between discrete states.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/brownian-motion
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/linear-response
+    title: Linear response
+    summary: The response of a system to a weak perturbation, expressed through susceptibilities.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/langevin-equation
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/fluctuation-dissipation-theorem
+    title: Fluctuation-dissipation theorem
+    summary: A relation between equilibrium fluctuations of a system and its dissipative response to perturbations.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/linear-response
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/green-kubo-relations
+    title: Green-Kubo relations
+    summary: Transport coefficients expressed as time integrals of equilibrium correlation functions.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/fluctuation-dissipation-theorem
+    - statistical-mechanics/kinetic-theory/transport-coefficients
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/fluctuation-theorems
+    title: Fluctuation theorems
+    summary: Exact relations such as Jarzynski and Crooks for work and entropy production in nonequilibrium processes.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/fokker-planck-equation
+    - statistical-mechanics/foundations/boltzmann-entropy
+  - id: statistical-mechanics/stochastic-and-nonequilibrium-processes/active-matter
+    title: Active matter
+    summary: Systems of self-propelled units that consume energy and are intrinsically out of equilibrium.
+    prerequisites:
+    - statistical-mechanics/stochastic-and-nonequilibrium-processes/langevin-equation
+- id: statistical-mechanics/disordered-and-complex-systems
+  title: Disordered and complex systems
+  from: STA.08
+  pages:
+  - id: statistical-mechanics/disordered-and-complex-systems/spin-glasses
+    title: Spin glasses
+    summary: Magnets with frozen random competing interactions, showing a glassy phase with many metastable states.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/ising-model
+  - id: statistical-mechanics/disordered-and-complex-systems/replica-method
+    title: Replica method
+    summary: A technique for averaging over disorder using many copies of the system, with replica symmetry breaking.
+    prerequisites:
+    - statistical-mechanics/disordered-and-complex-systems/spin-glasses
+  - id: statistical-mechanics/disordered-and-complex-systems/networks
+    title: Networks
+    summary: Graphs of nodes and links studied with statistical tools, including degree distributions and small-world and scale-free structure.
+    prerequisites:
+    - statistical-mechanics/critical-phenomena/percolation
+  - id: statistical-mechanics/disordered-and-complex-systems/information-and-statistical-mechanics
+    title: Information theory and statistical mechanics
+    summary: Shannon entropy and its link to Boltzmann-Gibbs entropy, maximum entropy inference and Landauer's principle.
+    prerequisites:
+    - statistical-mechanics/foundations/boltzmann-entropy

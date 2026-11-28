@@ -1,0 +1,500 @@
+area: electromagnetism
+title: Electromagnetism
+sections:
+- id: electromagnetism/electrostatics-in-vacuum
+  title: Electrostatics in vacuum
+  from: ELM.01
+  pages:
+  - id: electromagnetism/electrostatics-in-vacuum/electric-charge
+    title: Electric charge
+    summary: A conserved, quantized property of matter that sources and responds to electromagnetic fields.
+    prerequisites: []
+  - id: electromagnetism/electrostatics-in-vacuum/coulombs-law
+    title: Coulomb's law
+    summary: The inverse-square force between two stationary point charges, along the line joining them.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-charge
+  - id: electromagnetism/electrostatics-in-vacuum/electric-field
+    title: Electric field
+    summary: The vector field giving the force per unit charge at each point, built by superposing the fields of charges.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/coulombs-law
+  - id: electromagnetism/electrostatics-in-vacuum/gauss-law
+    title: Gauss's law
+    summary: The electric flux through a closed surface equals the enclosed charge divided by the vacuum permittivity.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-field
+  - id: electromagnetism/electrostatics-in-vacuum/electric-potential
+    title: Electric potential
+    summary: The scalar field whose negative gradient is the electrostatic field, measuring potential energy per unit charge.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-field
+  - id: electromagnetism/electrostatics-in-vacuum/electric-dipole
+    title: Electric dipole
+    summary: Two opposite charges a small distance apart, characterized by a dipole moment, with its far field and energy in external fields.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-potential
+  - id: electromagnetism/electrostatics-in-vacuum/multipole-expansion
+    title: Multipole expansion
+    summary: Expansion of the potential of a localized charge distribution in monopole, dipole, quadrupole and higher terms.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-dipole
+  - id: electromagnetism/electrostatics-in-vacuum/conductors-in-electrostatics
+    title: Conductors in electrostatics
+    summary: 'Equilibrium properties of conductors: zero internal field, equipotential bodies, surface charge and screening.'
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/gauss-law
+    - electromagnetism/electrostatics-in-vacuum/electric-potential
+  - id: electromagnetism/electrostatics-in-vacuum/capacitance
+    title: Capacitance
+    summary: The ratio of stored charge to potential difference for a conductor or pair of conductors.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/conductors-in-electrostatics
+  - id: electromagnetism/electrostatics-in-vacuum/electrostatic-energy
+    title: Electrostatic energy
+    summary: The work needed to assemble a charge distribution, and its representation as an energy density in the field.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/capacitance
+- id: electromagnetism/boundary-value-problems
+  title: Boundary-value problems
+  from: ELM.02
+  pages:
+  - id: electromagnetism/boundary-value-problems/laplace-and-poisson-equations
+    title: Laplace and Poisson equations
+    summary: The partial differential equations obeyed by the electrostatic potential in empty space and in the presence of charge.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-potential
+    - electromagnetism/electrostatics-in-vacuum/gauss-law
+  - id: electromagnetism/boundary-value-problems/uniqueness-theorems
+    title: Uniqueness theorems
+    summary: A solution of Poisson's equation is fixed by the charge density and the potential or its normal derivative on the boundary.
+    prerequisites:
+    - electromagnetism/boundary-value-problems/laplace-and-poisson-equations
+  - id: electromagnetism/boundary-value-problems/method-of-images
+    title: Method of images
+    summary: Replacing boundary conductors by fictitious charges that reproduce the same boundary conditions.
+    prerequisites:
+    - electromagnetism/boundary-value-problems/uniqueness-theorems
+    - electromagnetism/electrostatics-in-vacuum/conductors-in-electrostatics
+  - id: electromagnetism/boundary-value-problems/separation-of-variables
+    title: Separation of variables
+    summary: Solving Laplace's equation by product solutions in Cartesian, cylindrical and spherical coordinates.
+    prerequisites:
+    - electromagnetism/boundary-value-problems/laplace-and-poisson-equations
+  - id: electromagnetism/boundary-value-problems/greens-functions
+    title: Green's functions in electrostatics
+    summary: The potential of a point source with given boundary conditions, from which the solution for any charge distribution follows.
+    prerequisites:
+    - electromagnetism/boundary-value-problems/laplace-and-poisson-equations
+- id: electromagnetism/electric-current
+  title: Electric current
+  from: ELM.03
+  pages:
+  - id: electromagnetism/electric-current/current-density
+    title: Current density
+    summary: The vector field describing charge flow per unit area, with the continuity equation expressing charge conservation.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-field
+  - id: electromagnetism/electric-current/ohms-law
+    title: Ohm's law
+    summary: The linear relation between current density and electric field in conducting materials.
+    prerequisites:
+    - electromagnetism/electric-current/current-density
+  - id: electromagnetism/electric-current/resistivity
+    title: Resistivity
+    summary: The material property relating field to current density, its temperature dependence, and resistance of wires.
+    prerequisites:
+    - electromagnetism/electric-current/ohms-law
+  - id: electromagnetism/electric-current/joule-heating
+    title: Joule heating
+    summary: The power dissipated per unit volume in a conductor carrying current, equal to the product of current density and field.
+    prerequisites:
+    - electromagnetism/electric-current/ohms-law
+  - id: electromagnetism/electric-current/drude-model
+    title: Drude model
+    summary: A classical model of electrons scattering in a metal that explains Ohm's law and gives the conductivity.
+    prerequisites:
+    - electromagnetism/electric-current/resistivity
+- id: electromagnetism/magnetostatics
+  title: Magnetostatics
+  from: ELM.04
+  pages:
+  - id: electromagnetism/magnetostatics/lorentz-force
+    title: Lorentz force
+    summary: The force on a charge moving in electric and magnetic fields.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-field
+  - id: electromagnetism/magnetostatics/biot-savart-law
+    title: Biot-Savart law
+    summary: The magnetic field produced by a steady current, obtained by summing contributions from current elements.
+    prerequisites:
+    - electromagnetism/magnetostatics/lorentz-force
+    - electromagnetism/electric-current/current-density
+  - id: electromagnetism/magnetostatics/amperes-law
+    title: Ampere's law
+    summary: The circulation of the magnetic field around a closed loop equals the enclosed current times the vacuum permeability.
+    prerequisites:
+    - electromagnetism/magnetostatics/biot-savart-law
+  - id: electromagnetism/magnetostatics/magnetic-vector-potential
+    title: Magnetic vector potential
+    summary: A vector field whose curl is the magnetic field, defined up to a gradient.
+    prerequisites:
+    - electromagnetism/magnetostatics/amperes-law
+  - id: electromagnetism/magnetostatics/magnetic-dipole
+    title: Magnetic dipole
+    summary: A small current loop characterized by its magnetic moment, with its far field.
+    prerequisites:
+    - electromagnetism/magnetostatics/magnetic-vector-potential
+  - id: electromagnetism/magnetostatics/magnetic-torque
+    title: Torque on current loops
+    summary: The torque and potential energy of a magnetic moment in an external magnetic field.
+    prerequisites:
+    - electromagnetism/magnetostatics/lorentz-force
+    - electromagnetism/magnetostatics/magnetic-dipole
+- id: electromagnetism/induction
+  title: Electromagnetic induction
+  from: ELM.05
+  pages:
+  - id: electromagnetism/induction/faradays-law
+    title: Faraday-Neumann-Lenz law
+    summary: A changing magnetic flux induces an electromotive force whose sign opposes the change.
+    prerequisites:
+    - electromagnetism/magnetostatics/lorentz-force
+  - id: electromagnetism/induction/self-and-mutual-inductance
+    title: Self-inductance and mutual inductance
+    summary: Coefficients linking the flux through a circuit to the currents in itself and in other circuits.
+    prerequisites:
+    - electromagnetism/induction/faradays-law
+  - id: electromagnetism/induction/magnetic-energy
+    title: Magnetic energy
+    summary: The energy stored in a current configuration and its representation as an energy density in the magnetic field.
+    prerequisites:
+    - electromagnetism/induction/self-and-mutual-inductance
+- id: electromagnetism/maxwells-equations
+  title: Maxwell's equations
+  from: ELM.06
+  pages:
+  - id: electromagnetism/maxwells-equations/displacement-current
+    title: Displacement current
+    summary: A time-varying electric field acts as a source of magnetic field, restoring consistency with charge conservation.
+    prerequisites:
+    - electromagnetism/magnetostatics/amperes-law
+    - electromagnetism/induction/faradays-law
+    - electromagnetism/electrostatics-in-vacuum/gauss-law
+  - id: electromagnetism/maxwells-equations/maxwells-equations
+    title: Maxwell's equations
+    summary: The four equations, in integral and differential form, that govern all classical electromagnetic fields.
+    prerequisites:
+    - electromagnetism/maxwells-equations/displacement-current
+  - id: electromagnetism/maxwells-equations/potentials-and-gauges
+    title: Potentials and gauge choices
+    summary: Scalar and vector potentials for time-dependent fields, gauge freedom, and the Coulomb and Lorenz gauges.
+    prerequisites:
+    - electromagnetism/maxwells-equations/maxwells-equations
+    - electromagnetism/magnetostatics/magnetic-vector-potential
+  - id: electromagnetism/maxwells-equations/poynting-theorem
+    title: Poynting's theorem
+    summary: Energy conservation for the electromagnetic field, with the Poynting vector as the energy flux.
+    prerequisites:
+    - electromagnetism/maxwells-equations/maxwells-equations
+  - id: electromagnetism/maxwells-equations/maxwell-stress-tensor
+    title: Maxwell stress tensor
+    summary: A tensor describing the force and momentum flux carried by electromagnetic fields.
+    prerequisites:
+    - electromagnetism/maxwells-equations/poynting-theorem
+  - id: electromagnetism/maxwells-equations/field-conservation-laws
+    title: Electromagnetic conservation laws
+    summary: Conservation of field momentum and angular momentum alongside energy and charge.
+    prerequisites:
+    - electromagnetism/maxwells-equations/maxwell-stress-tensor
+- id: electromagnetism/fields-in-matter
+  title: Fields in matter
+  from: ELM.07
+  pages:
+  - id: electromagnetism/fields-in-matter/polarization
+    title: Electric polarization
+    summary: The dipole moment per unit volume of a material, and the bound charges it produces.
+    prerequisites:
+    - electromagnetism/electrostatics-in-vacuum/electric-dipole
+    - electromagnetism/electrostatics-in-vacuum/gauss-law
+  - id: electromagnetism/fields-in-matter/electric-displacement
+    title: Electric displacement field
+    summary: The field D, defined to have free charge as its only source in Gauss's law.
+    prerequisites:
+    - electromagnetism/fields-in-matter/polarization
+  - id: electromagnetism/fields-in-matter/dielectrics
+    title: Dielectrics
+    summary: Insulating materials that polarize linearly in a field, characterized by susceptibility and permittivity.
+    prerequisites:
+    - electromagnetism/fields-in-matter/electric-displacement
+  - id: electromagnetism/fields-in-matter/magnetization
+    title: Magnetization
+    summary: The magnetic moment per unit volume of a material, and the bound currents it produces.
+    prerequisites:
+    - electromagnetism/magnetostatics/magnetic-dipole
+  - id: electromagnetism/fields-in-matter/h-field
+    title: The auxiliary field H
+    summary: The field H, defined so that free currents are the only source in Ampere's law.
+    prerequisites:
+    - electromagnetism/fields-in-matter/magnetization
+    - electromagnetism/magnetostatics/amperes-law
+  - id: electromagnetism/fields-in-matter/diamagnetism-and-paramagnetism
+    title: Diamagnetism and paramagnetism
+    summary: 'Weak magnetic responses of materials: induced opposing moments and alignment of permanent moments.'
+    prerequisites:
+    - electromagnetism/fields-in-matter/h-field
+  - id: electromagnetism/fields-in-matter/ferromagnetism
+    title: Ferromagnetism
+    summary: Spontaneous magnetization, hysteresis and domains in materials such as iron.
+    prerequisites:
+    - electromagnetism/fields-in-matter/h-field
+  - id: electromagnetism/fields-in-matter/boundary-conditions-at-interfaces
+    title: Boundary conditions at interfaces
+    summary: Continuity relations for the electric and magnetic fields across the surface between two media.
+    prerequisites:
+    - electromagnetism/fields-in-matter/dielectrics
+    - electromagnetism/fields-in-matter/h-field
+  - id: electromagnetism/fields-in-matter/superconductivity-phenomenology
+    title: 'Superconductors: phenomenology'
+    summary: Zero resistance and the Meissner effect, with the London description of field expulsion.
+    prerequisites:
+    - electromagnetism/induction/faradays-law
+    - electromagnetism/fields-in-matter/magnetization
+- id: electromagnetism/electromagnetic-waves
+  title: Electromagnetic waves
+  from: ELM.08
+  pages:
+  - id: electromagnetism/electromagnetic-waves/plane-waves
+    title: Electromagnetic plane waves
+    summary: Transverse wave solutions of Maxwell's equations in vacuum and in simple media, travelling at the speed of light.
+    prerequisites:
+    - electromagnetism/maxwells-equations/maxwells-equations
+  - id: electromagnetism/electromagnetic-waves/wave-polarization
+    title: Polarization of waves
+    summary: 'The orientation of the electric field of a wave: linear, circular and elliptical states.'
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/plane-waves
+  - id: electromagnetism/electromagnetic-waves/fresnel-equations
+    title: 'Reflection and refraction: Fresnel equations'
+    summary: Amplitudes of reflected and transmitted waves at a dielectric interface, including Brewster's angle and total internal reflection.
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/wave-polarization
+    - electromagnetism/fields-in-matter/boundary-conditions-at-interfaces
+  - id: electromagnetism/electromagnetic-waves/waves-in-conductors
+    title: Waves in conductors
+    summary: Attenuation and skin depth of electromagnetic waves in conducting media.
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/plane-waves
+    - electromagnetism/electric-current/ohms-law
+  - id: electromagnetism/electromagnetic-waves/dispersion
+    title: Dispersion
+    summary: Frequency dependence of the refractive index and its consequences for phase and group velocity.
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/plane-waves
+    - electromagnetism/fields-in-matter/polarization
+  - id: electromagnetism/electromagnetic-waves/waveguides
+    title: Waveguides
+    summary: Guided modes of electromagnetic waves in hollow conducting tubes, with cutoff frequencies.
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/plane-waves
+    - electromagnetism/fields-in-matter/boundary-conditions-at-interfaces
+  - id: electromagnetism/electromagnetic-waves/resonant-cavities
+    title: Resonant cavities
+    summary: Standing-wave modes of closed conducting enclosures and their resonant frequencies.
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/waveguides
+  - id: electromagnetism/electromagnetic-waves/transmission-lines
+    title: Transmission lines
+    summary: Voltage and current waves on paired conductors, with characteristic impedance and reflections at mismatches.
+    prerequisites:
+    - electromagnetism/electromagnetic-waves/plane-waves
+    - electromagnetism/circuits/kirchhoffs-laws
+- id: electromagnetism/radiation
+  title: Radiation
+  from: ELM.09
+  pages:
+  - id: electromagnetism/radiation/retarded-potentials
+    title: Retarded potentials
+    summary: Solutions of the wave equations for the potentials in which the source is evaluated at the earlier retarded time.
+    prerequisites:
+    - electromagnetism/maxwells-equations/potentials-and-gauges
+    - electromagnetism/boundary-value-problems/greens-functions
+  - id: electromagnetism/radiation/lienard-wiechert-potentials
+    title: Lienard-Wiechert potentials
+    summary: The potentials and fields of a point charge in arbitrary motion.
+    prerequisites:
+    - electromagnetism/radiation/retarded-potentials
+  - id: electromagnetism/radiation/oscillating-dipole-radiation
+    title: Oscillating dipole radiation
+    summary: Radiation field, angular pattern and total power emitted by an oscillating electric dipole.
+    prerequisites:
+    - electromagnetism/radiation/retarded-potentials
+    - electromagnetism/electrostatics-in-vacuum/electric-dipole
+  - id: electromagnetism/radiation/larmor-formula
+    title: Larmor formula
+    summary: The power radiated by an accelerated non-relativistic charge.
+    prerequisites:
+    - electromagnetism/maxwells-equations/poynting-theorem
+    - electromagnetism/radiation/retarded-potentials
+  - id: electromagnetism/radiation/antennas
+    title: Antennas
+    summary: Radiating structures such as the half-wave dipole, with radiation pattern, gain and radiation resistance.
+    prerequisites:
+    - electromagnetism/radiation/oscillating-dipole-radiation
+  - id: electromagnetism/radiation/synchrotron-radiation
+    title: Synchrotron radiation
+    summary: Radiation from relativistic charges in circular motion, beamed forward with a broad spectrum.
+    prerequisites:
+    - electromagnetism/radiation/larmor-formula
+    - electromagnetism/radiation/lienard-wiechert-potentials
+  - id: electromagnetism/radiation/bremsstrahlung
+    title: Bremsstrahlung
+    summary: Radiation emitted when a charge is decelerated, for example in the field of a nucleus.
+    prerequisites:
+    - electromagnetism/radiation/larmor-formula
+  - id: electromagnetism/radiation/cherenkov-radiation
+    title: Cherenkov radiation
+    summary: Light emitted by a charge moving faster than the phase velocity of light in a medium, along a characteristic cone.
+    prerequisites:
+    - electromagnetism/fields-in-matter/dielectrics
+    - electromagnetism/electromagnetic-waves/plane-waves
+  - id: electromagnetism/radiation/thomson-scattering
+    title: Thomson scattering
+    summary: Scattering of radiation by a free charge, with its cross section and polarization properties.
+    prerequisites:
+    - electromagnetism/radiation/larmor-formula
+  - id: electromagnetism/radiation/rayleigh-scattering
+    title: Rayleigh scattering
+    summary: Scattering of light by particles much smaller than the wavelength, with intensity growing as the inverse fourth power of wavelength.
+    prerequisites:
+    - electromagnetism/radiation/oscillating-dipole-radiation
+    - electromagnetism/fields-in-matter/polarization
+  - id: electromagnetism/radiation/radiation-reaction
+    title: Radiation reaction
+    summary: The recoil force on an accelerated charge due to its own emitted radiation, and the Abraham-Lorentz equation.
+    prerequisites:
+    - electromagnetism/radiation/larmor-formula
+- id: electromagnetism/relativistic-electrodynamics
+  title: Relativistic electrodynamics
+  from: ELM.10
+  pages:
+  - id: electromagnetism/relativistic-electrodynamics/electromagnetic-field-tensor
+    title: Electromagnetic field tensor
+    summary: The antisymmetric tensor that unifies the electric and magnetic fields and shows how they mix under boosts.
+    prerequisites:
+    - electromagnetism/maxwells-equations/maxwells-equations
+    - electromagnetism/magnetostatics/lorentz-force
+  - id: electromagnetism/relativistic-electrodynamics/covariant-maxwell-equations
+    title: Covariant formulation of Maxwell's equations
+    summary: Maxwell's equations written as tensor equations in terms of the field tensor and four-current.
+    prerequisites:
+    - electromagnetism/relativistic-electrodynamics/electromagnetic-field-tensor
+    - electromagnetism/maxwells-equations/potentials-and-gauges
+  - id: electromagnetism/relativistic-electrodynamics/electromagnetic-lagrangian
+    title: Lagrangian of the electromagnetic field
+    summary: The action whose variation gives Maxwell's equations and the Lorentz force.
+    prerequisites:
+    - electromagnetism/relativistic-electrodynamics/covariant-maxwell-equations
+  - id: electromagnetism/relativistic-electrodynamics/electromagnetic-stress-energy-tensor
+    title: Electromagnetic stress-energy tensor
+    summary: The tensor combining energy density, Poynting flux and Maxwell stresses, whose divergence gives the Lorentz force density.
+    prerequisites:
+    - electromagnetism/relativistic-electrodynamics/covariant-maxwell-equations
+    - electromagnetism/maxwells-equations/maxwell-stress-tensor
+- id: electromagnetism/circuits
+  title: Circuits
+  from: ELM.11
+  pages:
+  - id: electromagnetism/circuits/kirchhoffs-laws
+    title: Kirchhoff's laws
+    summary: Conservation of charge at nodes and of energy around loops, the basis of circuit analysis.
+    prerequisites:
+    - electromagnetism/electric-current/ohms-law
+  - id: electromagnetism/circuits/rc-and-rl-circuits
+    title: RC and RL circuits
+    summary: Transient charging and discharging of capacitors and inductors, with exponential time constants.
+    prerequisites:
+    - electromagnetism/circuits/kirchhoffs-laws
+    - electromagnetism/electrostatics-in-vacuum/capacitance
+    - electromagnetism/induction/self-and-mutual-inductance
+  - id: electromagnetism/circuits/rlc-circuits
+    title: RLC circuits
+    summary: Second-order circuit with damped oscillations of charge and current.
+    prerequisites:
+    - electromagnetism/circuits/rc-and-rl-circuits
+  - id: electromagnetism/circuits/alternating-current
+    title: Alternating current
+    summary: Sinusoidal voltages and currents, amplitude, frequency and RMS values.
+    prerequisites:
+    - electromagnetism/circuits/rlc-circuits
+  - id: electromagnetism/circuits/phasors
+    title: Phasors
+    summary: Representing sinusoidal signals by complex numbers to turn differential equations into algebra.
+    prerequisites:
+    - electromagnetism/circuits/alternating-current
+  - id: electromagnetism/circuits/impedance
+    title: Impedance
+    summary: The complex ratio of voltage to current for resistors, capacitors and inductors in AC circuits.
+    prerequisites:
+    - electromagnetism/circuits/phasors
+  - id: electromagnetism/circuits/circuit-resonance
+    title: Resonance in circuits
+    summary: Maximum response of series and parallel RLC circuits near the natural frequency, with quality factor and bandwidth.
+    prerequisites:
+    - electromagnetism/circuits/impedance
+  - id: electromagnetism/circuits/ac-power
+    title: Power in AC circuits
+    summary: Instantaneous, average and reactive power, power factor and complex power.
+    prerequisites:
+    - electromagnetism/circuits/impedance
+  - id: electromagnetism/circuits/network-theorems
+    title: Network analysis and theorems
+    summary: Node and mesh analysis, superposition, Thevenin and Norton equivalents.
+    prerequisites:
+    - electromagnetism/circuits/impedance
+  - id: electromagnetism/circuits/electric-filters
+    title: Filters
+    summary: 'Circuits passing or blocking frequency ranges: low-pass, high-pass, band-pass, with transfer functions.'
+    prerequisites:
+    - electromagnetism/circuits/impedance
+  - id: electromagnetism/circuits/two-port-networks
+    title: Two-port networks
+    summary: Describing circuits with input and output ports by matrices of parameters.
+    prerequisites:
+    - electromagnetism/circuits/network-theorems
+- id: electromagnetism/electronics
+  title: Electronics
+  from: ELM.12
+  pages:
+  - id: electromagnetism/electronics/diodes
+    title: Diodes
+    summary: Two-terminal devices that conduct in one direction, with rectifier and clipping applications.
+    prerequisites:
+    - electromagnetism/circuits/kirchhoffs-laws
+  - id: electromagnetism/electronics/transistors
+    title: Transistors
+    summary: Three-terminal semiconductor devices used as switches and amplifiers, including bipolar and field-effect types.
+    prerequisites:
+    - electromagnetism/electronics/diodes
+  - id: electromagnetism/electronics/operational-amplifiers
+    title: Operational amplifiers
+    summary: High-gain differential amplifiers used with feedback to build amplifiers, integrators and comparators.
+    prerequisites:
+    - electromagnetism/electronics/transistors
+  - id: electromagnetism/electronics/digital-electronics
+    title: Digital electronics
+    summary: Logic gates, flip-flops and combinational and sequential circuits built from switching transistors.
+    prerequisites:
+    - electromagnetism/electronics/transistors
+  - id: electromagnetism/electronics/adc-and-dac
+    title: Analog-to-digital and digital-to-analog converters
+    summary: Circuits converting between continuous signals and digital numbers, with resolution and sampling.
+    prerequisites:
+    - electromagnetism/electronics/operational-amplifiers
+    - electromagnetism/electronics/digital-electronics
+  - id: electromagnetism/electronics/electronic-noise
+    title: Electronic noise
+    summary: 'Random fluctuations in circuits: thermal, shot and flicker noise, and signal-to-noise ratio.'
+    prerequisites:
+    - electromagnetism/electric-current/joule-heating
+    - electromagnetism/electronics/operational-amplifiers

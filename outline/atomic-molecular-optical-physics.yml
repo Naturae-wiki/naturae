@@ -1,0 +1,171 @@
+area: atomic-molecular-optical-physics
+title: Atomic, molecular and optical physics
+sections:
+  - id: atomic-molecular-optical-physics/one-electron-atoms
+    title: One-electron atoms
+    from: AMO.01
+    pages:
+      - id: atomic-molecular-optical-physics/one-electron-atoms/fine-structure
+        title: Fine structure
+        summary: Splitting of hydrogen levels from relativistic kinetic energy, spin-orbit coupling and the Darwin term.
+        prerequisites: []
+      - id: atomic-molecular-optical-physics/one-electron-atoms/lamb-shift
+        title: Lamb shift
+        summary: Small splitting between levels that Dirac theory predicts degenerate, caused by vacuum fluctuations of the field.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/fine-structure]
+      - id: atomic-molecular-optical-physics/one-electron-atoms/hyperfine-structure
+        title: Hyperfine structure
+        summary: Tiny level splitting from the interaction of electron and nuclear magnetic moments, including the 21 cm line.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/fine-structure]
+      - id: atomic-molecular-optical-physics/one-electron-atoms/zeeman-effect
+        title: Zeeman effect
+        summary: Shift and splitting of atomic levels in a weak external magnetic field.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/fine-structure]
+      - id: atomic-molecular-optical-physics/one-electron-atoms/paschen-back-effect
+        title: Paschen-Back effect
+        summary: Behavior of atomic levels in a magnetic field strong enough to decouple orbital and spin angular momenta.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/zeeman-effect]
+      - id: atomic-molecular-optical-physics/one-electron-atoms/stark-effect
+        title: Stark effect
+        summary: Shift and splitting of atomic levels in an external electric field, linear in hydrogen.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/fine-structure]
+  - id: atomic-molecular-optical-physics/many-electron-atoms
+    title: Many-electron atoms
+    from: AMO.02
+    pages:
+      - id: atomic-molecular-optical-physics/many-electron-atoms/helium-atom
+        title: Helium atom
+        summary: The simplest two-electron atom, treated with perturbation and variational methods and showing singlet and triplet states.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/fine-structure]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/central-field-approximation
+        title: Central field approximation
+        summary: Treatment of each electron as moving in an average spherical potential from the nucleus and other electrons.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/helium-atom]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/hartree-fock-method
+        title: Hartree-Fock method
+        summary: Self-consistent mean-field method using a single Slater determinant to approximate many-electron states.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/central-field-approximation]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/ls-coupling
+        title: LS coupling
+        summary: Coupling scheme in which orbital and spin angular momenta combine separately before forming the total angular momentum.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/central-field-approximation]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/jj-coupling
+        title: jj coupling
+        summary: Coupling scheme where each electron's spin and orbit combine first, dominant in heavy atoms.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/ls-coupling]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/hunds-rules
+        title: Hund's rules
+        summary: Empirical rules that determine the ground term of a configuration from spin, orbital and total angular momentum.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/ls-coupling]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/periodic-table
+        title: Periodic table
+        summary: Organization of elements by electron configuration, explaining periodic trends in chemical and physical properties.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/hunds-rules]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/x-ray-spectra-and-moseleys-law
+        title: X-ray spectra and Moseley's law
+        summary: Characteristic X-ray lines from inner-shell transitions, with frequency scaling with the square of the atomic number.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/central-field-approximation]
+      - id: atomic-molecular-optical-physics/many-electron-atoms/auger-effect
+        title: Auger effect
+        summary: Non-radiative decay of an inner-shell vacancy in which the released energy ejects another electron.
+        prerequisites: [atomic-molecular-optical-physics/many-electron-atoms/x-ray-spectra-and-moseleys-law]
+  - id: atomic-molecular-optical-physics/radiation-matter-interaction
+    title: Radiation-matter interaction
+    from: AMO.03
+    pages:
+      - id: atomic-molecular-optical-physics/radiation-matter-interaction/electric-dipole-transitions
+        title: Electric dipole transitions
+        summary: Radiative transitions driven by the coupling of the atomic dipole moment to the electric field.
+        prerequisites: [atomic-molecular-optical-physics/one-electron-atoms/fine-structure]
+      - id: atomic-molecular-optical-physics/radiation-matter-interaction/selection-rules
+        title: Selection rules
+        summary: Conditions on quantum numbers that determine which radiative transitions are allowed.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/electric-dipole-transitions]
+      - id: atomic-molecular-optical-physics/radiation-matter-interaction/spectral-linewidths
+        title: Spectral linewidths
+        summary: Finite width of spectral lines from natural decay, related to the lifetime of the excited state.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/electric-dipole-transitions]
+      - id: atomic-molecular-optical-physics/radiation-matter-interaction/doppler-and-collisional-broadening
+        title: Doppler and collisional broadening
+        summary: Widening of spectral lines from atomic motion and from collisions with other atoms.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/spectral-linewidths]
+      - id: atomic-molecular-optical-physics/radiation-matter-interaction/rabi-oscillations
+        title: Rabi oscillations
+        summary: Periodic population transfer between two levels of an atom driven by a resonant field.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/electric-dipole-transitions]
+      - id: atomic-molecular-optical-physics/radiation-matter-interaction/optical-bloch-equations
+        title: Optical Bloch equations
+        summary: Equations for the density matrix of a driven two-level atom including spontaneous emission and dephasing.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/rabi-oscillations, atomic-molecular-optical-physics/radiation-matter-interaction/spectral-linewidths]
+  - id: atomic-molecular-optical-physics/molecules
+    title: Molecules
+    from: AMO.04
+    pages:
+      - id: atomic-molecular-optical-physics/molecules/born-oppenheimer-approximation
+        title: Born-Oppenheimer approximation
+        summary: Separation of fast electronic and slow nuclear motion, giving potential energy surfaces for nuclei.
+        prerequisites: []
+      - id: atomic-molecular-optical-physics/molecules/hydrogen-molecular-ion
+        title: Hydrogen molecular ion
+        summary: The one-electron molecule H2+, the simplest system showing chemical bonding.
+        prerequisites: [atomic-molecular-optical-physics/molecules/born-oppenheimer-approximation]
+      - id: atomic-molecular-optical-physics/molecules/hydrogen-molecule
+        title: Hydrogen molecule
+        summary: The two-electron molecule H2, treated with the Heitler-London and molecular orbital methods.
+        prerequisites: [atomic-molecular-optical-physics/molecules/hydrogen-molecular-ion]
+      - id: atomic-molecular-optical-physics/molecules/lcao-and-chemical-bonding
+        title: LCAO and chemical bonding
+        summary: Molecular orbitals as linear combinations of atomic orbitals, explaining bonding and antibonding states.
+        prerequisites: [atomic-molecular-optical-physics/molecules/hydrogen-molecular-ion]
+      - id: atomic-molecular-optical-physics/molecules/rotational-spectra
+        title: Rotational spectra
+        summary: Absorption and emission lines from transitions between rotational levels of a molecule.
+        prerequisites: [atomic-molecular-optical-physics/molecules/born-oppenheimer-approximation]
+      - id: atomic-molecular-optical-physics/molecules/vibrational-spectra
+        title: Vibrational spectra
+        summary: Spectra from transitions between vibrational levels, modeled by harmonic and anharmonic oscillators.
+        prerequisites: [atomic-molecular-optical-physics/molecules/born-oppenheimer-approximation]
+      - id: atomic-molecular-optical-physics/molecules/electronic-spectra
+        title: Electronic spectra
+        summary: Spectra from transitions between electronic states of a molecule, with vibrational and rotational structure.
+        prerequisites: [atomic-molecular-optical-physics/molecules/vibrational-spectra, atomic-molecular-optical-physics/molecules/rotational-spectra]
+      - id: atomic-molecular-optical-physics/molecules/franck-condon-principle
+        title: Franck-Condon principle
+        summary: Electronic transitions occur at fixed nuclear positions, so intensities follow vibrational wave function overlaps.
+        prerequisites: [atomic-molecular-optical-physics/molecules/electronic-spectra]
+      - id: atomic-molecular-optical-physics/molecules/raman-scattering
+        title: Raman scattering
+        summary: Inelastic scattering of light by molecules, shifting its frequency by vibrational or rotational energies.
+        prerequisites: [atomic-molecular-optical-physics/molecules/vibrational-spectra]
+  - id: atomic-molecular-optical-physics/cold-atoms-and-precision
+    title: Cold atoms and precision measurement
+    from: AMO.05
+    pages:
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/laser-cooling
+        title: Laser cooling
+        summary: Reduction of atomic velocity using the momentum kicks from photons absorbed from red-detuned laser beams.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/rabi-oscillations]
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/magneto-optical-trap
+        title: Magneto-optical trap
+        summary: Trap combining laser cooling with a magnetic field gradient to confine and cool atoms.
+        prerequisites: [atomic-molecular-optical-physics/cold-atoms-and-precision/laser-cooling, atomic-molecular-optical-physics/one-electron-atoms/zeeman-effect]
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/bose-einstein-condensates
+        title: Bose-Einstein condensates
+        summary: Macroscopic occupation of the ground state of a dilute gas of bosons cooled below a critical temperature.
+        prerequisites: [atomic-molecular-optical-physics/cold-atoms-and-precision/laser-cooling]
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/optical-lattices
+        title: Optical lattices
+        summary: Periodic potentials for atoms made from interfering laser beams, used to simulate solid-state systems.
+        prerequisites: [atomic-molecular-optical-physics/cold-atoms-and-precision/laser-cooling]
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/atomic-clocks
+        title: Atomic clocks
+        summary: Time standards that use a narrow atomic transition as the frequency reference.
+        prerequisites: [atomic-molecular-optical-physics/cold-atoms-and-precision/laser-cooling, atomic-molecular-optical-physics/one-electron-atoms/hyperfine-structure]
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/precision-spectroscopy
+        title: Precision spectroscopy
+        summary: High-resolution spectroscopy techniques used to test fundamental physics and measure constants.
+        prerequisites: [atomic-molecular-optical-physics/radiation-matter-interaction/spectral-linewidths]
+      - id: atomic-molecular-optical-physics/cold-atoms-and-precision/atom-interferometry
+        title: Atom interferometry
+        summary: Interference of matter waves of atoms, used for precise measurement of gravity and rotation.
+        prerequisites: [atomic-molecular-optical-physics/cold-atoms-and-precision/laser-cooling]
