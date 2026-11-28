@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Create (or update) the repo's labels. Needs an authenticated GitHub CLI: gh auth login
 set -euo pipefail
-REPO="${1:-Naturae-wiki/naturae}"
+REPO="${1:-Naturae-wiki/wiki}"
 
 label() { gh label create "$1" --repo "$REPO" --color "$2" --description "$3" --force; }
 

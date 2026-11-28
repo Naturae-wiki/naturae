@@ -1,5 +1,5 @@
 # EXAMPLE to copy into the PRIVATE site repo as .github/workflows/deploy.yml
-# (this file in naturae/docs is not run).
+# (this file in wiki/docs is not run).
 # Adapt the build commands to your site generator.
 
 name: deploy
@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
   repository_dispatch:
-    types: [content-updated]   # sent by naturae/.github/workflows/notify-site.yml
+    types: [content-updated]   # sent by wiki/.github/workflows/notify-site.yml
   workflow_dispatch:
 
 permissions:
@@ -28,8 +28,8 @@ jobs:
       # The content repo is public: no token needed.
       - uses: actions/checkout@v4
         with:
-          repository: Naturae-wiki/naturae
-          path: naturae
+          repository: Naturae-wiki/wiki
+          path: content-repo
 
       - uses: actions/setup-node@v4
         with:
@@ -37,9 +37,9 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run build          # reads naturae/content, naturae/figures, naturae/katex-macros.json
+      - run: npm run build          # reads content-repo/content, content-repo/figures, content-repo/katex-macros.json
         env:
-          CONTENT_DIR: naturae/content
+          CONTENT_DIR: content-repo/content
       - run: npx pagefind --site dist
 
       - uses: aws-actions/configure-aws-credentials@v4

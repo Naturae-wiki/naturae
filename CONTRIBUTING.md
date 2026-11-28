@@ -4,12 +4,12 @@ Thanks for wanting to improve Naturae. Anyone can propose changes, and no change
 
 ## Ways to contribute
 
-1. **Report a mistake** without touching git: open an issue with the [Report a mistake](https://github.com/Naturae-wiki/naturae/issues/new/choose) form.
+1. **Report a mistake** without touching git: open an issue with the [Report a mistake](https://github.com/Naturae-wiki/wiki/issues/new/choose) form.
 2. **Fix it directly**: every page on the site has an "Edit on GitHub" link. GitHub makes a copy (fork) for you and walks you to a pull request, all in the browser.
-3. **Write a new page**: propose it first with the [Propose a page](https://github.com/Naturae-wiki/naturae/issues/new/choose) form, so we avoid duplicates.
+3. **Write a new page**: propose it first with the [Propose a page](https://github.com/Naturae-wiki/wiki/issues/new/choose) form, so we avoid duplicates.
 4. **Review drafts**: `ai-draft` and `in-review` pages need expert eyes. If you'd like to join the reviewers team, say so in Discussions.
 
-For questions and ideas, use [Discussions](https://github.com/Naturae-wiki/naturae/discussions).
+For questions and ideas, use [Discussions](https://github.com/Naturae-wiki/wiki/discussions).
 
 ## What a page looks like
 
