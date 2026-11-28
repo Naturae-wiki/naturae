@@ -7,10 +7,10 @@ Everything that can't live in a file of the repo is done by hand, once. Follow t
 - [ ] **Settings → Authentication security**: *Require two-factor authentication*.
 - [ ] **Settings → Member privileges**: Base permissions = **Read**.
 - [ ] **Teams**: create `maintainers` and `reviewers`.
-- [ ] In the `naturae` repo, **Settings → Collaborators and teams**: `maintainers` with role **Admin**, `reviewers` with role **Write**. Write is needed for code owner approvals to count. Direct pushes to `main` stay blocked by the ruleset.
+- [ ] In the `wiki` repo, **Settings → Collaborators and teams**: `maintainers` with role **Admin**, `reviewers` with role **Write**. Write is needed for code owner approvals to count. Direct pushes to `main` stay blocked by the ruleset.
 - [ ] In `.github/reviewers.yml`, replace the placeholder with your username.
 
-## 2. The `naturae` repo
+## 2. The `wiki` repo (content)
 
 - [ ] **Settings → General**: enable *Discussions* and *Issues*. Under *Pull Requests* keep only **Allow squash merging** and turn on *Automatically delete head branches*.
 - [ ] **Discussions**: categories "Questions", "Errata", "Proposals", "Announcements".
@@ -28,7 +28,7 @@ Everything that can't live in a file of the repo is done by hand, once. Follow t
 **Org Settings → Developer settings → GitHub Apps → New**
 - Webhook off.
 - Repository permissions: *Contents* read & write, *Pull requests* read & write, *Issues* read & write, *Metadata* read. **No** administration permissions.
-- Install it on `naturae` only. It goes neither in the ruleset's bypass list nor in `reviewers.yml`.
+- Install it on `wiki` only. It goes neither in the ruleset's bypass list nor in `reviewers.yml`.
 - Agents create `ai/<topic>` branches and open PRs labelled `ai-generated`. CI blocks PRs from `ai/*` branches or `*[bot]` authors that lack the label.
 
 ## 4. GitHub App for CI: `naturae-ci`
@@ -36,7 +36,7 @@ Everything that can't live in a file of the repo is done by hand, once. Follow t
 Used only by `notify-site.yml` to ping the private site repo.
 - Repository permissions: *Contents* read & write (required for `repository_dispatch`), *Metadata* read.
 - Install it **on the site repo only**.
-- In the `naturae` repo:
+- In the `wiki` repo:
   - **Variables**: `CI_APP_ID` = App ID, `SITE_REPO` = site repo name (without owner). The site repo must be in the `Naturae-wiki` org.
   - **Secrets**: `CI_APP_KEY` = the app's private key (.pem).
 
@@ -83,7 +83,7 @@ An example workflow for the site repo is in [site-workflow-example.yml](site-wor
 
 ### Role `naturae-embed` (used by `embed.yml` in this repo)
 
-Same trust policy as above, with `sub` = `repo:Naturae-wiki/naturae:ref:refs/heads/main`.
+Same trust policy as above, with `sub` = `repo:Naturae-wiki/wiki:ref:refs/heads/main`.
 
 Permissions:
 
