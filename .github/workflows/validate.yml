@@ -1,7 +1,7 @@
 name: validate
 
-# Gira sulle PR (anche da fork) con token in sola lettura e SENZA secrets.
-# Non usare mai `pull_request_target` qui: darebbe i secrets al codice della PR.
+# Runs on PRs (including from forks) with a read-only token and NO secrets.
+# Never use `pull_request_target` here: it would hand secrets to the PR's code.
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
@@ -32,9 +32,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: npm ci
 
-      - name: Valida contenuti
+      - name: Validate content
         env:
-          # Valori passati via env (non interpolati nello script) per evitare injection.
+          # Passed through env (not interpolated into the script) to avoid injection.
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}

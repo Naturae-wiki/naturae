@@ -1,14 +1,14 @@
 # content/
 
-Una pagina Markdown per concetto. L'`id` di ogni pagina coincide con il suo percorso qui dentro, senza `.md`.
+One Markdown page per concept. Each page's `id` is its path inside this folder, without `.md`.
 
 ```
-meccanica/
-  cinematica/
-  dinamica/
-  lavoro-ed-energia/
+mechanics/
+  kinematics/
+  dynamics/
+  work-and-energy/
   ...
-termodinamica/
+thermodynamics/
 ```
 
-Formato e regole: [CONTRIBUTING.md](../CONTRIBUTING.md) e [conventions.md](../conventions.md).
+Format and rules: [CONTRIBUTING.md](../CONTRIBUTING.md) and [conventions.md](../conventions.md).

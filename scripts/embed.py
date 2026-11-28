@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Aggiorna l'indice vettoriale per l'API RAG (Amazon S3 Vectors + Amazon Bedrock).
+"""Update the vector index behind the RAG API (Amazon S3 Vectors + Amazon Bedrock).
 
-- Divide ogni pagina in chunk (uno per sezione H2) con chiave stabile `<id>#<sezione>`.
-- Calcola un hash del testo (+ modello): ricalcola l'embedding solo dei chunk cambiati.
-- Cancella dall'indice i chunk che non esistono più.
-- Ogni vettore porta in metadata `status`, così l'API può filtrare `?status=reviewed`.
+- Splits each page into chunks (one per H2 section) with a stable key `<id>#<section>`.
+- Hashes each chunk's text (+ model): only changed chunks are re-embedded.
+- Deletes chunks that no longer exist from the index.
+- Every vector carries `status` in its metadata, so the API can filter `?status=reviewed`.
 
-Lo stato precedente si legge dall'indice stesso (metadata `hash`), quindi non serve
-un manifest separato. Cambiare EMBED_MODEL_ID o EMBED_DIM ricalcola tutto
-(e richiede un nuovo indice se cambia la dimensione).
+The previous state is read from the index itself (the `hash` metadata), so no separate
+manifest is needed. Changing EMBED_MODEL_ID or EMBED_DIM re-embeds everything
+(and needs a new index if the dimension changes).
 
-Variabili d'ambiente:
-  VECTOR_BUCKET   nome del vector bucket S3 Vectors
-  VECTOR_INDEX    nome dell'indice (creato con nonFilterableMetadataKeys=["text"])
-  AWS_REGION      regione di S3 Vectors (es. eu-north-1)
-  BEDROCK_REGION  regione Bedrock dove il modello è disponibile (default: AWS_REGION)
+Environment variables:
+  VECTOR_BUCKET   S3 Vectors vector bucket name
+  VECTOR_INDEX    index name (created with nonFilterableMetadataKeys=["text"])
+  AWS_REGION      S3 Vectors region (e.g. eu-north-1)
+  BEDROCK_REGION  Bedrock region where the model is available (default: AWS_REGION)
   EMBED_MODEL_ID  default amazon.titan-embed-text-v2:0
   EMBED_DIM       default 1024
   SITE_URL        default https://naturae.wiki
 
-Uso locale senza AWS:  python scripts/embed.py --dry-run
+Local use without AWS:  python scripts/embed.py --dry-run
 """
 
 from __future__ import annotations
@@ -34,10 +34,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import chunk_page, load_pages  # noqa: E402
 
-MODEL = os.environ.get("EMBED_MODEL_ID", "amazon.titan-embed-text-v2:0")
-DIM = int(os.environ.get("EMBED_DIM", "1024"))
-SITE_URL = os.environ.get("SITE_URL", "https://naturae.wiki").rstrip("/")
-MAX_CHARS = 20_000  # margine sotto il limite di token del modello
+MODEL = os.environ.get("EMBED_MODEL_ID") or "amazon.titan-embed-text-v2:0"
+DIM = int(os.environ.get("EMBED_DIM") or "1024")
+SITE_URL = (os.environ.get("SITE_URL") or "https://naturae.wiki").rstrip("/")
+MAX_CHARS = 20_000  # safely under the model's token limit
 BATCH = 100
 
 
@@ -45,7 +45,7 @@ def build_chunks() -> dict[str, dict]:
     out: dict[str, dict] = {}
     for page in load_pages():
         if page.error or not page.meta:
-            print(f"salto {page.path}: {page.error}", file=sys.stderr)
+            print(f"skipping {page.path}: {page.error}", file=sys.stderr)
             continue
         for c in chunk_page(page):
             text = c.text[:MAX_CHARS]
@@ -92,14 +92,14 @@ def embed(bedrock, text: str) -> list[float]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dry-run", action="store_true", help="mostra i chunk senza contattare AWS")
+    ap.add_argument("--dry-run", action="store_true", help="list chunks without contacting AWS")
     args = ap.parse_args()
 
     chunks = build_chunks()
     if args.dry_run:
         for key, c in chunks.items():
-            print(f"{key:70} {c['metadata']['status']:10} {len(c['text']):6} car.")
-        print(f"\n{len(chunks)} chunk")
+            print(f"{key:70} {c['metadata']['status']:10} {len(c['text']):6} chars")
+        print(f"\n{len(chunks)} chunks")
         return 0
 
     import boto3
@@ -107,12 +107,12 @@ def main() -> int:
     bucket, index = os.environ["VECTOR_BUCKET"], os.environ["VECTOR_INDEX"]
     region = os.environ.get("AWS_REGION")
     s3v = boto3.client("s3vectors", region_name=region)
-    bedrock = boto3.client("bedrock-runtime", region_name=os.environ.get("BEDROCK_REGION", region))
+    bedrock = boto3.client("bedrock-runtime", region_name=os.environ.get("BEDROCK_REGION") or region)
 
     old = existing_hashes(s3v, bucket, index)
     changed = [k for k, c in chunks.items() if old.get(k) != c["metadata"]["hash"]]
     removed = [k for k in old if k not in chunks]
-    print(f"{len(chunks)} chunk totali, {len(changed)} da (ri)calcolare, {len(removed)} da cancellare")
+    print(f"{len(chunks)} chunks in total, {len(changed)} to (re)embed, {len(removed)} to delete")
 
     for i in range(0, len(changed), BATCH):
         batch = changed[i : i + BATCH]
@@ -121,12 +121,12 @@ def main() -> int:
             for k in batch
         ]
         s3v.put_vectors(vectorBucketName=bucket, indexName=index, vectors=vectors)
-        print(f"  caricati {i + len(batch)}/{len(changed)}")
+        print(f"  uploaded {i + len(batch)}/{len(changed)}")
 
     for i in range(0, len(removed), 500):
         s3v.delete_vectors(vectorBucketName=bucket, indexName=index, keys=removed[i : i + 500])
     if removed:
-        print(f"  cancellati {len(removed)}")
+        print(f"  deleted {len(removed)}")
     return 0
 
 

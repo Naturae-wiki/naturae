@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Validatore dei contenuti di Naturae.
+"""Naturae content validator.
 
-Controlli sempre attivi:
-  1. frontmatter presente e conforme a schema/frontmatter.schema.json
-  2. `id` uguale al percorso del file dentro content/
-  3. prerequisiti esistenti, nessun auto-riferimento, nessun ciclo
-  4. link relativi verso file esistenti
-  5. ogni formula compila con KaTeX (salta con --no-katex o se Node manca)
+Always-on checks:
+  1. frontmatter present and valid against schema/frontmatter.schema.json
+  2. `id` equals the file's path inside content/
+  3. prerequisites exist, no self-reference, no cycles
+  4. relative links point to existing files
+  5. every formula compiles with KaTeX (skip with --no-katex, or if Node is missing)
 
-Controlli di PR (attivi quando è impostata BASE_SHA, come fa il workflow):
-  6. le PR degli agenti (branch ai/* o autore *[bot]) devono avere la label ai-generated
-  7. `reviews` è append-only
-  8. solo un revisore umano (elencato in .github/reviewers.yml sul branch base) può
-     aggiungere voci a `reviews`, e solo a proprio nome
-  9. una pagina toccata da una PR può restare/diventare `reviewed` solo se la stessa
-     PR aggiunge una revisione dell'autore; altrimenti va riportata a `in-review`
- 10. le pagine nuove create da un agente devono essere `ai-draft` con `generated_by`
+Pull request checks (on when BASE_SHA is set, as the workflow does):
+  6. agent PRs (branch ai/* or author *[bot]) must carry the ai-generated label
+  7. `reviews` is append-only
+  8. only a human reviewer (listed in .github/reviewers.yml on the BASE branch) may
+     add entries to `reviews`, and only under their own name
+  9. a page touched by a PR may stay/become `reviewed` only if the same PR adds a
+     review by its author; otherwise it must go back to `in-review`
+ 10. new pages created by an agent must be `ai-draft` with `generated_by`
 
-Uso locale:  python scripts/validate.py [--no-katex]
+Local use:  python scripts/validate.py [--no-katex]
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def warn(path, msg: str, line: int | None = None) -> None:
     warnings.append((rel(path), line, msg))
 
 
-# --- 1-2. schema e id --------------------------------------------------------
+# --- 1-2. schema and id ------------------------------------------------------
 
 
 def check_schema(pages: list[Page]) -> None:
@@ -77,10 +77,10 @@ def check_schema(pages: list[Page]) -> None:
             where = ".".join(str(p) for p in e.path) or "frontmatter"
             err(page.path, f"{where}: {e.message}", 1)
         if page.meta.get("id") != page.expected_id:
-            err(page.path, f"id '{page.meta.get('id')}' diverso dal percorso: atteso '{page.expected_id}'", 1)
+            err(page.path, f"id '{page.meta.get('id')}' does not match the path: expected '{page.expected_id}'", 1)
 
 
-# --- 3. grafo dei prerequisiti -----------------------------------------------
+# --- 3. prerequisite graph ---------------------------------------------------
 
 
 def check_graph(pages: list[Page]) -> None:
@@ -93,9 +93,9 @@ def check_graph(pages: list[Page]) -> None:
         graph[pid] = []
         for pre in prereqs:
             if pre == pid:
-                err(page.path, "la pagina è prerequisito di se stessa", 1)
+                err(page.path, "the page is a prerequisite of itself", 1)
             elif pre not in by_id:
-                err(page.path, f"prerequisito inesistente: '{pre}'", 1)
+                err(page.path, f"unknown prerequisite: '{pre}'", 1)
             else:
                 graph[pid].append(pre)
 
@@ -109,7 +109,7 @@ def check_graph(pages: list[Page]) -> None:
         for m in graph.get(n, []):
             if color.get(m) == GREY:
                 cycle = stack[stack.index(m):] + [m]
-                err(by_id[n].path, "ciclo nei prerequisiti: " + " → ".join(cycle), 1)
+                err(by_id[n].path, "prerequisite cycle: " + " → ".join(cycle), 1)
             elif color.get(m) == WHITE:
                 visit(m)
         stack.pop()
@@ -120,7 +120,7 @@ def check_graph(pages: list[Page]) -> None:
             visit(n)
 
 
-# --- 4. link -----------------------------------------------------------------
+# --- 4. links ----------------------------------------------------------------
 
 
 def check_links(pages: list[Page]) -> None:
@@ -139,7 +139,7 @@ def check_links(pages: list[Page]) -> None:
             else:
                 resolved = (page.path.parent / path_part).resolve()
             if not resolved.exists():
-                err(page.path, f"link rotto: {target}", line + offset)
+                err(page.path, f"broken link: {target}", line + offset)
 
 
 # --- 5. KaTeX ----------------------------------------------------------------
@@ -148,7 +148,7 @@ def check_links(pages: list[Page]) -> None:
 def check_katex(pages: list[Page]) -> None:
     node = shutil.which("node")
     if not node or not (ROOT / "node_modules" / "katex").exists():
-        msg = "controllo KaTeX saltato: servono Node e `npm ci`"
+        msg = "KaTeX check skipped: needs Node and `npm ci`"
         if os.environ.get("CI"):
             err("scripts/validate.py", msg)
         else:
@@ -168,13 +168,13 @@ def check_katex(pages: list[Page]) -> None:
         input=json.dumps(items), capture_output=True, text=True, cwd=ROOT,
     )
     if res.returncode != 0:
-        err("scripts/katex-check.mjs", f"errore nell'esecuzione: {res.stderr.strip()}")
+        err("scripts/katex-check.mjs", f"failed to run: {res.stderr.strip()}")
         return
     for e in json.loads(res.stdout or "[]"):
         err(e["file"], e["message"], e["line"])
 
 
-# --- 6-10. regole di PR ------------------------------------------------------
+# --- 6-10. pull request rules ------------------------------------------------
 
 
 def git(*args: str) -> str:
@@ -198,12 +198,12 @@ def check_pr(base: str) -> None:
 
     agent_pr = author.endswith("[bot]") or head_ref.startswith("ai/")
     if agent_pr and AI_LABEL not in labels:
-        err(".github", f"PR di un agente (autore '{author}', branch '{head_ref}') senza la label '{AI_LABEL}'")
+        err(".github", f"agent PR (author '{author}', branch '{head_ref}') without the '{AI_LABEL}' label")
     is_ai = agent_pr or AI_LABEL in labels
     is_reviewer = author in reviewers and not is_ai
 
-    # Confronta il base con l'albero di lavoro: in CI è il merge della PR, in locale
-    # include anche le modifiche non ancora committate.
+    # Compare base with the working tree: in CI that is the PR merge commit;
+    # locally it also includes uncommitted and untracked changes.
     diff = git("diff", "--name-status", "-M", base, "--", "content/").splitlines()
     diff += [f"A\t{p}" for p in git("ls-files", "--others", "--exclude-standard", "content/").splitlines()]
     for row in diff:
@@ -216,40 +216,40 @@ def check_pr(base: str) -> None:
         if code.startswith("D"):
             old_meta, _, _ = parse_frontmatter(file_at(base, old_path) or "")
             if old_meta and old_meta.get("status") == "reviewed":
-                warn(old_path, "elimina una pagina revisionata: serve l'ok esplicito di un revisore")
+                warn(old_path, "deletes a reviewed page: needs an explicit OK from a reviewer")
             continue
 
         new_meta, _, e = parse_frontmatter((ROOT / new_path).read_text(encoding="utf-8"))
         if e or not new_meta:
-            continue  # già segnalato dal controllo di schema
+            continue  # already reported by the schema check
         old_src = None if code.startswith("A") else file_at(base, old_path)
         old_meta = parse_frontmatter(old_src)[0] if old_src else None
 
         old_reviews = (old_meta or {}).get("reviews") or []
         new_reviews = new_meta.get("reviews") or []
         if new_reviews[: len(old_reviews)] != old_reviews:
-            err(new_path, "le revisioni esistenti in `reviews` non si modificano né si cancellano (append-only)", 1)
+            err(new_path, "existing entries in `reviews` cannot be changed or removed (append-only)", 1)
             continue
         added = new_reviews[len(old_reviews):]
 
         if added:
             if not is_reviewer:
-                who = "una PR di un agente" if is_ai else f"'{author}', che non è in .github/reviewers.yml"
-                err(new_path, f"nuove voci in `reviews` aggiunte da {who}", 1)
+                who = "an agent PR" if is_ai else f"'{author}', who is not in .github/reviewers.yml"
+                err(new_path, f"new entries in `reviews` added by {who}", 1)
             elif any(r.get("by") != author for r in added):
-                err(new_path, f"le nuove revisioni devono essere a nome dell'autore della PR ('{author}')", 1)
+                err(new_path, f"new reviews must be in the PR author's name ('{author}')", 1)
 
         if new_meta.get("status") == "reviewed":
             if not (is_reviewer and added and all(r.get("by") == author for r in added)):
                 prev = (old_meta or {}).get("status")
                 if prev == "reviewed":
-                    err(new_path, "pagina revisionata modificata senza nuova revisione: imposta `status: in-review`", 1)
+                    err(new_path, "reviewed page changed without a new review: set `status: in-review`", 1)
                 else:
-                    err(new_path, "solo un revisore può portare una pagina a `reviewed`, aggiungendo la propria voce in `reviews`", 1)
+                    err(new_path, "only a reviewer can set `reviewed`, by adding their own entry to `reviews`", 1)
 
         if is_ai and code.startswith("A"):
             if new_meta.get("status") != "ai-draft" or not new_meta.get("generated_by"):
-                err(new_path, "le pagine nuove scritte da un agente devono avere `status: ai-draft` e `generated_by`", 1)
+                err(new_path, "new pages written by an agent must have `status: ai-draft` and `generated_by`", 1)
 
 
 # --- main --------------------------------------------------------------------
@@ -264,17 +264,17 @@ def report() -> int:
                 print(f"::{kind} {loc}::{msg}")
             else:
                 print(f"{kind.upper():7} {file}{f':{line}' if line else ''}  {msg}")
-    print(f"\n{len(errors)} errori, {len(warnings)} avvisi")
+    print(f"\n{len(errors)} errors, {len(warnings)} warnings")
     return 1 if errors else 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--no-katex", action="store_true", help="salta la compilazione delle formule")
+    ap.add_argument("--no-katex", action="store_true", help="skip compiling formulas")
     args = ap.parse_args()
 
     if not CONTENT.exists():
-        print("cartella content/ assente")
+        print("content/ folder missing")
         return 1
     pages = load_pages()
     check_schema(pages)
@@ -285,7 +285,7 @@ def main() -> int:
     base = os.environ.get("BASE_SHA")
     if base:
         check_pr(base)
-    print(f"{len(pages)} pagine controllate")
+    print(f"{len(pages)} pages checked")
     return report()
 
 

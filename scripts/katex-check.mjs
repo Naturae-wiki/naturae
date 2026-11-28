@@ -1,6 +1,6 @@
-// Legge da stdin un array JSON di {file, line, expr, display} e prova a compilare
-// ogni formula con KaTeX, usando le macro condivise di katex-macros.json.
-// Stampa su stdout un array JSON di errori {file, line, message}.
+// Reads a JSON array of {file, line, expr, display} from stdin and tries to compile
+// each formula with KaTeX, using the shared macros in katex-macros.json.
+// Writes a JSON array of errors {file, line, message} to stdout.
 import { readFileSync } from "node:fs";
 import katex from "katex";
 

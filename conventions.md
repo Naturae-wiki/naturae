@@ -1,49 +1,50 @@
-# Convenzioni di Naturae
+# Naturae conventions
 
-Regole di scrittura e notazione valide per tutte le pagine. Se una pagina ha bisogno di qualcosa che qui non c'è, apri una issue con la label `notazione` prima di inventare un simbolo nuovo.
+Writing and notation rules for every page. If a page needs something that isn't here, open an issue labelled `notation` before inventing a new symbol.
 
-## Pagine
+## Pages
 
-- **Una pagina = un concetto.** Se una pagina supera le 4–5 sezioni, probabilmente sono due concetti.
-- **`id` = percorso** del file dentro `content/`, senza `.md`, in minuscolo con trattini: `meccanica/cinematica/velocita`. Non si cambia dopo la pubblicazione: altri link, il grafo e l'API RAG dipendono da esso.
-- **Prerequisiti minimi:** solo le pagine *davvero* necessarie per capire questa, non tutto ciò che è collegato.
-- Sezioni con titoli `##`. Ogni sezione deve reggersi da sola: diventa un chunk per l'API RAG.
-- Link interni con percorsi relativi al file `.md`, ad esempio `[velocità](velocita.md)`, così funzionano anche su GitHub.
-- Lingua: italiano. Termini inglesi solo quando sono standard (es. *spin*), in corsivo alla prima occorrenza.
+- **One page = one concept.** If a page grows beyond 4–5 sections, it is probably two concepts.
+- **`id` = path** of the file inside `content/`, without `.md`, lowercase with hyphens: `mechanics/kinematics/velocity`. Never change it after publishing: links, the concept graph and the RAG API depend on it.
+- **Minimal prerequisites:** only the pages *really* needed to understand this one, not everything related.
+- Sections use `##` headings. Each section must stand on its own: it becomes a chunk for the RAG API.
+- Internal links use paths relative to the `.md` file, e.g. `[velocity](velocity.md)`, so they also work on GitHub.
+- Language: English (British or American spelling, but consistent within a page).
 
-## Formule (KaTeX)
+## Formulas (KaTeX)
 
-- Inline `$...$`, display `$$...$$` su righe proprie.
-- Il simbolo del dollaro letterale si scrive `\$`.
-- Macro disponibili (definite in `katex-macros.json`, condivise da validazione e sito):
+- Inline `$...$`, display `$$...$$` on their own lines.
+- A literal dollar sign is written `\$`.
+- Available macros (defined in `katex-macros.json`, shared by validation and the site):
 
-| Macro | Risultato | Uso |
+| Macro | Result | Use |
 |---|---|---|
-| `\dd` | $\mathrm{d}$ | differenziale: `\frac{\dd x}{\dd t}` |
-| `\uI`, `\uJ`, `\uK` | $\hat\imath, \hat\jmath, \hat k$ | versori degli assi cartesiani |
-| `\vers{u}` | $\hat u$ | versore generico |
-| `\unit{m/s}` | $\,\mathrm{m/s}$ | unità di misura dopo un numero |
+| `\dd` | $\mathrm{d}$ | differential: `\frac{\dd x}{\dd t}` |
+| `\uI`, `\uJ`, `\uK` | $\hat\imath, \hat\jmath, \hat k$ | Cartesian unit vectors |
+| `\vers{u}` | $\hat u$ | generic unit vector |
+| `\unit{m/s}` | $\,\mathrm{m/s}$ | unit after a number |
 
-## Notazione
+## Notation
 
-- Vettori: `\vec r`, modulo `|\vec r|` o `r` quando non è ambiguo.
-- Derivate temporali: `\dot x`, `\ddot x` oppure `\frac{\dd x}{\dd t}`.
-- Variazioni finite: `\Delta`.
-- Grandezze: $t$ tempo, $\vec r$ posizione, $\vec v$ velocità, $\vec a$ accelerazione, $m$ massa, $\vec F$ forza, $\vec p$ quantità di moto, $E$ energia, $T$ temperatura assoluta.
-- Dimensioni tra parentesi quadre: $[L]$, $[M]$, $[T]$, $[\Theta]$.
+- Vectors: `\vec r`; magnitude `|\vec r|`, or `r` when unambiguous.
+- Time derivatives: `\dot x`, `\ddot x`, or `\frac{\dd x}{\dd t}`.
+- Finite changes: `\Delta`.
+- Descriptive subscripts in upright text: `\vec v_\text{avg}`.
+- Quantities: $t$ time, $\vec r$ position, $\vec v$ velocity, $\vec a$ acceleration, $m$ mass, $\vec F$ force, $\vec p$ momentum, $E$ energy, $T$ absolute temperature.
+- Dimensions in square brackets: $[L]$, $[M]$, $[T]$, $[\Theta]$.
 
-## Unità
+## Units
 
-- Sistema Internazionale. Unità in tondo (`\mathrm{}` o `\unit{}`), separate dal numero da uno spazio sottile.
-- Separatore decimale: **virgola**, scritta `{,}` in KaTeX per evitare lo spazio dopo: `9{,}81\unit{m/s^2}`.
+- SI units, set upright (`\mathrm{}` or `\unit{}`), separated from the number by a thin space.
+- Decimal separator: **point**, e.g. `9.81\unit{m/s^2}`.
 
-## Rigore e verifiche
+## Rigour and checks
 
-- Ogni risultato importante deve avere un **controllo dimensionale** e, quando possibile, un **caso limite** (es. $\theta \to 0$, $m \to \infty$).
-- Nelle dimostrazioni nessun passaggio "si vede facilmente": se un passaggio non è ovvio, va scritto.
-- Esempi numerici con unità esplicite e numeri verificabili.
+- Every important result gets a **dimensional check** and, where possible, a **limiting case** (e.g. $\theta \to 0$, $m \to \infty$).
+- In proofs, no "it is easy to see": if a step isn't obvious, write it out.
+- Numerical examples have explicit units and numbers anyone can check.
 
-## Figure
+## Figures
 
-- Generate da codice in `figures/` (vedi `figures/README.md`), mai disegnate a mano o scaricate dal web.
-- SVG leggeri, testo in KaTeX o nel font del sito, nessun colore come unica fonte di informazione.
+- Generated from code in `figures/` (see `figures/README.md`), never hand-drawn or downloaded from the web.
+- Lightweight SVGs, no colour as the only carrier of information.

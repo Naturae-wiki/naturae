@@ -1,69 +1,69 @@
-# Contribuire a Naturae
+# Contributing to Naturae
 
-Grazie per voler migliorare Naturae. Chiunque può proporre modifiche: nessuna modifica entra nel sito senza la revisione di una persona del team dei revisori.
+Thanks for wanting to improve Naturae. Anyone can propose changes, and no change reaches the site without being reviewed by a member of the reviewers team.
 
-## Modi per contribuire
+## Ways to contribute
 
-1. **Segnalare un errore**, senza usare git: apri una issue con il modulo [Segnala un errore](https://github.com/Naturae-wiki/naturae/issues/new/choose).
-2. **Correggere direttamente**: su ogni pagina del sito c'è "Modifica su GitHub". GitHub crea una copia (fork) e ti guida fino alla pull request, tutto dal browser.
-3. **Scrivere una pagina nuova**: proponila prima con il modulo [Proponi una pagina](https://github.com/Naturae-wiki/naturae/issues/new/choose), così evitiamo doppioni.
-4. **Revisionare le bozze**: le pagine `ai-draft` e `in-review` hanno bisogno di occhi esperti. Se vuoi entrare nel team dei revisori, scrivilo in Discussions.
+1. **Report a mistake** without touching git: open an issue with the [Report a mistake](https://github.com/Naturae-wiki/naturae/issues/new/choose) form.
+2. **Fix it directly**: every page on the site has an "Edit on GitHub" link. GitHub makes a copy (fork) for you and walks you to a pull request, all in the browser.
+3. **Write a new page**: propose it first with the [Propose a page](https://github.com/Naturae-wiki/naturae/issues/new/choose) form, so we avoid duplicates.
+4. **Review drafts**: `ai-draft` and `in-review` pages need expert eyes. If you'd like to join the reviewers team, say so in Discussions.
 
-Per domande e idee usa [Discussions](https://github.com/Naturae-wiki/naturae/discussions).
+For questions and ideas, use [Discussions](https://github.com/Naturae-wiki/naturae/discussions).
 
-## Com'è fatta una pagina
+## What a page looks like
 
-Ogni concetto è un file Markdown in `content/`, con un frontmatter in testa:
+Each concept is a Markdown file in `content/`, starting with a frontmatter:
 
 ```yaml
 ---
-id: meccanica/cinematica/velocita          # = percorso del file, senza .md
-title: Velocità
-summary: Una o due frasi.
-prerequisites: [meccanica/cinematica/posizione-e-spostamento]
-tags: [cinematica]
+id: mechanics/kinematics/velocity          # = file path, without .md
+title: Velocity
+summary: One or two sentences.
+prerequisites: [mechanics/kinematics/position-and-displacement]
+tags: [kinematics]
 status: ai-draft                           # ai-draft | in-review | reviewed
-generated_by: claude-opus-5-5              # solo se scritta da un'AI
-reviews: []                                # registro delle revisioni umane
+generated_by: claude-opus-5-5              # only if written by an AI
+reviews: []                                # log of human reviews
 ---
 ```
 
-Segui [conventions.md](conventions.md) per notazione, unità e formule.
+Follow [conventions.md](conventions.md) for notation, units and formulas.
 
-## Gli stati di una pagina
+## Page statuses
 
-| Stato | Significato | Chi lo imposta |
+| Status | Meaning | Who sets it |
 |---|---|---|
-| `ai-draft` | Scritta da un agente AI, non ancora letta da una persona | l'agente |
-| `in-review` | Scritta o modificata da una persona, oppure bozza in revisione | chiunque |
-| `reviewed` | Controllata da un revisore umano | solo un revisore |
+| `ai-draft` | Written by an AI agent, not yet read by a person | the agent |
+| `in-review` | Written or changed by a person, or a draft under review | anyone |
+| `reviewed` | Checked by a human reviewer | reviewers only |
 
-Sul sito le pagine non `reviewed` mostrano un avviso, e l'API RAG permette di filtrarle (`?status=reviewed`).
+On the site, pages that aren't `reviewed` show a notice, and the RAG API can filter them out (`?status=reviewed`).
 
-Regole controllate in automatico dalla CI:
+Rules enforced automatically by CI:
 
-- Se modifichi una pagina `reviewed` e **non** sei un revisore, devi riportarla a `status: in-review`. Anche una correzione giusta va riletta.
-- `reviews` è un registro: le voci esistenti non si cambiano né si cancellano.
-- Un revisore approva una pagina aggiungendo **la propria** voce e impostando `reviewed`:
+- If you change a `reviewed` page and you are **not** a reviewer, you must set it back to `status: in-review`. Even a correct fix needs a second look.
+- `reviews` is a log: existing entries are never changed or removed.
+- A reviewer approves a page by adding **their own** entry and setting `reviewed`:
   ```yaml
   status: reviewed
   reviews:
-    - by: tuo-username
+    - by: your-username
       date: 2026-12-01
-      note: controllate dimostrazione e casi limite
+      note: checked the proof and limiting cases
   ```
-- I revisori sono elencati in [.github/reviewers.yml](.github/reviewers.yml).
+- Reviewers are listed in [.github/reviewers.yml](.github/reviewers.yml).
 
-## Contenuti scritti da AI
+## AI-written content
 
-Naturae usa agenti AI per scrivere le prime bozze, con regole precise:
+Naturae uses AI agents to write first drafts, under strict rules:
 
-- lavorano solo tramite pull request, su branch `ai/*`, con la label `ai-generated`;
-- le loro pagine nascono come `ai-draft` con `generated_by`;
-- **non possono mai** segnare una pagina come `reviewed` né aggiungere voci a `reviews`;
-- una bozza diventa `reviewed` solo con una PR separata di un revisore, dopo la lettura.
+- they work only through pull requests, on `ai/*` branches, labelled `ai-generated`;
+- their pages start as `ai-draft` with `generated_by`;
+- they can **never** mark a page `reviewed` or add entries to `reviews`;
+- a draft becomes `reviewed` only through a separate PR by a reviewer, after reading it.
 
-## Controllare in locale
+## Checking locally
 
 ```bash
 pip install -r requirements.txt
@@ -71,20 +71,20 @@ npm ci
 python scripts/validate.py
 ```
 
-Controlla schema del frontmatter, `id`, prerequisiti (esistenza e cicli), link e compilazione delle formule.
+It checks the frontmatter schema, `id`s, prerequisites (existence and cycles), links and that every formula compiles.
 
-## Il percorso di una pull request
+## The path of a pull request
 
-1. Apri la PR. Il template ti chiede una breve checklist.
-2. Al primo contributo un maintainer approva l'avvio dei controlli automatici: è una protezione di GitHub per i repo pubblici.
-3. Parte `validate`. Se qualcosa è rosso, il messaggio indica file e riga.
-4. Un revisore legge, commenta e approva. Se aggiungi commit dopo l'approvazione, serve una nuova approvazione.
-5. Merge (squash): il sito si aggiorna da solo in pochi minuti.
+1. Open the PR. The template asks for a short checklist.
+2. On your first contribution, a maintainer approves running the automated checks: GitHub's protection for public repos.
+3. `validate` runs. If something is red, the message points to the file and line.
+4. A reviewer reads, comments and approves. If you push commits after the approval, a new approval is needed.
+5. Squash merge: the site updates on its own within minutes.
 
-## Licenza dei contributi
+## Licensing of contributions
 
-Aprendo una pull request accetti che il tuo contributo sia rilasciato con le licenze del progetto: **CC BY-SA 4.0** per i contenuti (`content/`, `figures/`, `conventions.md`) e **MIT** per il codice (`scripts/`, `schema/`, workflow). Contribuisci solo testo e figure di cui hai i diritti: niente copie da libri o siti.
+By opening a pull request you agree that your contribution is released under the project's licenses: **CC BY-SA 4.0** for content (`content/`, `figures/`, `conventions.md`) and **MIT** for code (`scripts/`, `schema/`, workflows). Only contribute text and figures you have the rights to: no copying from books or websites.
 
-## Comportamento
+## Conduct
 
-Vedi il [codice di condotta](CODE_OF_CONDUCT.md).
+See the [Code of Conduct](CODE_OF_CONDUCT.md).

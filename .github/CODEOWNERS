@@ -1,5 +1,5 @@
-# Chi deve approvare cosa. Il ruleset su main richiede l'approvazione dei code owner.
-# L'ultima regola che corrisponde vince.
+# Who must approve what. The main ruleset requires code owner approval.
+# The last matching rule wins.
 
 *                       @Naturae-wiki/maintainers
 

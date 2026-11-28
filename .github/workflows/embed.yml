@@ -1,7 +1,7 @@
 name: embed
 
-# Aggiorna l'indice vettoriale per l'API RAG dopo ogni merge su main.
-# Disattivato finché la variabile EMBED_ENABLED del repo non vale "true".
+# Updates the vector index behind the RAG API after every merge to main.
+# Disabled until the repo variable EMBED_ENABLED is "true".
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  id-token: write   # OIDC verso AWS, nessuna chiave salvata
+  id-token: write   # OIDC to AWS, no stored keys
   contents: read
 
 concurrency:

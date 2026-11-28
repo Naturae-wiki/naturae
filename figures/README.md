@@ -1,15 +1,15 @@
-# Figure
+# Figures
 
-Ogni figura è generata da codice, così chiunque può correggerla con una PR.
+Every figure is generated from code, so anyone can fix it with a PR.
 
-- Lo script sta nella stessa sottocartella della pagina che lo usa, ad esempio `figures/meccanica/cinematica/traiettoria-spostamento.py`.
-- Produce un SVG con lo stesso nome accanto a sé (`traiettoria-spostamento.svg`). Lo SVG va committato insieme allo script.
-- Python + matplotlib per grafici e diagrammi statici, oppure SVG scritto a mano se è più semplice.
-- Le figure interattive o animate non stanno qui: sono componenti leggeri del sito.
-- Niente immagini prese dal web: devono essere originali, sotto CC BY-SA 4.0 come il resto dei contenuti.
+- The script lives in the same subfolder as the page that uses it, e.g. `figures/mechanics/kinematics/trajectory-displacement.py`.
+- It writes an SVG with the same name next to itself (`trajectory-displacement.svg`). Commit the SVG together with the script.
+- Python + matplotlib for static plots and diagrams, or hand-written SVG when that is simpler.
+- Interactive or animated figures don't belong here: they are lightweight components of the site.
+- No images taken from the web: figures must be original and are licensed CC BY-SA 4.0 like the rest of the content.
 
-In una pagina la figura si richiama con un percorso relativo:
+Reference a figure from a page with a relative path:
 
 ```markdown
-![Traiettoria e spostamento](../../../figures/meccanica/cinematica/traiettoria-spostamento.svg)
+![Trajectory and displacement](../../../figures/mechanics/kinematics/trajectory-displacement.svg)
 ```

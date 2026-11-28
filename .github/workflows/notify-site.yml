@@ -1,7 +1,7 @@
 name: notify-site
 
-# Dopo ogni merge su main avvisa il repo privato del sito, che rifà build e deploy.
-# Gira solo su push a main, quindi mai con codice di una PR non approvata.
+# After every merge to main, ping the private site repo so it rebuilds and deploys.
+# Runs only on push to main, so never with code from an unapproved PR.
 on:
   push:
     branches: [main]
@@ -26,7 +26,7 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: ${{ vars.SITE_REPO }}
 
-      - name: repository_dispatch → sito
+      - name: repository_dispatch → site
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           OWNER: ${{ github.repository_owner }}

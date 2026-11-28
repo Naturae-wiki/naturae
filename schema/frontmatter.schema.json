@@ -1,24 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://naturae.wiki/schema/frontmatter.schema.json",
-  "title": "Frontmatter di una pagina Naturae",
+  "title": "Naturae page frontmatter",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "title", "prerequisites", "status"],
   "properties": {
     "id": {
-      "description": "Percorso del file dentro content/, senza .md. Stabile: non cambiarlo dopo la pubblicazione.",
+      "description": "Path of the file inside content/, without .md. Stable: never change it after publishing.",
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*$"
     },
     "title": { "type": "string", "minLength": 1, "maxLength": 120 },
     "summary": {
-      "description": "Una o due frasi, usate in anteprime, ricerca e RAG.",
+      "description": "One or two sentences, used in previews, search and RAG.",
       "type": "string",
       "maxLength": 300
     },
     "prerequisites": {
-      "description": "id delle pagine da conoscere prima. Formano il grafo dei concetti.",
+      "description": "ids of the pages to know first. They form the concept graph.",
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string" }
@@ -32,18 +32,18 @@
       "enum": ["ai-draft", "in-review", "reviewed"]
     },
     "generated_by": {
-      "description": "Modello o agente che ha scritto la prima versione, se generata da AI.",
+      "description": "Model or agent that wrote the first version, if AI-generated.",
       "type": "string"
     },
     "reviews": {
-      "description": "Registro append-only delle revisioni umane.",
+      "description": "Append-only log of human reviews.",
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["by", "date"],
         "properties": {
-          "by": { "type": "string", "description": "Username GitHub del revisore" },
+          "by": { "type": "string", "description": "GitHub username of the reviewer" },
           "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
           "note": { "type": "string" }
         }

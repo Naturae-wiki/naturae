@@ -1,29 +1,29 @@
-name: Segnala un errore
-description: Un errore di fisica, una formula sbagliata, un refuso o un passaggio poco chiaro
+name: Report a mistake
+description: A physics error, a wrong formula, a typo or an unclear step
 title: "[errata] "
 labels: [errata]
 body:
   - type: input
     id: page
     attributes:
-      label: Pagina
-      description: Link alla pagina su naturae.wiki o percorso in content/
-      placeholder: https://naturae.wiki/meccanica/cinematica/velocita
+      label: Page
+      description: Link to the page on naturae.wiki, or its path in content/
+      placeholder: https://naturae.wiki/mechanics/kinematics/velocity
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
-      label: Cosa c'è di sbagliato
-      description: Puoi usare LaTeX tra $...$
+      label: What's wrong
+      description: You can use LaTeX between $...$
     validations:
       required: true
   - type: textarea
     id: fix
     attributes:
-      label: Correzione proposta
+      label: Suggested fix
   - type: textarea
     id: source
     attributes:
-      label: Fonte o ragionamento
-      description: Un testo di riferimento, un calcolo, un controllo dimensionale o un caso limite
+      label: Source or reasoning
+      description: A reference text, a calculation, a dimensional check or a limiting case

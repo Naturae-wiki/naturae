@@ -1,4 +1,4 @@
-"""Funzioni condivise per leggere le pagine di Naturae (usate da validate.py ed embed.py)."""
+"""Shared helpers for reading Naturae pages (used by validate.py and embed.py)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ SKIP_NAMES = {"README.md"}
 
 
 class _NoDatesLoader(yaml.SafeLoader):
-    """SafeLoader che lascia le date come stringhe (2026-12-01 resta "2026-12-01")."""
+    """SafeLoader that keeps dates as strings (2026-12-01 stays "2026-12-01")."""
 
 
 _NoDatesLoader.yaml_implicit_resolvers = {
@@ -27,16 +27,16 @@ _FM_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n?(.*)\Z", re.S)
 
 
 def parse_frontmatter(text: str) -> tuple[dict | None, str, str | None]:
-    """Restituisce (frontmatter, corpo, errore)."""
+    """Return (frontmatter, body, error)."""
     m = _FM_RE.match(text)
     if not m:
-        return None, text, "frontmatter mancante: il file deve iniziare con '---'"
+        return None, text, "missing frontmatter: the file must start with '---'"
     try:
         data = yaml.load(m.group(1), Loader=_NoDatesLoader)
     except yaml.YAMLError as exc:
-        return None, m.group(2), f"YAML non valido nel frontmatter: {exc}"
+        return None, m.group(2), f"invalid YAML in frontmatter: {exc}"
     if not isinstance(data, dict):
-        return None, m.group(2), "il frontmatter deve essere una mappa chiave: valore"
+        return None, m.group(2), "the frontmatter must be a key: value mapping"
     return data, m.group(2), None
 
 
@@ -71,27 +71,27 @@ def load_pages() -> list[Page]:
     return [load_page(p) for p in iter_page_paths()]
 
 
-# --- Markdown: parti da ignorare (codice) ------------------------------------
+# --- Markdown: parts to ignore (code) ----------------------------------------
 
 _FENCE_RE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.S | re.M)
 _INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 
 
 def strip_code(md: str) -> str:
-    """Sostituisce blocchi e inline code con spazi (preserva i numeri di riga)."""
+    """Blank out code blocks and inline code (keeps line numbers intact)."""
     blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))  # noqa: E731
     md = _FENCE_RE.sub(blank, md)
     return _INLINE_CODE_RE.sub(blank, md)
 
 
-# --- Formule -----------------------------------------------------------------
+# --- Math --------------------------------------------------------------------
 
 _DISPLAY_RE = re.compile(r"(?<!\\)\$\$(.+?)(?<!\\)\$\$", re.S)
 _INLINE_RE = re.compile(r"(?<![\\$])\$(?!\s)([^$\n]+?)(?<![\s\\])\$(?!\d)")
 
 
 def extract_math(md: str) -> list[tuple[str, bool, int]]:
-    """Restituisce (formula, display, riga) per ogni formula $...$ o $$...$$."""
+    """Return (formula, display, line) for every $...$ or $$...$$ formula."""
     md = strip_code(md)
     out: list[tuple[str, bool, int]] = []
 
@@ -106,7 +106,7 @@ def extract_math(md: str) -> list[tuple[str, bool, int]]:
     return out
 
 
-# --- Link --------------------------------------------------------------------
+# --- Links -------------------------------------------------------------------
 
 _LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
@@ -116,13 +116,13 @@ def extract_links(md: str) -> list[tuple[str, int]]:
     return [(m.group(1), md.count("\n", 0, m.start()) + 1) for m in _LINK_RE.finditer(md)]
 
 
-# --- Chunking per RAG --------------------------------------------------------
+# --- RAG chunking ------------------------------------------------------------
 
 
 def slugify(text: str) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
-    return text or "sezione"
+    return text or "section"
 
 
 @dataclass
@@ -135,7 +135,7 @@ class Chunk:
 
 
 def chunk_page(page: Page) -> list[Chunk]:
-    """Un chunk per sezione H2 (più l'introduzione). Chiave stabile: <id>#<slug-sezione>."""
+    """One chunk per H2 section (plus the intro). Stable key: <id>#<section-slug>."""
     meta = page.meta or {}
     title = meta.get("title", page.id)
     sections: list[tuple[str, list[str]]] = [("", [])]
