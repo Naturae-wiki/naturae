@@ -1,0 +1,196 @@
+area: analysis
+title: Analysis
+sections:
+- id: analysis/complex-analysis
+  title: Complex analysis
+  from: MAT.05
+  pages:
+  - id: analysis/complex-analysis/holomorphic-functions
+    title: Holomorphic functions
+    summary: Complex functions that are differentiable in a neighborhood, with strong smoothness properties.
+    prerequisites: []
+  - id: analysis/complex-analysis/cauchy-riemann-equations
+    title: Cauchy-Riemann equations
+    summary: The pair of partial differential equations that real and imaginary parts of a holomorphic function must satisfy.
+    prerequisites:
+    - analysis/complex-analysis/holomorphic-functions
+  - id: analysis/complex-analysis/cauchy-integral-theorem-and-formula
+    title: Cauchy integral theorem and formula
+    summary: Contour integrals of holomorphic functions vanish on closed loops and determine values inside the loop.
+    prerequisites:
+    - analysis/complex-analysis/cauchy-riemann-equations
+  - id: analysis/complex-analysis/laurent-series
+    title: Laurent series
+    summary: Expansion of a function about a singularity in positive and negative powers, classifying poles and essential singularities.
+    prerequisites:
+    - analysis/complex-analysis/cauchy-integral-theorem-and-formula
+  - id: analysis/complex-analysis/residue-theorem
+    title: Residue theorem
+    summary: A contour integral equals 2 pi i times the sum of residues at enclosed singularities.
+    prerequisites:
+    - analysis/complex-analysis/laurent-series
+  - id: analysis/complex-analysis/real-integrals-by-contour-methods
+    title: Real integrals by contour methods
+    summary: Evaluating definite real integrals by closing contours in the complex plane and applying residues.
+    prerequisites:
+    - analysis/complex-analysis/residue-theorem
+  - id: analysis/complex-analysis/analytic-continuation
+    title: Analytic continuation
+    summary: Extending a holomorphic function beyond its original domain in a unique way.
+    prerequisites:
+    - analysis/complex-analysis/cauchy-integral-theorem-and-formula
+  - id: analysis/complex-analysis/branch-cuts-and-riemann-surfaces
+    title: Branch cuts and Riemann surfaces
+    summary: Handling multivalued functions such as the logarithm and square root with cuts or multi-sheeted surfaces.
+    prerequisites:
+    - analysis/complex-analysis/analytic-continuation
+  - id: analysis/complex-analysis/saddle-point-and-stationary-phase-methods
+    title: Saddle-point and stationary-phase methods
+    summary: Asymptotic evaluation of oscillatory or exponentially peaked integrals from points of stationarity.
+    prerequisites:
+    - analysis/complex-analysis/real-integrals-by-contour-methods
+  - id: analysis/complex-analysis/kramers-kronig-relations
+    title: Kramers-Kronig relations
+    summary: Dispersion relations linking real and imaginary parts of a causal response function.
+    prerequisites:
+    - analysis/complex-analysis/residue-theorem
+- id: analysis/fourier-analysis-and-transforms
+  title: Fourier analysis and transforms
+  from: MAT.06
+  pages:
+  - id: analysis/fourier-analysis-and-transforms/fourier-series
+    title: Fourier series
+    summary: Expansion of a periodic function in sines and cosines, with convergence properties.
+    prerequisites:
+    - algebra/linear-algebra/inner-product
+  - id: analysis/fourier-analysis-and-transforms/fourier-transform
+    title: Fourier transform
+    summary: Representation of a function as a continuous superposition of plane waves, the limit of Fourier series.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-series
+  - id: analysis/fourier-analysis-and-transforms/laplace-transform
+    title: Laplace transform
+    summary: An integral transform turning differential equations into algebraic ones, suited to initial value problems.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: analysis/fourier-analysis-and-transforms/convolution
+    title: Convolution
+    summary: An operation combining two functions that becomes a product under Fourier and Laplace transforms.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: analysis/fourier-analysis-and-transforms/parseval-and-plancherel-theorems
+    title: Parseval and Plancherel theorems
+    summary: The Fourier transform preserves the integral of the squared modulus, linking time and frequency descriptions.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: analysis/fourier-analysis-and-transforms/sampling-theorem
+    title: Sampling theorem
+    summary: A band-limited signal is fully determined by samples taken above the Nyquist rate.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: analysis/fourier-analysis-and-transforms/hankel-and-mellin-transforms
+    title: Hankel and Mellin transforms
+    summary: Integral transforms adapted to radial symmetry and to scale invariance.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+- id: analysis/distributions-and-function-spaces
+  title: Distributions and function spaces
+  from: MAT.07
+  pages:
+  - id: analysis/distributions-and-function-spaces/dirac-delta
+    title: Dirac delta
+    summary: A generalized function that picks out the value of a test function at a point.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: analysis/distributions-and-function-spaces/tempered-distributions
+    title: Tempered distributions
+    summary: Continuous linear functionals on rapidly decaying functions, for which the Fourier transform is always defined.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/dirac-delta
+  - id: analysis/distributions-and-function-spaces/l2-spaces
+    title: L2 spaces
+    summary: Spaces of square-integrable functions, the natural setting for wave functions and Fourier theory.
+    prerequisites:
+    - algebra/linear-algebra/inner-product
+    - analysis/fourier-analysis-and-transforms/fourier-series
+  - id: analysis/distributions-and-function-spaces/hilbert-spaces
+    title: Hilbert spaces
+    summary: Complete inner product spaces, infinite-dimensional generalizations of Euclidean space.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/l2-spaces
+  - id: analysis/distributions-and-function-spaces/bounded-and-unbounded-operators
+    title: Bounded and unbounded operators
+    summary: Operators with or without a finite norm, and the domain issues of position and momentum.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/hilbert-spaces
+  - id: analysis/distributions-and-function-spaces/continuous-spectrum
+    title: Continuous spectrum
+    summary: Part of an operator's spectrum without normalizable eigenvectors, as for position and momentum.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/bounded-and-unbounded-operators
+    - analysis/distributions-and-function-spaces/dirac-delta
+  - id: analysis/distributions-and-function-spaces/rigged-hilbert-spaces
+    title: Rigged Hilbert spaces
+    summary: A triple of spaces giving rigorous meaning to Dirac's generalized eigenvectors.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/continuous-spectrum
+    - analysis/distributions-and-function-spaces/tempered-distributions
+- id: analysis/integral-equations
+  title: Integral equations
+  from: MAT.11
+  pages:
+  - id: analysis/integral-equations/fredholm-equations
+    title: Fredholm equations
+    summary: Integral equations with fixed limits of integration, of the first and second kind.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/hilbert-spaces
+  - id: analysis/integral-equations/volterra-equations
+    title: Volterra equations
+    summary: Integral equations with a variable upper limit, equivalent to initial value problems.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/first-order-odes
+  - id: analysis/integral-equations/separable-kernels
+    title: Separable kernels
+    summary: Kernels written as finite sums of products, reducing an integral equation to linear algebra.
+    prerequisites:
+    - analysis/integral-equations/fredholm-equations
+- id: analysis/variational-and-asymptotic-methods
+  title: Variational and asymptotic methods
+  from: MAT.10
+  pages:
+  - id: analysis/variational-and-asymptotic-methods/calculus-of-variations
+    title: Calculus of variations
+    summary: Finding functions that make an integral functional stationary.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/first-order-odes
+  - id: analysis/variational-and-asymptotic-methods/euler-lagrange-equation
+    title: Euler-Lagrange equation
+    summary: The differential equation a function must satisfy to make an action-like functional stationary.
+    prerequisites:
+    - analysis/variational-and-asymptotic-methods/calculus-of-variations
+  - id: analysis/variational-and-asymptotic-methods/lagrange-multipliers
+    title: Lagrange multipliers
+    summary: Constrained extremization by adding multiplied constraint terms to the function or functional.
+    prerequisites:
+    - analysis/variational-and-asymptotic-methods/euler-lagrange-equation
+  - id: analysis/variational-and-asymptotic-methods/asymptotic-expansions
+    title: Asymptotic expansions
+    summary: Series that approximate a function increasingly well in a limit, even if divergent.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/first-order-odes
+  - id: analysis/variational-and-asymptotic-methods/singular-perturbation-theory
+    title: Singular perturbation theory
+    summary: Perturbation problems where a small parameter multiplies the highest derivative, requiring matched or multiple scales.
+    prerequisites:
+    - analysis/variational-and-asymptotic-methods/asymptotic-expansions
+  - id: analysis/variational-and-asymptotic-methods/wkb-approximation
+    title: WKB approximation
+    summary: A semiclassical approximation for solutions of ODEs with a large or small parameter, with turning point connection.
+    prerequisites:
+    - analysis/variational-and-asymptotic-methods/asymptotic-expansions
+    - differential-equations/special-functions/airy-functions
+  - id: analysis/variational-and-asymptotic-methods/mathematical-boundary-layers
+    title: Mathematical boundary layers
+    summary: Thin regions where a solution changes rapidly, matched to the outer solution.
+    prerequisites:
+    - analysis/variational-and-asymptotic-methods/singular-perturbation-theory

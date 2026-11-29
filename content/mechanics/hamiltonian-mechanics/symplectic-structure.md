@@ -2,7 +2,7 @@
 id: mechanics/hamiltonian-mechanics/symplectic-structure
 title: Symplectic structure
 summary: The geometric structure of phase space defined by a closed non-degenerate two-form underlying Hamiltonian dynamics.
-prerequisites: [mechanics/hamiltonian-mechanics/canonical-transformations, mechanics/hamiltonian-mechanics/liouvilles-theorem, mathematical-methods/differential-geometry/differential-forms]
+prerequisites: [mechanics/hamiltonian-mechanics/canonical-transformations, mechanics/hamiltonian-mechanics/liouvilles-theorem, geometry/differential-geometry/differential-forms]
 tags: [symplectic, differential-forms, phase-space]
 status: ai-draft
 generated_by: claude-sonnet-5-5
@@ -13,7 +13,7 @@ Hamilton's equations, canonical transformations, Poisson brackets and Liouville'
 
 ## The symplectic form
 
-On phase space with coordinates $(q_i,p_i)$, define the [two-form](../../mathematical-methods/differential-geometry/differential-forms.md)
+On phase space with coordinates $(q_i,p_i)$, define the [two-form](../../geometry/differential-geometry/differential-forms.md)
 
 $$
 \omega=\sum_{i=1}^n\dd q_i\wedge\dd p_i .
@@ -33,7 +33,7 @@ which are [Hamilton's equations](hamiltons-equations.md). The Poisson bracket is
 
 ## Invariance of the form
 
-By Cartan's formula for the [Lie derivative](../../mathematical-methods/differential-geometry/lie-derivative.md),
+By Cartan's formula for the [Lie derivative](../../geometry/differential-geometry/lie-derivative.md),
 
 $$
 \mathcal L_{X_H}\omega=\dd(\iota_{X_H}\omega)+\iota_{X_H}\dd\omega=\dd\dd H+0=0 ,

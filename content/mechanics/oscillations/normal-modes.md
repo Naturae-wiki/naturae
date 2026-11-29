@@ -2,7 +2,7 @@
 id: mechanics/oscillations/normal-modes
 title: Normal modes
 summary: Independent collective patterns of oscillation, each with its own frequency, that diagonalise a coupled system.
-prerequisites: [mechanics/oscillations/coupled-oscillators, mathematical-methods/linear-algebra/eigenvalues-and-eigenvectors]
+prerequisites: [mechanics/oscillations/coupled-oscillators, algebra/linear-algebra/eigenvalues-and-eigenvectors]
 tags: [oscillations, normal-modes, eigenvalues]
 status: ai-draft
 generated_by: claude-sonnet-5-5
@@ -25,7 +25,7 @@ $$
 \left(K - \omega^2 M\right)\vec a = 0 .
 $$
 
-Non-trivial solutions require $\det(K-\omega^2M)=0$, a polynomial of degree $n$ in $\omega^2$ (see [eigenvalues and eigenvectors](../../mathematical-methods/linear-algebra/eigenvalues-and-eigenvectors.md)). Its roots are the squared normal frequencies $\omega_\alpha^2$, and each has an eigenvector $\vec a_\alpha$, the mode shape. Positive definiteness guarantees real $\omega_\alpha>0$.
+Non-trivial solutions require $\det(K-\omega^2M)=0$, a polynomial of degree $n$ in $\omega^2$ (see [eigenvalues and eigenvectors](../../algebra/linear-algebra/eigenvalues-and-eigenvectors.md)). Its roots are the squared normal frequencies $\omega_\alpha^2$, and each has an eigenvector $\vec a_\alpha$, the mode shape. Positive definiteness guarantees real $\omega_\alpha>0$.
 
 ## Orthogonality and normal coordinates
 

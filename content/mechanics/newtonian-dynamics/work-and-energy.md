@@ -35,7 +35,7 @@ $$
 W_{A\to B} = U(A) - U(B), \qquad \vec F = -\nabla U
 $$
 
-where $\nabla U$ is the [gradient](../../mathematical-methods/vector-and-tensor-calculus/gradient.md) of $U$. Examples: weight, $U = mgy$ with $y$ pointing up; the spring, $U = \tfrac12 kx^2$; the inverse-square force, $U = -k/r$ (for attraction with strength $k$). Friction and drag are not conservative: they take energy out of the mechanical form.
+where $\nabla U$ is the [gradient](../../geometry/vector-and-tensor-calculus/gradient.md) of $U$. Examples: weight, $U = mgy$ with $y$ pointing up; the spring, $U = \tfrac12 kx^2$; the inverse-square force, $U = -k/r$ (for attraction with strength $k$). Friction and drag are not conservative: they take energy out of the mechanical form.
 
 ## Conservation of mechanical energy
 

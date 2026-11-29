@@ -2,7 +2,7 @@
 id: mechanics/nonlinear-dynamics-and-chaos/fixed-points
 title: Fixed points
 summary: Equilibrium states of a dynamical system, where the vector field vanishes, classified by linearisation into nodes, foci, saddles and centres according to the eigenvalues of the Jacobian.
-prerequisites: [mechanics/nonlinear-dynamics-and-chaos/phase-space, mathematical-methods/ordinary-differential-equations/stability-of-ode-solutions]
+prerequisites: [mechanics/nonlinear-dynamics-and-chaos/phase-space, differential-equations/ordinary-differential-equations/stability-of-ode-solutions]
 tags: [dynamical-systems, stability, linearization]
 status: ai-draft
 generated_by: claude-opus-5-5
@@ -19,11 +19,11 @@ $$
 \dot{\vec y} = A\,\vec y, \qquad A_{ij} = \left.\frac{\partial f_i}{\partial x_j}\right|_{\vec x^*},
 $$
 
-where $A$ is the Jacobian matrix at the fixed point. Its solutions are combinations of $e^{\lambda t}$ for the eigenvalues $\lambda$ of $A$ (see [linear systems of ODEs](../../mathematical-methods/ordinary-differential-equations/linear-systems-of-odes.md)). A fixed point is **hyperbolic** if no eigenvalue has zero real part. The Hartman–Grobman theorem, stated here without proof, says that near a hyperbolic fixed point the nonlinear flow is related to the linear one by a continuous change of coordinates (a homeomorphism) that maps trajectories to trajectories. The linear analysis is then qualitatively exact; for non-hyperbolic points it can be misleading, and nonlinear terms decide.
+where $A$ is the Jacobian matrix at the fixed point. Its solutions are combinations of $e^{\lambda t}$ for the eigenvalues $\lambda$ of $A$ (see [linear systems of ODEs](../../differential-equations/ordinary-differential-equations/linear-systems-of-odes.md)). A fixed point is **hyperbolic** if no eigenvalue has zero real part. The Hartman–Grobman theorem, stated here without proof, says that near a hyperbolic fixed point the nonlinear flow is related to the linear one by a continuous change of coordinates (a homeomorphism) that maps trajectories to trajectories. The linear analysis is then qualitatively exact; for non-hyperbolic points it can be misleading, and nonlinear terms decide.
 
 ## Stability
 
-A fixed point is **Lyapunov stable** if every trajectory that starts close enough stays within any prescribed distance for all later times, and **asymptotically stable** if, in addition, nearby trajectories converge to it. If all eigenvalues of $A$ have negative real part the fixed point is asymptotically stable; if at least one has positive real part it is unstable. Both statements hold for the nonlinear system (the linearisation theorem of Lyapunov; compare [stability of ODE solutions](../../mathematical-methods/ordinary-differential-equations/stability-of-ode-solutions.md)). A complementary tool is a Lyapunov function $V(\vec x)$, positive near $\vec x^*$ and vanishing at it, with $\dot V = \nabla V\cdot\vec f\le 0$: its existence proves stability without solving anything.
+A fixed point is **Lyapunov stable** if every trajectory that starts close enough stays within any prescribed distance for all later times, and **asymptotically stable** if, in addition, nearby trajectories converge to it. If all eigenvalues of $A$ have negative real part the fixed point is asymptotically stable; if at least one has positive real part it is unstable. Both statements hold for the nonlinear system (the linearisation theorem of Lyapunov; compare [stability of ODE solutions](../../differential-equations/ordinary-differential-equations/stability-of-ode-solutions.md)). A complementary tool is a Lyapunov function $V(\vec x)$, positive near $\vec x^*$ and vanishing at it, with $\dot V = \nabla V\cdot\vec f\le 0$: its existence proves stability without solving anything.
 
 ## Classification in the plane
 

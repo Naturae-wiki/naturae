@@ -173,7 +173,7 @@ sections:
     title: Tensor operators
     summary: Sets of operators that transform under rotations like the components of spherical tensors.
     prerequisites:
-    - mathematical-methods/lie-groups-and-lie-algebras/clebsch-gordan-coefficients
+    - algebra/lie-groups-and-lie-algebras/clebsch-gordan-coefficients
 - id: quantum-mechanics/three-dimensional-problems
   title: Three-dimensional problems
   from: QM.05
@@ -183,7 +183,7 @@ sections:
     summary: Separation of the Schrodinger equation in spherical coordinates into a radial equation with centrifugal
       barrier.
     prerequisites:
-    - mathematical-methods/special-functions/spherical-harmonics
+    - differential-equations/special-functions/spherical-harmonics
     - quantum-mechanics/one-dimensional-problems/infinite-square-well
   - id: quantum-mechanics/three-dimensional-problems/hydrogen-atom
     title: Hydrogen atom
@@ -319,7 +319,7 @@ sections:
     summary: Decomposition of the scattering wave into angular momentum components for central potentials.
     prerequisites:
     - quantum-mechanics/scattering/scattering-cross-section
-    - mathematical-methods/special-functions/spherical-harmonics
+    - differential-equations/special-functions/spherical-harmonics
   - id: quantum-mechanics/scattering/phase-shifts
     title: Phase shifts
     summary: Phase changes of each partial wave caused by the potential, which determine the cross section.

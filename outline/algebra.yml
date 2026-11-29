@@ -1,0 +1,164 @@
+area: algebra
+title: Algebra
+sections:
+- id: algebra/linear-algebra
+  title: Linear algebra
+  from: MAT.01
+  pages:
+  - id: algebra/linear-algebra/vector-spaces
+    title: Vector spaces
+    summary: Sets closed under addition and scalar multiplication, the stage on which linear algebra and quantum states live.
+    prerequisites: []
+  - id: algebra/linear-algebra/bases-and-dimension
+    title: Bases and dimension
+    summary: Linearly independent spanning sets of a vector space and the number of vectors they contain.
+    prerequisites:
+    - algebra/linear-algebra/vector-spaces
+  - id: algebra/linear-algebra/inner-product
+    title: Inner product
+    summary: A bilinear or sesquilinear pairing of vectors that defines lengths, angles and orthogonality.
+    prerequisites:
+    - algebra/linear-algebra/bases-and-dimension
+  - id: algebra/linear-algebra/linear-operators
+    title: Linear operators
+    summary: Linear maps between vector spaces and their representation as matrices in a chosen basis.
+    prerequisites:
+    - algebra/linear-algebra/bases-and-dimension
+  - id: algebra/linear-algebra/eigenvalues-and-eigenvectors
+    title: Eigenvalues and eigenvectors
+    summary: Vectors that an operator only rescales, and the scale factors, found from the characteristic equation.
+    prerequisites:
+    - algebra/linear-algebra/linear-operators
+  - id: algebra/linear-algebra/diagonalization
+    title: Diagonalization
+    summary: Choosing a basis of eigenvectors so that an operator is represented by a diagonal matrix.
+    prerequisites:
+    - algebra/linear-algebra/eigenvalues-and-eigenvectors
+  - id: algebra/linear-algebra/hermitian-unitary-orthogonal-matrices
+    title: Hermitian, unitary and orthogonal matrices
+    summary: Matrices equal to their adjoint, preserving the inner product, or real and length-preserving; central to quantum theory.
+    prerequisites:
+    - algebra/linear-algebra/inner-product
+    - algebra/linear-algebra/linear-operators
+  - id: algebra/linear-algebra/quadratic-forms
+    title: Quadratic forms
+    summary: Homogeneous second-degree functions of several variables, classified by definiteness and reduced to principal axes.
+    prerequisites:
+    - algebra/linear-algebra/diagonalization
+  - id: algebra/linear-algebra/spectral-theorem
+    title: Spectral theorem
+    summary: A Hermitian or normal operator on a finite-dimensional space has an orthonormal eigenbasis and a spectral decomposition.
+    prerequisites:
+    - algebra/linear-algebra/diagonalization
+    - algebra/linear-algebra/hermitian-unitary-orthogonal-matrices
+  - id: algebra/linear-algebra/tensor-product
+    title: Tensor product
+    summary: The construction that combines two vector spaces into one, used for composite systems and multi-index objects.
+    prerequisites:
+    - algebra/linear-algebra/bases-and-dimension
+  - id: algebra/linear-algebra/dual-spaces
+    title: Dual spaces
+    summary: The space of linear functionals on a vector space, underlying bras, covectors and one-forms.
+    prerequisites:
+    - algebra/linear-algebra/linear-operators
+- id: algebra/group-theory
+  title: Group theory
+  from: MAT.12
+  pages:
+  - id: algebra/group-theory/groups-and-subgroups
+    title: Groups and subgroups
+    summary: Sets with an associative operation, identity and inverses, the mathematics of symmetry.
+    prerequisites: []
+  - id: algebra/group-theory/finite-groups
+    title: Finite groups
+    summary: Groups with finitely many elements, such as cyclic and dihedral groups, and their structure.
+    prerequisites:
+    - algebra/group-theory/groups-and-subgroups
+  - id: algebra/group-theory/group-representations
+    title: Group representations
+    summary: Realizations of a group as matrices acting on a vector space, with reducibility and Schur's lemma.
+    prerequisites:
+    - algebra/group-theory/groups-and-subgroups
+    - algebra/linear-algebra/linear-operators
+  - id: algebra/group-theory/character-theory
+    title: Character theory
+    summary: Traces of representation matrices that classify representations and obey orthogonality relations.
+    prerequisites:
+    - algebra/group-theory/group-representations
+  - id: algebra/group-theory/point-groups-and-space-groups
+    title: Point groups and space groups
+    summary: Symmetry groups of molecules and crystals, combining rotations, reflections and translations.
+    prerequisites:
+    - algebra/group-theory/finite-groups
+    - algebra/group-theory/group-representations
+  - id: algebra/group-theory/permutation-group-and-young-tableaux
+    title: Permutation group and Young tableaux
+    summary: The symmetric group, its representations and their classification by Young diagrams.
+    prerequisites:
+    - algebra/group-theory/group-representations
+- id: algebra/lie-groups-and-lie-algebras
+  title: Lie groups and Lie algebras
+  from: MAT.13
+  pages:
+  - id: algebra/lie-groups-and-lie-algebras/lie-groups-and-lie-algebras
+    title: Lie groups and Lie algebras
+    summary: Continuous groups of symmetries and the algebras of their infinitesimal generators.
+    prerequisites:
+    - algebra/group-theory/group-representations
+  - id: algebra/lie-groups-and-lie-algebras/so3-group
+    title: SO(3)
+    summary: The rotation group in three dimensions, its generators and angular momentum algebra.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/lie-groups-and-lie-algebras
+  - id: algebra/lie-groups-and-lie-algebras/su2-group
+    title: SU(2)
+    summary: The group of unitary 2 by 2 matrices of unit determinant, the double cover of SO(3) behind spin one half.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/so3-group
+  - id: algebra/lie-groups-and-lie-algebras/su3-group
+    title: SU(3)
+    summary: The eight-parameter special unitary group of flavor and color symmetry in particle physics.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/su2-group
+  - id: algebra/lie-groups-and-lie-algebras/sun-groups
+    title: SU(N)
+    summary: The general special unitary groups, their generators and fundamental representations.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/su3-group
+  - id: algebra/lie-groups-and-lie-algebras/lorentz-and-poincare-groups
+    title: Lorentz and Poincare groups
+    summary: Symmetry groups of special relativity, with boosts, rotations and translations.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/lie-groups-and-lie-algebras
+  - id: algebra/lie-groups-and-lie-algebras/roots-and-weights
+    title: Roots and weights
+    summary: Eigenvalue labels of the Cartan generators that classify Lie algebra representations.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/su3-group
+  - id: algebra/lie-groups-and-lie-algebras/casimir-operators
+    title: Casimir operators
+    summary: Operators built from generators that commute with the whole algebra and label irreducible representations.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/roots-and-weights
+  - id: algebra/lie-groups-and-lie-algebras/clebsch-gordan-coefficients
+    title: Clebsch-Gordan coefficients
+    summary: Coefficients for combining two irreducible representations, such as adding angular momenta.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/su2-group
+    - algebra/linear-algebra/tensor-product
+  - id: algebra/lie-groups-and-lie-algebras/wigner-eckart-theorem
+    title: Wigner-Eckart theorem
+    summary: Matrix elements of tensor operators factor into a reduced element and a Clebsch-Gordan coefficient.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/clebsch-gordan-coefficients
+  - id: algebra/lie-groups-and-lie-algebras/spinors
+    title: Spinors
+    summary: Objects transforming under spinor representations of rotation and Lorentz groups.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/su2-group
+    - algebra/lie-groups-and-lie-algebras/lorentz-and-poincare-groups
+  - id: algebra/lie-groups-and-lie-algebras/clifford-algebras
+    title: Clifford algebras
+    summary: Algebras generated by anticommuting elements, underlying gamma matrices and spinors.
+    prerequisites:
+    - algebra/lie-groups-and-lie-algebras/spinors

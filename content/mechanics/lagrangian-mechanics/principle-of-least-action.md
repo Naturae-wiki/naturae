@@ -9,7 +9,7 @@ generated_by: claude-sonnet-5-5
 reviews: []
 ---
 
-Instead of asking what force acts at each instant, the principle of least action (Hamilton's principle) asks which whole path the system follows between two configurations. The answer is the path that makes a single number, the action, stationary. The equations of motion then follow from the [Euler-Lagrange equation](../../mathematical-methods/variational-and-asymptotic-methods/euler-lagrange-equation.md) of the calculus of variations.
+Instead of asking what force acts at each instant, the principle of least action (Hamilton's principle) asks which whole path the system follows between two configurations. The answer is the path that makes a single number, the action, stationary. The equations of motion then follow from the [Euler-Lagrange equation](../../analysis/variational-and-asymptotic-methods/euler-lagrange-equation.md) of the calculus of variations.
 
 ## Action and Lagrangian
 

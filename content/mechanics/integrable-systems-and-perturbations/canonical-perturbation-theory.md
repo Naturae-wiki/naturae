@@ -2,7 +2,7 @@
 id: mechanics/integrable-systems-and-perturbations/canonical-perturbation-theory
 title: Canonical perturbation theory
 summary: Systematic expansion of the dynamics of a nearly integrable Hamiltonian system, removing the angle dependence order by order with near-identity canonical transformations.
-prerequisites: [mechanics/hamiltonian-mechanics/action-angle-variables, mathematical-methods/fourier-analysis-and-transforms/fourier-series]
+prerequisites: [mechanics/hamiltonian-mechanics/action-angle-variables, analysis/fourier-analysis-and-transforms/fourier-series]
 tags: [hamiltonian-mechanics, perturbation-theory, action-angle-variables]
 status: ai-draft
 generated_by: claude-opus-5-5
@@ -36,7 +36,7 @@ $$
 H' = H_0(\vec J') + \varepsilon\left[ H_1(\vec J', \vec\theta) + \vec\omega(\vec J')\cdot\frac{\partial S_1}{\partial\vec\theta} \right] + O(\varepsilon^2).
 $$
 
-Write $H_1$ as a [Fourier series](../../mathematical-methods/fourier-analysis-and-transforms/fourier-series.md) in the angles, $H_1 = \sum_{\vec k\in\mathbb{Z}^n} h_{\vec k}(\vec J)\, e^{i\vec k\cdot\vec\theta}$. The $\vec k = 0$ term is the angle average $\langle H_1\rangle$, which no choice of $S_1$ can remove. Every other term is cancelled by
+Write $H_1$ as a [Fourier series](../../analysis/fourier-analysis-and-transforms/fourier-series.md) in the angles, $H_1 = \sum_{\vec k\in\mathbb{Z}^n} h_{\vec k}(\vec J)\, e^{i\vec k\cdot\vec\theta}$. The $\vec k = 0$ term is the angle average $\langle H_1\rangle$, which no choice of $S_1$ can remove. Every other term is cancelled by
 
 $$
 S_1 = \sum_{\vec k \neq 0} \frac{i\, h_{\vec k}(\vec J')}{\vec k\cdot\vec\omega(\vec J')}\, e^{i\vec k\cdot\vec\theta},

@@ -12,6 +12,7 @@ figures/          scripts that generate the figures (SVG)
 schema/           JSON schema of the frontmatter
 scripts/          validation (validate.py), indexing for the RAG API (embed.py)
 katex-macros.json LaTeX macros shared by validation and the site
+redirects.yml     old id → new id for pages that moved (the site answers with a 301)
 conventions.md    notation, units, writing rules
 .github/          CODEOWNERS, reviewers, templates, workflows, ruleset
 docs/             GitHub and AWS setup for maintainers

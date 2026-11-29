@@ -1,0 +1,186 @@
+area: differential-equations
+title: Differential equations
+sections:
+- id: differential-equations/ordinary-differential-equations
+  title: Ordinary differential equations
+  from: MAT.03
+  pages:
+  - id: differential-equations/ordinary-differential-equations/first-order-odes
+    title: First-order ODEs
+    summary: Equations relating a function to its first derivative, solved by separation, integrating factors and exact methods.
+    prerequisites: []
+  - id: differential-equations/ordinary-differential-equations/second-order-linear-odes
+    title: Second-order linear ODEs
+    summary: Linear equations with constant or variable coefficients, their homogeneous and particular solutions.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/first-order-odes
+  - id: differential-equations/ordinary-differential-equations/linear-systems-of-odes
+    title: Linear systems of ODEs
+    summary: Coupled first-order linear equations solved with eigenvalues and the matrix exponential.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/second-order-linear-odes
+    - algebra/linear-algebra/eigenvalues-and-eigenvectors
+  - id: differential-equations/ordinary-differential-equations/wronskian
+    title: Wronskian
+    summary: A determinant that tests linear independence of solutions of a linear ODE and enters reduction of order.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/second-order-linear-odes
+  - id: differential-equations/ordinary-differential-equations/frobenius-method
+    title: Frobenius method
+    summary: A series solution about a regular singular point of a linear ODE using indicial exponents.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/wronskian
+  - id: differential-equations/ordinary-differential-equations/stability-of-ode-solutions
+    title: Stability of ODE solutions
+    summary: Classification of fixed points and the behavior of nearby solutions via linearization and Lyapunov ideas.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/linear-systems-of-odes
+  - id: differential-equations/ordinary-differential-equations/sturm-liouville-problems
+    title: Sturm-Liouville problems
+    summary: Eigenvalue boundary problems for self-adjoint second-order operators with orthogonal eigenfunctions.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/second-order-linear-odes
+    - algebra/linear-algebra/inner-product
+- id: differential-equations/partial-differential-equations
+  title: Partial differential equations
+  from: MAT.04
+  pages:
+  - id: differential-equations/partial-differential-equations/classification-of-pdes
+    title: Classification of PDEs
+    summary: Sorting second-order linear PDEs into elliptic, parabolic and hyperbolic types.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/gradient
+  - id: differential-equations/partial-differential-equations/boundary-and-initial-conditions
+    title: Boundary and initial conditions
+    summary: Dirichlet, Neumann and Robin conditions and Cauchy data that make a PDE problem well posed.
+    prerequisites:
+    - differential-equations/partial-differential-equations/classification-of-pdes
+  - id: differential-equations/partial-differential-equations/laplace-and-poisson-equations
+    title: Laplace and Poisson equations
+    summary: The elliptic equations for potentials in electrostatics, gravity and steady flow, with harmonic functions.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/laplacian
+    - differential-equations/partial-differential-equations/boundary-and-initial-conditions
+  - id: differential-equations/partial-differential-equations/wave-equation
+    title: Wave equation
+    summary: The hyperbolic equation describing waves propagating at finite speed, with d'Alembert's solution in one dimension.
+    prerequisites:
+    - differential-equations/partial-differential-equations/classification-of-pdes
+  - id: differential-equations/partial-differential-equations/heat-equation
+    title: Heat equation
+    summary: The parabolic equation for diffusion of temperature or concentration over time.
+    prerequisites:
+    - differential-equations/partial-differential-equations/classification-of-pdes
+  - id: differential-equations/partial-differential-equations/helmholtz-equation
+    title: Helmholtz equation
+    summary: The eigenvalue equation for the Laplacian that results from separating time in the wave equation.
+    prerequisites:
+    - differential-equations/partial-differential-equations/laplace-and-poisson-equations
+  - id: differential-equations/partial-differential-equations/schrodinger-equation-as-a-pde
+    title: Schrodinger equation as a PDE
+    summary: The Schrodinger equation viewed as a complex diffusion-like equation and treated with PDE methods.
+    prerequisites:
+    - differential-equations/partial-differential-equations/heat-equation
+    - differential-equations/partial-differential-equations/helmholtz-equation
+  - id: differential-equations/partial-differential-equations/separation-of-variables
+    title: Separation of variables
+    summary: Seeking product solutions that split a PDE into ODEs, leading to eigenfunction expansions.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/sturm-liouville-problems
+    - differential-equations/partial-differential-equations/boundary-and-initial-conditions
+  - id: differential-equations/partial-differential-equations/method-of-characteristics
+    title: Method of characteristics
+    summary: Reducing a first-order PDE to ODEs along curves in the domain, and finding wave fronts.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/first-order-odes
+    - differential-equations/partial-differential-equations/classification-of-pdes
+- id: differential-equations/special-functions
+  title: Special functions
+  from: MAT.08
+  pages:
+  - id: differential-equations/special-functions/gamma-and-beta-functions
+    title: Gamma and Beta functions
+    summary: Extensions of the factorial to non-integers and the related Euler integral of the first kind.
+    prerequisites: []
+  - id: differential-equations/special-functions/orthogonal-polynomials
+    title: Orthogonal polynomials
+    summary: Families of polynomials orthogonal under a weight function, with recurrence relations and Rodrigues formulas.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/sturm-liouville-problems
+  - id: differential-equations/special-functions/legendre-polynomials
+    title: Legendre polynomials
+    summary: Orthogonal polynomials solving Legendre's equation, central to axially symmetric potentials.
+    prerequisites:
+    - differential-equations/special-functions/orthogonal-polynomials
+  - id: differential-equations/special-functions/spherical-harmonics
+    title: Spherical harmonics
+    summary: Angular eigenfunctions of the Laplacian on the sphere, labeled by degree and order.
+    prerequisites:
+    - differential-equations/special-functions/legendre-polynomials
+    - differential-equations/partial-differential-equations/separation-of-variables
+  - id: differential-equations/special-functions/bessel-functions
+    title: Bessel functions
+    summary: Solutions of Bessel's equation, arising in cylindrical and spherical wave problems.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/frobenius-method
+    - differential-equations/special-functions/gamma-and-beta-functions
+  - id: differential-equations/special-functions/hermite-polynomials
+    title: Hermite polynomials
+    summary: Orthogonal polynomials with Gaussian weight, the eigenfunctions of the quantum harmonic oscillator.
+    prerequisites:
+    - differential-equations/special-functions/orthogonal-polynomials
+  - id: differential-equations/special-functions/laguerre-polynomials
+    title: Laguerre polynomials
+    summary: Orthogonal polynomials with exponential weight, appearing in the radial hydrogen atom wave functions.
+    prerequisites:
+    - differential-equations/special-functions/orthogonal-polynomials
+  - id: differential-equations/special-functions/hypergeometric-functions
+    title: Hypergeometric functions
+    summary: A family of series solving a second-order ODE with three regular singular points, containing many special functions.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/frobenius-method
+    - differential-equations/special-functions/gamma-and-beta-functions
+  - id: differential-equations/special-functions/elliptic-integrals-and-functions
+    title: Elliptic integrals and functions
+    summary: Integrals involving square roots of cubic or quartic polynomials and their inverses, as in the pendulum.
+    prerequisites:
+    - differential-equations/special-functions/gamma-and-beta-functions
+  - id: differential-equations/special-functions/airy-functions
+    title: Airy functions
+    summary: Solutions of the equation y'' = x y, describing behavior near a turning point.
+    prerequisites:
+    - differential-equations/ordinary-differential-equations/second-order-linear-odes
+- id: differential-equations/greens-functions
+  title: Green's functions
+  from: MAT.09
+  pages:
+  - id: differential-equations/greens-functions/greens-functions-for-differential-operators
+    title: Green's functions for differential operators
+    summary: The response of a linear operator to a point source, used to build solutions for arbitrary sources.
+    prerequisites:
+    - analysis/distributions-and-function-spaces/dirac-delta
+    - differential-equations/ordinary-differential-equations/sturm-liouville-problems
+  - id: differential-equations/greens-functions/greens-functions-for-boundary-value-problems
+    title: Green's functions for boundary value problems
+    summary: Constructing the Green's function that satisfies given boundary conditions and solves inhomogeneous problems.
+    prerequisites:
+    - differential-equations/greens-functions/greens-functions-for-differential-operators
+    - differential-equations/partial-differential-equations/boundary-and-initial-conditions
+  - id: differential-equations/greens-functions/propagators
+    title: Propagators
+    summary: Green's functions of time-dependent equations, giving evolution of a state from one point to another.
+    prerequisites:
+    - differential-equations/greens-functions/greens-functions-for-differential-operators
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: differential-equations/greens-functions/retarded-and-advanced-greens-functions
+    title: Retarded and advanced Green's functions
+    summary: The causal and anticausal solutions to the wave equation with a point source.
+    prerequisites:
+    - differential-equations/greens-functions/propagators
+    - differential-equations/partial-differential-equations/wave-equation
+  - id: differential-equations/greens-functions/method-of-images
+    title: Method of images
+    summary: Satisfying boundary conditions by adding fictitious sources outside the domain.
+    prerequisites:
+    - differential-equations/partial-differential-equations/laplace-and-poisson-equations
+    - differential-equations/greens-functions/greens-functions-for-boundary-value-problems
