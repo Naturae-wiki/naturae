@@ -52,7 +52,7 @@ The Sun's surface ($5800\unit{K}$) peaks in the visible, at about $500\unit{nm}$
 
 ## Origin of the laws
 
-Explaining the shape of the black-body spectrum required Planck's hypothesis (1900) that radiation energy is exchanged in quanta $hf$: the starting point of quantum physics. The Stefan–Boltzmann and Wien laws follow from Planck's formula ([black-body radiation](../../statistical-mechanics/quantum-statistics/blackbody-radiation.md)).
+Explaining the shape of the black-body spectrum required Planck's hypothesis (1900) that radiation energy is exchanged in quanta $hf$: the starting point of quantum physics. The Stefan–Boltzmann and Wien laws follow from Planck's formula.
 
 ## Applications
 

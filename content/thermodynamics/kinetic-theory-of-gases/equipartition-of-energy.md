@@ -58,4 +58,4 @@ $$
 \langle ax^2\rangle = \frac{\int ax^2e^{-ax^2/k_\text{B}T}\,\dd x}{\int e^{-ax^2/k_\text{B}T}\,\dd x} = \tfrac12k_\text{B}T
 $$
 
-independently of $a$. The general proof uses the [canonical ensemble](../../statistical-mechanics/canonical-and-grand-canonical-ensembles/equipartition-theorem.md).
+independently of $a$. The general proof uses the canonical ensemble of statistical mechanics.
