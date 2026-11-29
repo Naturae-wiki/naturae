@@ -31,6 +31,8 @@ $$
 
 As $\Delta t \to 0$ the vector $\Delta \vec r$ becomes an ever shorter chord of the trajectory and lines up with the tangent: **the instantaneous velocity is always tangent to the trajectory**.
 
+![For motion along a line, the average velocity between $t_1$ and $t_2$ is the slope $\Delta x / \Delta t$ of the chord of $x(t)$; as $t_2 \to t_1$ the chord turns into the tangent at $t_1$, whose slope is the instantaneous velocity $v(t_1)$.](../../../figures/mechanics/kinematics/velocity-secant-tangent.svg)
+
 ## Speed
 
 The magnitude of the instantaneous velocity equals the rate at which the distance travelled $s$ along the trajectory grows:
