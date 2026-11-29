@@ -2,7 +2,7 @@
 id: mechanics/newtonian-dynamics/collisions
 title: Collisions
 summary: Interactions between bodies that are brief compared with the observation time; momentum is conserved, and kinetic energy is conserved only in elastic collisions.
-prerequisites: [mechanics/newtonian-dynamics/impulse, mechanics/newtonian-dynamics/work-and-energy]
+prerequisites: [mechanics/newtonian-dynamics/conservation-of-momentum]
 tags: [dynamics, momentum, collisions]
 status: ai-draft
 generated_by: claude-sonnet-5-5

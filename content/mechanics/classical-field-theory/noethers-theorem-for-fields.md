@@ -2,7 +2,7 @@
 id: mechanics/classical-field-theory/noethers-theorem-for-fields
 title: Noether's theorem for fields
 summary: Every continuous global symmetry of a field theory's action gives a current with zero divergence on solutions, and hence a conserved charge; translations give the energy-momentum tensor, phase rotations a charge.
-prerequisites: [mechanics/classical-field-theory/lagrangian-density, mechanics/lagrangian-mechanics/noethers-theorem]
+prerequisites: [mechanics/classical-field-theory/lagrangian-density]
 tags: [field-theory, symmetries, conservation-laws]
 status: ai-draft
 generated_by: claude-opus-5-5

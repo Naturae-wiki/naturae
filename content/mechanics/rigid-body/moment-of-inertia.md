@@ -2,7 +2,7 @@
 id: mechanics/rigid-body/moment-of-inertia
 title: Moment of inertia
 summary: The measure of a body's resistance to changes in rotation about a given axis.
-prerequisites: [mechanics/newtonian-dynamics/center-of-mass, mechanics/newtonian-dynamics/work-and-energy]
+prerequisites: [mechanics/rigid-body/fixed-axis-rotation]
 tags: [rigid-body, rotation, inertia]
 status: ai-draft
 generated_by: claude-sonnet-5-5

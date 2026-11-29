@@ -2,7 +2,7 @@
 id: mechanics/gravitation-and-central-forces/effective-potential
 title: Effective potential
 summary: "A one-dimensional potential that adds the centrifugal barrier L^2/(2 mu r^2) to the real potential, turning radial motion in a central force into a problem on a line."
-prerequisites: [mechanics/gravitation-and-central-forces/two-body-problem]
+prerequisites: [mechanics/gravitation-and-central-forces/two-body-problem, mechanics/work-and-energy/energy-diagrams]
 tags: [central-force, effective-potential, orbits]
 status: ai-draft
 generated_by: claude-sonnet-5-5

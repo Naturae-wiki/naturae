@@ -9,43 +9,124 @@ sections:
     title: Position and displacement
     summary: Where a body is, and how its position changes, described by vectors in a chosen frame.
     prerequisites: []
+  - id: mechanics/kinematics/reference-frames
+    title: Reference frames
+    summary: A choice of origin, axes and clock with respect to which positions and motions are described.
+    prerequisites: []
   - id: mechanics/kinematics/velocity
     title: Velocity
     summary: The rate of change of position with time, a vector giving both speed and direction of motion.
     prerequisites:
     - mechanics/kinematics/position-and-displacement
-  - id: mechanics/kinematics/reference-frames
-    title: Reference frames
-    summary: A choice of origin, axes and clock with respect to which positions and motions are described.
+  - id: mechanics/kinematics/acceleration
+    title: Acceleration
+    summary: The rate of change of velocity, as a vector, and its link to the curvature of the velocity-time graph.
     prerequisites:
-    - mechanics/kinematics/position-and-displacement
+    - mechanics/kinematics/velocity
   - id: mechanics/kinematics/rectilinear-motion
     title: Rectilinear motion
     summary: Motion along a straight line, with position, velocity and acceleration as functions of time.
     prerequisites:
-    - mechanics/kinematics/velocity
+    - mechanics/kinematics/acceleration
+  - id: mechanics/kinematics/uniform-rectilinear-motion
+    title: Uniform rectilinear motion
+    summary: Motion along a line at constant velocity, with position a linear function of time.
+    prerequisites:
+    - mechanics/kinematics/rectilinear-motion
+  - id: mechanics/kinematics/uniformly-accelerated-motion
+    title: Uniformly accelerated motion
+    summary: 'Motion with constant acceleration: the kinematic equations and their derivation by integration.'
+    prerequisites:
+    - mechanics/kinematics/rectilinear-motion
+  - id: mechanics/kinematics/free-fall
+    title: Free fall
+    summary: Vertical motion near the Earth's surface under gravity alone, with constant acceleration g.
+    prerequisites:
+    - mechanics/kinematics/uniformly-accelerated-motion
   - id: mechanics/kinematics/curvilinear-motion
     title: Curvilinear motion
     summary: Motion along a curved path, described with tangential and normal components of acceleration.
     prerequisites:
-    - mechanics/kinematics/velocity
-    - mechanics/kinematics/rectilinear-motion
+    - mechanics/kinematics/acceleration
+  - id: mechanics/kinematics/tangential-and-normal-acceleration
+    title: Tangential and normal acceleration
+    summary: Splitting acceleration along the path and towards the centre of curvature, with the radius of curvature.
+    prerequisites:
+    - mechanics/kinematics/curvilinear-motion
+  - id: mechanics/kinematics/kinematics-in-polar-coordinates
+    title: Kinematics in polar coordinates
+    summary: Radial and transverse components of velocity and acceleration for plane motion.
+    prerequisites:
+    - mechanics/kinematics/curvilinear-motion
+    - geometry/vector-and-tensor-calculus/curvilinear-coordinates
+  - id: mechanics/kinematics/projectile-motion
+    title: Projectile motion
+    summary: 'Motion under constant gravity in two dimensions: parabolic trajectory, range, maximum height and time of flight.'
+    prerequisites:
+    - mechanics/kinematics/free-fall
+    - mechanics/kinematics/curvilinear-motion
+  - id: mechanics/kinematics/uniform-circular-motion
+    title: Uniform circular motion
+    summary: 'Motion on a circle at constant speed: angular velocity, period, and centripetal acceleration v^2/r.'
+    prerequisites:
+    - mechanics/kinematics/tangential-and-normal-acceleration
+  - id: mechanics/kinematics/non-uniform-circular-motion
+    title: Non-uniform circular motion
+    summary: 'Circular motion with changing speed: angular acceleration and tangential acceleration.'
+    prerequisites:
+    - mechanics/kinematics/uniform-circular-motion
+  - id: mechanics/kinematics/angular-velocity-vector
+    title: Angular velocity vector
+    summary: Angular velocity as an axial vector, with v = omega x r for rotation about an axis.
+    prerequisites:
+    - mechanics/kinematics/uniform-circular-motion
+    - geometry/vector-algebra/cross-product
   - id: mechanics/kinematics/relative-motion
     title: Relative motion
     summary: How positions, velocities and accelerations of a body compare when measured from two frames in relative motion.
     prerequisites:
     - mechanics/kinematics/reference-frames
-    - mechanics/kinematics/curvilinear-motion
+    - mechanics/kinematics/velocity
+  - id: mechanics/kinematics/galilean-transformations
+    title: Galilean transformations
+    summary: The transformation of positions, velocities and accelerations between frames in uniform relative motion.
+    prerequisites:
+    - mechanics/kinematics/relative-motion
   - id: mechanics/kinematics/non-inertial-frames
     title: Non-inertial frames
     summary: Reference frames that accelerate or rotate relative to an inertial frame, where Newton's laws need extra terms.
     prerequisites:
     - mechanics/kinematics/relative-motion
+    - mechanics/kinematics/angular-velocity-vector
+  - id: mechanics/kinematics/rotating-reference-frames
+    title: Rotating reference frames
+    summary: Time derivatives of vectors in a rotating frame and the general law of transformation of acceleration.
+    prerequisites:
+    - mechanics/kinematics/non-inertial-frames
   - id: mechanics/kinematics/fictitious-forces
     title: Fictitious forces
     summary: Centrifugal, Coriolis and inertial forces that appear in non-inertial frames as a result of the frame's own motion.
     prerequisites:
     - mechanics/kinematics/non-inertial-frames
+    - mechanics/newtonian-dynamics/newtons-laws
+  - id: mechanics/kinematics/centrifugal-force
+    title: Centrifugal force
+    summary: The fictitious force in a rotating frame directed away from the axis, and its effect on apparent gravity.
+    prerequisites:
+    - mechanics/kinematics/fictitious-forces
+    - mechanics/kinematics/rotating-reference-frames
+  - id: mechanics/kinematics/coriolis-force
+    title: Coriolis force
+    summary: The velocity-dependent fictitious force in a rotating frame, with effects on projectiles, winds and rivers.
+    prerequisites:
+    - mechanics/kinematics/fictitious-forces
+    - mechanics/kinematics/rotating-reference-frames
+  - id: mechanics/kinematics/foucault-pendulum
+    title: Foucault pendulum
+    summary: The slow rotation of a pendulum's plane of oscillation, which shows the rotation of the Earth.
+    prerequisites:
+    - mechanics/kinematics/coriolis-force
+    - mechanics/oscillations/simple-pendulum
 - id: mechanics/newtonian-dynamics
   title: Newtonian dynamics
   from: MEC.02
@@ -54,20 +135,91 @@ sections:
     title: Newton's laws
     summary: The three laws linking force, mass and acceleration that form the foundation of classical dynamics.
     prerequisites:
-    - mechanics/kinematics/velocity
+    - mechanics/kinematics/acceleration
     - mechanics/kinematics/reference-frames
+  - id: mechanics/newtonian-dynamics/inertial-and-gravitational-mass
+    title: Inertial and gravitational mass
+    summary: The two meanings of mass and the experimental evidence that they are proportional.
+    prerequisites:
+    - mechanics/newtonian-dynamics/newtons-laws
+  - id: mechanics/newtonian-dynamics/free-body-diagrams
+    title: Free-body diagrams
+    summary: How to isolate a body, list the forces on it and turn Newton's second law into equations.
+    prerequisites:
+    - mechanics/newtonian-dynamics/newtons-laws
   - id: mechanics/newtonian-dynamics/forces-in-mechanics
-    title: Weight, friction, elastic and viscous forces
+    title: Forces in mechanics
     summary: 'The common force laws of mechanics: gravity near the Earth, contact friction, springs and drag in a fluid.'
     prerequisites:
     - mechanics/newtonian-dynamics/newtons-laws
-  - id: mechanics/newtonian-dynamics/work-and-energy
-    title: Work and energy
-    summary: Work as the line integral of force, the work-energy theorem, kinetic and potential energy, and energy conservation.
+  - id: mechanics/newtonian-dynamics/weight
+    title: Weight
+    summary: The gravitational force on a body near the Earth, W = mg, and apparent weight in accelerating frames.
     prerequisites:
     - mechanics/newtonian-dynamics/forces-in-mechanics
+  - id: mechanics/newtonian-dynamics/normal-force
+    title: Normal force
+    summary: The contact force perpendicular to a surface, fixed by the constraint rather than by a force law.
+    prerequisites:
+    - mechanics/newtonian-dynamics/forces-in-mechanics
+  - id: mechanics/newtonian-dynamics/tension
+    title: Tension
+    summary: The force transmitted by strings, ropes and cables, with ideal massless strings and pulleys.
+    prerequisites:
+    - mechanics/newtonian-dynamics/forces-in-mechanics
+  - id: mechanics/newtonian-dynamics/static-friction
+    title: Static friction
+    summary: The contact force that prevents sliding, up to a maximum mu_s N, and the angle of repose.
+    prerequisites:
+    - mechanics/newtonian-dynamics/normal-force
+  - id: mechanics/newtonian-dynamics/kinetic-friction
+    title: Kinetic friction
+    summary: The force opposing sliding, approximately mu_k N and independent of speed and contact area.
+    prerequisites:
+    - mechanics/newtonian-dynamics/static-friction
+  - id: mechanics/newtonian-dynamics/rolling-resistance
+    title: Rolling resistance
+    summary: The resistance to rolling caused by deformation at the contact, with the rolling-resistance coefficient.
+    prerequisites:
+    - mechanics/newtonian-dynamics/kinetic-friction
+  - id: mechanics/newtonian-dynamics/spring-force
+    title: Spring force and Hooke's law
+    summary: The restoring force of an ideal spring, F = -k x, and springs in series and in parallel.
+    prerequisites:
+    - mechanics/newtonian-dynamics/forces-in-mechanics
+  - id: mechanics/newtonian-dynamics/drag-forces
+    title: Drag forces
+    summary: 'Resistance of a fluid to a moving body: linear (viscous) and quadratic drag regimes.'
+    prerequisites:
+    - mechanics/newtonian-dynamics/forces-in-mechanics
+  - id: mechanics/newtonian-dynamics/terminal-velocity
+    title: Terminal velocity
+    summary: The limiting speed of a body falling through a fluid, with the full velocity-time solution for linear and quadratic drag.
+    prerequisites:
+    - mechanics/newtonian-dynamics/drag-forces
+    - mechanics/kinematics/free-fall
+  - id: mechanics/newtonian-dynamics/inclined-plane
+    title: Inclined plane
+    summary: Motion of a block on a slope with and without friction, and the decomposition of weight.
+    prerequisites:
+    - mechanics/newtonian-dynamics/weight
+    - mechanics/newtonian-dynamics/normal-force
+    - mechanics/newtonian-dynamics/static-friction
+    - mechanics/newtonian-dynamics/kinetic-friction
+  - id: mechanics/newtonian-dynamics/connected-bodies
+    title: Connected bodies
+    summary: Systems of blocks joined by strings and pulleys, including the Atwood machine.
+    prerequisites:
+    - mechanics/newtonian-dynamics/tension
+    - mechanics/newtonian-dynamics/free-body-diagrams
+  - id: mechanics/newtonian-dynamics/dynamics-of-circular-motion
+    title: Dynamics of circular motion
+    summary: The net centripetal force required for circular motion, with banked curves and the conical pendulum.
+    prerequisites:
+    - mechanics/newtonian-dynamics/newtons-laws
+    - mechanics/kinematics/uniform-circular-motion
   - id: mechanics/newtonian-dynamics/momentum
-    title: Linear momentum and its conservation
+    title: Momentum
     summary: The product of mass and velocity, conserved whenever the net external force on a system vanishes.
     prerequisites:
     - mechanics/newtonian-dynamics/newtons-laws
@@ -76,96 +228,394 @@ sections:
     summary: The time integral of a force, equal to the change in momentum it produces.
     prerequisites:
     - mechanics/newtonian-dynamics/momentum
-  - id: mechanics/newtonian-dynamics/collisions
-    title: Collisions
-    summary: Brief interactions between bodies, elastic or inelastic, analysed with momentum and energy conservation.
+  - id: mechanics/newtonian-dynamics/conservation-of-momentum
+    title: Conservation of momentum
+    summary: Total momentum of an isolated system is constant, as a consequence of Newton's third law.
     prerequisites:
-    - mechanics/newtonian-dynamics/impulse
-    - mechanics/newtonian-dynamics/work-and-energy
+    - mechanics/newtonian-dynamics/momentum
+    - mechanics/newtonian-dynamics/systems-of-particles
   - id: mechanics/newtonian-dynamics/systems-of-particles
     title: Systems of particles
     summary: Dynamics of many interacting bodies, separating internal from external forces.
     prerequisites:
-    - mechanics/newtonian-dynamics/momentum
+    - mechanics/newtonian-dynamics/newtons-laws
   - id: mechanics/newtonian-dynamics/center-of-mass
     title: Center of mass
     summary: The weighted average position of a system, which moves as if all mass and external force were concentrated there.
     prerequisites:
     - mechanics/newtonian-dynamics/systems-of-particles
+  - id: mechanics/newtonian-dynamics/center-of-mass-frame
+    title: Center-of-mass frame
+    summary: The frame in which total momentum is zero, and why it simplifies collisions and two-body problems.
+    prerequisites:
+    - mechanics/newtonian-dynamics/center-of-mass
+    - mechanics/kinematics/galilean-transformations
+  - id: mechanics/newtonian-dynamics/collisions
+    title: Collisions
+    summary: Brief interactions between bodies, elastic or inelastic, analysed with momentum and energy conservation.
+    prerequisites:
+    - mechanics/newtonian-dynamics/conservation-of-momentum
+  - id: mechanics/newtonian-dynamics/elastic-collisions
+    title: Elastic collisions
+    summary: Collisions that conserve kinetic energy, solved in one and two dimensions.
+    prerequisites:
+    - mechanics/newtonian-dynamics/collisions
+    - mechanics/work-and-energy/kinetic-energy
+  - id: mechanics/newtonian-dynamics/inelastic-collisions
+    title: Inelastic collisions
+    summary: Collisions with loss of kinetic energy, including perfectly inelastic collisions and the ballistic pendulum.
+    prerequisites:
+    - mechanics/newtonian-dynamics/collisions
+    - mechanics/work-and-energy/kinetic-energy
+  - id: mechanics/newtonian-dynamics/coefficient-of-restitution
+    title: Coefficient of restitution
+    summary: The ratio of separation to approach speed, interpolating between elastic and perfectly inelastic collisions.
+    prerequisites:
+    - mechanics/newtonian-dynamics/elastic-collisions
+    - mechanics/newtonian-dynamics/inelastic-collisions
+  - id: mechanics/newtonian-dynamics/variable-mass-systems
+    title: Variable-mass systems
+    summary: Newton's second law for bodies that gain or lose mass, such as conveyor belts and falling chains.
+    prerequisites:
+    - mechanics/newtonian-dynamics/conservation-of-momentum
+  - id: mechanics/newtonian-dynamics/rocket-equation
+    title: Rocket equation
+    summary: Tsiolkovsky's equation for the velocity of a rocket ejecting mass at constant exhaust speed.
+    prerequisites:
+    - mechanics/newtonian-dynamics/variable-mass-systems
+- id: mechanics/work-and-energy
+  title: Work and energy
+  from: MEC.02
+  pages:
+  - id: mechanics/work-and-energy/work
+    title: Work
+    summary: The work of a constant force, W = F . d, as energy transferred by a force.
+    prerequisites:
+    - mechanics/newtonian-dynamics/newtons-laws
+    - geometry/vector-algebra/dot-product
+  - id: mechanics/work-and-energy/work-of-a-variable-force
+    title: Work of a variable force
+    summary: Work as a line integral of force along a path, with the spring as an example.
+    prerequisites:
+    - mechanics/work-and-energy/work
+  - id: mechanics/work-and-energy/kinetic-energy
+    title: Kinetic energy
+    summary: The energy of motion, (1/2) m v^2, and its dependence on the reference frame.
+    prerequisites:
+    - mechanics/work-and-energy/work
+  - id: mechanics/work-and-energy/work-energy-theorem
+    title: Work-energy theorem
+    summary: The total work on a particle equals the change in its kinetic energy.
+    prerequisites:
+    - mechanics/work-and-energy/kinetic-energy
+    - mechanics/work-and-energy/work-of-a-variable-force
+  - id: mechanics/work-and-energy/power
+    title: Power
+    summary: The rate of doing work, P = F . v, and its units.
+    prerequisites:
+    - mechanics/work-and-energy/work
+  - id: mechanics/work-and-energy/conservative-forces
+    title: Conservative forces
+    summary: Forces whose work is path-independent, equivalently zero around every closed path or with zero curl.
+    prerequisites:
+    - mechanics/work-and-energy/work-of-a-variable-force
+  - id: mechanics/work-and-energy/potential-energy
+    title: Potential energy
+    summary: The energy of configuration associated with a conservative force, defined up to a constant.
+    prerequisites:
+    - mechanics/work-and-energy/conservative-forces
+  - id: mechanics/work-and-energy/force-and-potential-energy
+    title: Force from potential energy
+    summary: F = -grad U, and how to read forces from a potential.
+    prerequisites:
+    - mechanics/work-and-energy/potential-energy
+    - geometry/vector-and-tensor-calculus/gradient
+  - id: mechanics/work-and-energy/gravitational-potential-energy-near-the-earth
+    title: Gravitational potential energy near the Earth
+    summary: U = mgh for a uniform gravitational field, with its range of validity.
+    prerequisites:
+    - mechanics/work-and-energy/potential-energy
+    - mechanics/newtonian-dynamics/weight
+  - id: mechanics/work-and-energy/elastic-potential-energy
+    title: Elastic potential energy
+    summary: The energy stored in a stretched spring, (1/2) k x^2.
+    prerequisites:
+    - mechanics/work-and-energy/potential-energy
+    - mechanics/newtonian-dynamics/spring-force
+  - id: mechanics/work-and-energy/conservation-of-mechanical-energy
+    title: Conservation of mechanical energy
+    summary: With only conservative forces doing work, kinetic plus potential energy is constant.
+    prerequisites:
+    - mechanics/work-and-energy/potential-energy
+    - mechanics/work-and-energy/work-energy-theorem
+  - id: mechanics/work-and-energy/work-of-non-conservative-forces
+    title: Work of non-conservative forces
+    summary: The change in mechanical energy equals the work of non-conservative forces such as friction.
+    prerequisites:
+    - mechanics/work-and-energy/conservation-of-mechanical-energy
+    - mechanics/newtonian-dynamics/kinetic-friction
+  - id: mechanics/work-and-energy/energy-diagrams
+    title: Energy diagrams
+    summary: 'Reading one-dimensional motion from a potential-energy curve: turning points and allowed regions.'
+    prerequisites:
+    - mechanics/work-and-energy/force-and-potential-energy
+    - mechanics/work-and-energy/conservation-of-mechanical-energy
+  - id: mechanics/work-and-energy/stability-of-equilibrium
+    title: Stability of equilibrium
+    summary: Stable, unstable and neutral equilibrium from the curvature of the potential energy.
+    prerequisites:
+    - mechanics/work-and-energy/energy-diagrams
+  - id: mechanics/work-and-energy/simple-machines
+    title: Simple machines
+    summary: Levers, pulleys and inclined planes as devices that trade force for distance at fixed work.
+    prerequisites:
+    - mechanics/work-and-energy/work
+- id: mechanics/angular-momentum
+  title: Angular momentum and statics
+  from: MEC.02
+  pages:
+  - id: mechanics/angular-momentum/torque
+    title: Torque
+    summary: The moment of a force about a point, tau = r x F, and its component about an axis.
+    prerequisites:
+    - mechanics/newtonian-dynamics/newtons-laws
+    - geometry/vector-algebra/cross-product
+  - id: mechanics/angular-momentum/angular-momentum
+    title: Angular momentum
+    summary: The moment of momentum, L = r x p, of a particle about a point.
+    prerequisites:
+    - mechanics/newtonian-dynamics/momentum
+    - geometry/vector-algebra/cross-product
+  - id: mechanics/angular-momentum/angular-momentum-theorem
+    title: Angular momentum theorem
+    summary: The rate of change of angular momentum equals the applied torque about the same point.
+    prerequisites:
+    - mechanics/angular-momentum/angular-momentum
+    - mechanics/angular-momentum/torque
+  - id: mechanics/angular-momentum/conservation-of-angular-momentum
+    title: Conservation of angular momentum
+    summary: Angular momentum is constant when the net torque vanishes, as for central forces.
+    prerequisites:
+    - mechanics/angular-momentum/angular-momentum-theorem
+  - id: mechanics/angular-momentum/angular-momentum-of-a-system
+    title: Angular momentum of a system
+    summary: Total angular momentum of a system of particles and the role of internal forces.
+    prerequisites:
+    - mechanics/angular-momentum/conservation-of-angular-momentum
+    - mechanics/newtonian-dynamics/systems-of-particles
+  - id: mechanics/angular-momentum/koenigs-theorems
+    title: Koenig's theorems
+    summary: Kinetic energy and angular momentum split into a center-of-mass part and a part relative to the center of mass.
+    prerequisites:
+    - mechanics/angular-momentum/angular-momentum-of-a-system
+    - mechanics/newtonian-dynamics/center-of-mass-frame
+    - mechanics/work-and-energy/kinetic-energy
+  - id: mechanics/angular-momentum/static-equilibrium
+    title: Static equilibrium
+    summary: 'The two conditions for equilibrium of an extended body: zero net force and zero net torque.'
+    prerequisites:
+    - mechanics/angular-momentum/torque
+    - mechanics/newtonian-dynamics/free-body-diagrams
+  - id: mechanics/angular-momentum/center-of-gravity
+    title: Center of gravity
+    summary: The point where the weight acts, and when it coincides with the center of mass.
+    prerequisites:
+    - mechanics/angular-momentum/static-equilibrium
+    - mechanics/newtonian-dynamics/center-of-mass
 - id: mechanics/gravitation-and-central-forces
   title: Gravitation and central forces
   from: MEC.03
   pages:
   - id: mechanics/gravitation-and-central-forces/universal-gravitation
-    title: Law of universal gravitation
+    title: Universal gravitation
     summary: Every pair of masses attracts with a force proportional to the product of the masses and inversely to the square of their distance.
     prerequisites:
     - mechanics/newtonian-dynamics/newtons-laws
-    - mechanics/newtonian-dynamics/work-and-energy
+  - id: mechanics/gravitation-and-central-forces/gravitational-field
+    title: Gravitational field
+    summary: The field g produced by masses, and its superposition.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/universal-gravitation
+  - id: mechanics/gravitation-and-central-forces/gravitational-potential
+    title: Gravitational potential
+    summary: The potential energy per unit mass of the gravitational field, -GM/r for a point mass.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/gravitational-field
+    - mechanics/work-and-energy/potential-energy
+  - id: mechanics/gravitation-and-central-forces/shell-theorem
+    title: Shell theorem
+    summary: A spherical shell attracts outside masses as a point mass and exerts no force inside.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/gravitational-field
+  - id: mechanics/gravitation-and-central-forces/gausss-law-for-gravity
+    title: Gauss's law for gravity
+    summary: The flux of the gravitational field through a closed surface is proportional to the enclosed mass.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/gravitational-field
+    - geometry/vector-and-tensor-calculus/divergence-theorem
+  - id: mechanics/gravitation-and-central-forces/escape-velocity
+    title: Escape velocity
+    summary: The minimum speed needed to escape a body's gravity, from energy conservation.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/gravitational-potential
+  - id: mechanics/gravitation-and-central-forces/circular-orbits
+    title: Circular orbits
+    summary: Orbital speed and period for circular orbits, with geostationary satellites.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/universal-gravitation
+    - mechanics/newtonian-dynamics/dynamics-of-circular-motion
   - id: mechanics/gravitation-and-central-forces/keplers-laws
     title: Kepler's laws
     summary: 'Three empirical laws of planetary motion: elliptical orbits, equal areas in equal times, and the period-distance relation.'
     prerequisites:
     - mechanics/gravitation-and-central-forces/universal-gravitation
+    - mechanics/angular-momentum/conservation-of-angular-momentum
+  - id: mechanics/gravitation-and-central-forces/central-forces
+    title: Central forces
+    summary: 'Forces directed along the line to a fixed centre: conservation of angular momentum and planar motion.'
+    prerequisites:
+    - mechanics/angular-momentum/conservation-of-angular-momentum
   - id: mechanics/gravitation-and-central-forces/two-body-problem
     title: Two-body problem
     summary: Reduction of two interacting bodies to a single particle of reduced mass moving in a central force field.
     prerequisites:
-    - mechanics/newtonian-dynamics/center-of-mass
-    - mechanics/gravitation-and-central-forces/universal-gravitation
+    - mechanics/gravitation-and-central-forces/central-forces
+    - mechanics/newtonian-dynamics/center-of-mass-frame
+  - id: mechanics/gravitation-and-central-forces/reduced-mass
+    title: Reduced mass
+    summary: How the two-body problem reduces to one body of mass m1 m2/(m1+m2).
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/two-body-problem
   - id: mechanics/gravitation-and-central-forces/effective-potential
     title: Effective potential
     summary: A one-dimensional potential combining the real potential with the centrifugal barrier to analyse radial motion.
     prerequisites:
     - mechanics/gravitation-and-central-forces/two-body-problem
+    - mechanics/work-and-energy/energy-diagrams
+  - id: mechanics/gravitation-and-central-forces/orbit-equation
+    title: Orbit equation
+    summary: The Binet equation for the shape of an orbit under a central force.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/effective-potential
+    - mechanics/kinematics/kinematics-in-polar-coordinates
   - id: mechanics/gravitation-and-central-forces/orbits
     title: Orbits
     summary: 'Bound and unbound trajectories in an inverse-square force: ellipses, parabolas and hyperbolas.'
     prerequisites:
-    - mechanics/gravitation-and-central-forces/effective-potential
-    - mechanics/gravitation-and-central-forces/keplers-laws
+    - mechanics/gravitation-and-central-forces/orbit-equation
+  - id: mechanics/gravitation-and-central-forces/orbital-energy
+    title: Orbital energy
+    summary: Energy and eccentricity of elliptic, parabolic and hyperbolic orbits, with the vis-viva equation.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/orbits
   - id: mechanics/gravitation-and-central-forces/runge-lenz-vector
     title: Runge-Lenz vector
     summary: A conserved vector of the Kepler problem pointing along the major axis, explaining why orbits close.
     prerequisites:
     - mechanics/gravitation-and-central-forces/orbits
   - id: mechanics/gravitation-and-central-forces/rutherford-scattering
-    title: Classical scattering and Rutherford scattering
+    title: Rutherford scattering
     summary: Deflection of particles by a central force, characterised by the cross section, with Rutherford's result for the Coulomb force.
     prerequisites:
-    - mechanics/gravitation-and-central-forces/effective-potential
+    - mechanics/gravitation-and-central-forces/orbits
+  - id: mechanics/gravitation-and-central-forces/tides
+    title: Tides
+    summary: Tidal forces as differences of gravity across a body, with the two daily tides.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/gravitational-field
   - id: mechanics/gravitation-and-central-forces/three-body-problem
-    title: Three-body problem and Lagrange points
+    title: Three-body problem
     summary: The generally non-integrable motion of three gravitating bodies, with special equilibrium points in the restricted case.
     prerequisites:
     - mechanics/gravitation-and-central-forces/two-body-problem
-    - mechanics/kinematics/non-inertial-frames
+  - id: mechanics/gravitation-and-central-forces/lagrange-points
+    title: Lagrange points
+    summary: The five equilibrium points of the restricted three-body problem and their stability.
+    prerequisites:
+    - mechanics/gravitation-and-central-forces/three-body-problem
+    - mechanics/kinematics/rotating-reference-frames
 - id: mechanics/rigid-body
   title: Rigid body
   from: MEC.04
   pages:
+  - id: mechanics/rigid-body/rigid-body-kinematics
+    title: Rigid-body kinematics
+    summary: Degrees of freedom of a rigid body and the velocity field v = v_O + omega x r.
+    prerequisites:
+    - mechanics/kinematics/angular-velocity-vector
+  - id: mechanics/rigid-body/fixed-axis-rotation
+    title: Rotation about a fixed axis
+    summary: The equation tau = I alpha for rotation about a fixed axis, with angular kinematics.
+    prerequisites:
+    - mechanics/rigid-body/rigid-body-kinematics
+    - mechanics/angular-momentum/angular-momentum-theorem
   - id: mechanics/rigid-body/moment-of-inertia
     title: Moment of inertia
     summary: The measure of a body's resistance to changes in rotation about a given axis.
     prerequisites:
+    - mechanics/rigid-body/fixed-axis-rotation
+  - id: mechanics/rigid-body/moments-of-inertia-of-common-bodies
+    title: Moments of inertia of common bodies
+    summary: Calculation of I for rods, rings, discs, cylinders, spheres and shells.
+    prerequisites:
+    - mechanics/rigid-body/moment-of-inertia
+  - id: mechanics/rigid-body/parallel-axis-theorem
+    title: Parallel axis theorem
+    summary: 'Steiner''s theorem: I = I_cm + M d^2.'
+    prerequisites:
+    - mechanics/rigid-body/moment-of-inertia
     - mechanics/newtonian-dynamics/center-of-mass
-    - mechanics/newtonian-dynamics/work-and-energy
+  - id: mechanics/rigid-body/perpendicular-axis-theorem
+    title: Perpendicular axis theorem
+    summary: For a plane lamina, I_z = I_x + I_y.
+    prerequisites:
+    - mechanics/rigid-body/moment-of-inertia
+  - id: mechanics/rigid-body/rotational-kinetic-energy
+    title: Rotational kinetic energy
+    summary: The kinetic energy of a rotating body, (1/2) I omega^2, and work done by torques.
+    prerequisites:
+    - mechanics/rigid-body/moment-of-inertia
+    - mechanics/work-and-energy/kinetic-energy
+  - id: mechanics/rigid-body/rolling-motion
+    title: Rolling motion
+    summary: Rolling without slipping, the rolling constraint and bodies rolling down an incline.
+    prerequisites:
+    - mechanics/rigid-body/rotational-kinetic-energy
+    - mechanics/angular-momentum/koenigs-theorems
+    - mechanics/newtonian-dynamics/static-friction
+  - id: mechanics/rigid-body/angular-impulse
+    title: Angular impulse
+    summary: Impulsive torques, with impacts on rigid bodies and the centre of percussion.
+    prerequisites:
+    - mechanics/rigid-body/fixed-axis-rotation
+    - mechanics/newtonian-dynamics/impulse
   - id: mechanics/rigid-body/inertia-tensor
     title: Inertia tensor
     summary: The matrix relating angular momentum to angular velocity for a rigid body, with its principal axes and moments.
     prerequisites:
     - mechanics/rigid-body/moment-of-inertia
+    - geometry/vector-and-tensor-calculus/cartesian-tensors
+  - id: mechanics/rigid-body/principal-axes-of-inertia
+    title: Principal axes of inertia
+    summary: The eigenvectors of the inertia tensor and the principal moments.
+    prerequisites:
+    - mechanics/rigid-body/inertia-tensor
+    - algebra/linear-algebra/spectral-theorem
   - id: mechanics/rigid-body/eulers-equations
     title: Euler's equations
     summary: The equations of motion of a rigid body in its principal-axes frame, describing free rotation.
     prerequisites:
-    - mechanics/rigid-body/inertia-tensor
-    - mechanics/kinematics/non-inertial-frames
+    - mechanics/rigid-body/principal-axes-of-inertia
+  - id: mechanics/rigid-body/torque-free-rigid-body
+    title: Torque-free rigid body
+    summary: 'Free rotation: stability about the principal axes, Poinsot''s construction and the tennis racket theorem.'
+    prerequisites:
+    - mechanics/rigid-body/eulers-equations
   - id: mechanics/rigid-body/euler-angles
     title: Euler angles
     summary: Three angles specifying the orientation of a rigid body relative to a fixed frame.
     prerequisites:
-    - mechanics/rigid-body/inertia-tensor
+    - mechanics/rigid-body/rigid-body-kinematics
   - id: mechanics/rigid-body/symmetric-top
     title: Symmetric top
     summary: A rigid body with two equal principal moments spinning under gravity or torque-free.
@@ -187,11 +637,45 @@ sections:
   from: MEC.05
   pages:
   - id: mechanics/oscillations/harmonic-oscillator
-    title: Simple harmonic oscillator
+    title: Harmonic oscillator
     summary: A system with a linear restoring force, oscillating sinusoidally at a fixed frequency.
     prerequisites:
-    - mechanics/newtonian-dynamics/forces-in-mechanics
-    - mechanics/newtonian-dynamics/work-and-energy
+    - mechanics/newtonian-dynamics/spring-force
+  - id: mechanics/oscillations/energy-of-the-harmonic-oscillator
+    title: Energy of the harmonic oscillator
+    summary: Exchange between kinetic and potential energy in simple harmonic motion, and time averages.
+    prerequisites:
+    - mechanics/oscillations/harmonic-oscillator
+    - mechanics/work-and-energy/elastic-potential-energy
+  - id: mechanics/oscillations/simple-pendulum
+    title: Simple pendulum
+    summary: 'The pendulum for small amplitudes: period 2 pi sqrt(l/g) and its independence of mass.'
+    prerequisites:
+    - mechanics/oscillations/harmonic-oscillator
+    - mechanics/newtonian-dynamics/weight
+  - id: mechanics/oscillations/large-amplitude-pendulum
+    title: Large-amplitude pendulum
+    summary: Exact period of the pendulum via elliptic integrals and its expansion in the amplitude.
+    prerequisites:
+    - mechanics/oscillations/simple-pendulum
+    - differential-equations/special-functions/elliptic-integrals-and-functions
+  - id: mechanics/oscillations/physical-pendulum
+    title: Physical pendulum
+    summary: Oscillations of a rigid body about a fixed axis, with the reduced length.
+    prerequisites:
+    - mechanics/oscillations/simple-pendulum
+    - mechanics/rigid-body/parallel-axis-theorem
+  - id: mechanics/oscillations/torsion-pendulum
+    title: Torsion pendulum
+    summary: Angular oscillations under an elastic restoring torque, as in the Cavendish balance.
+    prerequisites:
+    - mechanics/oscillations/harmonic-oscillator
+    - mechanics/rigid-body/fixed-axis-rotation
+  - id: mechanics/oscillations/superposition-of-harmonic-motions
+    title: Superposition of harmonic motions
+    summary: Adding oscillations along the same line (beats) and along perpendicular lines (Lissajous figures).
+    prerequisites:
+    - mechanics/oscillations/harmonic-oscillator
   - id: mechanics/oscillations/damped-oscillator
     title: Damped oscillator
     summary: A harmonic oscillator with friction, showing underdamped, critically damped and overdamped behaviour.
@@ -207,26 +691,102 @@ sections:
     summary: The large amplitude response of an oscillator driven near its natural frequency.
     prerequisites:
     - mechanics/oscillations/driven-oscillator
+  - id: mechanics/oscillations/quality-factor
+    title: Quality factor
+    summary: Q as energy stored over energy lost per radian, linked to the width of the resonance curve.
+    prerequisites:
+    - mechanics/oscillations/resonance
+  - id: mechanics/oscillations/parametric-resonance
+    title: Parametric resonance
+    summary: Growth of oscillations when a parameter is modulated at twice the natural frequency.
+    prerequisites:
+    - mechanics/oscillations/driven-oscillator
   - id: mechanics/oscillations/small-oscillations
     title: Small oscillations
     summary: Motion near a stable equilibrium, approximated by a harmonic oscillator through expansion of the potential.
     prerequisites:
-    - mechanics/oscillations/harmonic-oscillator
+    - mechanics/work-and-energy/stability-of-equilibrium
+    - mechanics/lagrangian-mechanics/lagranges-equations
   - id: mechanics/oscillations/coupled-oscillators
     title: Coupled oscillators
     summary: Several oscillators linked by springs or other interactions, exchanging energy between them.
     prerequisites:
-    - mechanics/oscillations/small-oscillations
+    - mechanics/oscillations/harmonic-oscillator
   - id: mechanics/oscillations/normal-modes
     title: Normal modes
     summary: Independent collective patterns of oscillation, each with its own frequency, that diagonalise a coupled system.
     prerequisites:
     - mechanics/oscillations/coupled-oscillators
+    - mechanics/oscillations/small-oscillations
   - id: mechanics/oscillations/anharmonic-oscillations
     title: Anharmonic oscillations
     summary: Oscillations beyond the linear approximation, with amplitude-dependent frequency and harmonic generation.
     prerequisites:
-    - mechanics/oscillations/small-oscillations
+    - mechanics/oscillations/harmonic-oscillator
+- id: mechanics/mechanical-waves
+  title: Mechanical waves
+  from: MEC.05
+  pages:
+  - id: mechanics/mechanical-waves/wave-motion
+    title: Wave motion
+    summary: Waves as travelling disturbances, f(x - vt), with transverse and longitudinal waves.
+    prerequisites:
+    - mechanics/oscillations/harmonic-oscillator
+  - id: mechanics/mechanical-waves/harmonic-waves
+    title: Harmonic waves
+    summary: 'Sinusoidal waves: amplitude, wavelength, wavenumber, frequency and phase velocity.'
+    prerequisites:
+    - mechanics/mechanical-waves/wave-motion
+  - id: mechanics/mechanical-waves/waves-on-a-string
+    title: Waves on a string
+    summary: Derivation of the wave equation for a stretched string and the speed sqrt(T/mu).
+    prerequisites:
+    - mechanics/mechanical-waves/harmonic-waves
+    - mechanics/newtonian-dynamics/tension
+    - differential-equations/partial-differential-equations/wave-equation
+  - id: mechanics/mechanical-waves/longitudinal-waves-in-solids-and-fluids
+    title: Longitudinal waves
+    summary: Compression waves in rods and fluids, with speeds sqrt(Y/rho) and sqrt(B/rho).
+    prerequisites:
+    - mechanics/mechanical-waves/harmonic-waves
+  - id: mechanics/mechanical-waves/energy-transport-by-waves
+    title: Energy transport by waves
+    summary: Energy density, power and intensity carried by a mechanical wave.
+    prerequisites:
+    - mechanics/mechanical-waves/waves-on-a-string
+  - id: mechanics/mechanical-waves/superposition-of-waves
+    title: Superposition of waves
+    summary: The superposition principle for linear waves and constructive and destructive interference.
+    prerequisites:
+    - mechanics/mechanical-waves/harmonic-waves
+  - id: mechanics/mechanical-waves/reflection-and-transmission-of-waves
+    title: Reflection and transmission of waves
+    summary: Behaviour of waves at fixed and free ends and at a junction between strings.
+    prerequisites:
+    - mechanics/mechanical-waves/waves-on-a-string
+    - mechanics/mechanical-waves/superposition-of-waves
+  - id: mechanics/mechanical-waves/standing-waves
+    title: Standing waves
+    summary: Nodes, antinodes and the superposition of counter-propagating waves.
+    prerequisites:
+    - mechanics/mechanical-waves/superposition-of-waves
+    - mechanics/mechanical-waves/reflection-and-transmission-of-waves
+  - id: mechanics/mechanical-waves/normal-modes-of-a-string
+    title: Normal modes of a string
+    summary: Harmonics of a string fixed at both ends and the general solution as a Fourier series.
+    prerequisites:
+    - mechanics/mechanical-waves/standing-waves
+    - analysis/fourier-analysis-and-transforms/fourier-series
+  - id: mechanics/mechanical-waves/phase-and-group-velocity
+    title: Phase and group velocity
+    summary: Wave packets in dispersive media and the velocity at which they travel.
+    prerequisites:
+    - mechanics/mechanical-waves/superposition-of-waves
+  - id: mechanics/mechanical-waves/doppler-effect
+    title: Doppler effect
+    summary: Frequency shift for moving sources and observers, and the Mach cone.
+    prerequisites:
+    - mechanics/mechanical-waves/harmonic-waves
 - id: mechanics/lagrangian-mechanics
   title: Lagrangian mechanics
   from: MEC.06
@@ -241,21 +801,59 @@ sections:
     summary: Independent variables that describe the configuration of a constrained system.
     prerequisites:
     - mechanics/lagrangian-mechanics/constraints
+  - id: mechanics/lagrangian-mechanics/virtual-work-principle
+    title: Principle of virtual work
+    summary: Equilibrium as vanishing virtual work of the applied forces for ideal constraints.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/generalized-coordinates
   - id: mechanics/lagrangian-mechanics/dalemberts-principle
     title: D'Alembert's principle
     summary: The statement that constraint forces do no virtual work, leading to equations of motion free of constraint forces.
     prerequisites:
-    - mechanics/lagrangian-mechanics/generalized-coordinates
+    - mechanics/lagrangian-mechanics/virtual-work-principle
+  - id: mechanics/lagrangian-mechanics/lagranges-equations
+    title: Lagrange's equations
+    summary: The Euler-Lagrange equations of motion from D'Alembert's principle, with worked examples.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/dalemberts-principle
   - id: mechanics/lagrangian-mechanics/principle-of-least-action
     title: Principle of least action
     summary: The path of a system makes the action integral stationary, yielding the Euler-Lagrange equations.
     prerequisites:
-    - mechanics/lagrangian-mechanics/dalemberts-principle
+    - mechanics/lagrangian-mechanics/lagranges-equations
+    - analysis/variational-and-asymptotic-methods/euler-lagrange-equation
+  - id: mechanics/lagrangian-mechanics/cyclic-coordinates
+    title: Cyclic coordinates
+    summary: Coordinates absent from the Lagrangian and their conserved conjugate momenta.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/lagranges-equations
+  - id: mechanics/lagrangian-mechanics/energy-function
+    title: Energy function
+    summary: The Jacobi integral h = sum q' dL/dq' - L and when it equals the total energy.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/lagranges-equations
+  - id: mechanics/lagrangian-mechanics/velocity-dependent-potentials
+    title: Velocity-dependent potentials
+    summary: Generalized potentials, with the Lagrangian of a charged particle in an electromagnetic field.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/lagranges-equations
+  - id: mechanics/lagrangian-mechanics/constraint-forces-and-lagrange-multipliers
+    title: Constraint forces and Lagrange multipliers
+    summary: Lagrange's equations of the first kind and how they give the constraint forces.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/lagranges-equations
+    - analysis/variational-and-asymptotic-methods/lagrange-multipliers
+  - id: mechanics/lagrangian-mechanics/rayleigh-dissipation-function
+    title: Rayleigh dissipation function
+    summary: Including linear friction forces in Lagrange's equations.
+    prerequisites:
+    - mechanics/lagrangian-mechanics/lagranges-equations
   - id: mechanics/lagrangian-mechanics/noethers-theorem
     title: Noether's theorem
     summary: Every continuous symmetry of the action corresponds to a conserved quantity.
     prerequisites:
     - mechanics/lagrangian-mechanics/principle-of-least-action
+    - mechanics/lagrangian-mechanics/cyclic-coordinates
   - id: mechanics/lagrangian-mechanics/symmetries-and-conservation-laws
     title: Symmetries and conservation laws
     summary: How translation, rotation and time invariance give conservation of momentum, angular momentum and energy.
@@ -269,7 +867,7 @@ sections:
     title: Legendre transform
     summary: A transformation that swaps a function's variable for its slope, taking the Lagrangian to the Hamiltonian.
     prerequisites:
-    - mechanics/lagrangian-mechanics/principle-of-least-action
+    - mechanics/lagrangian-mechanics/lagranges-equations
   - id: mechanics/hamiltonian-mechanics/hamiltons-equations
     title: Hamilton's equations
     summary: First-order equations for coordinates and momenta derived from the Hamiltonian.
@@ -284,7 +882,7 @@ sections:
     title: Canonical transformations
     summary: Changes of phase-space coordinates that preserve the form of Hamilton's equations.
     prerequisites:
-    - mechanics/hamiltonian-mechanics/poisson-brackets
+    - mechanics/hamiltonian-mechanics/hamiltons-equations
   - id: mechanics/hamiltonian-mechanics/generating-functions
     title: Generating functions
     summary: Functions that produce canonical transformations from a choice of old and new variables.
@@ -305,6 +903,11 @@ sections:
     summary: The phase-space density is constant along trajectories, so phase-space volume is conserved.
     prerequisites:
     - mechanics/hamiltonian-mechanics/hamiltons-equations
+  - id: mechanics/hamiltonian-mechanics/poincare-recurrence-theorem
+    title: Poincare recurrence theorem
+    summary: A bounded Hamiltonian system returns arbitrarily close to its initial state.
+    prerequisites:
+    - mechanics/hamiltonian-mechanics/liouvilles-theorem
   - id: mechanics/hamiltonian-mechanics/adiabatic-invariants
     title: Adiabatic invariants
     summary: Quantities that stay approximately constant when parameters change slowly, such as the action variable.
@@ -314,17 +917,23 @@ sections:
     title: Symplectic structure
     summary: The geometric structure of phase space defined by a closed non-degenerate two-form underlying Hamiltonian dynamics.
     prerequisites:
+    - mechanics/hamiltonian-mechanics/poisson-brackets
     - mechanics/hamiltonian-mechanics/canonical-transformations
-    - mechanics/hamiltonian-mechanics/liouvilles-theorem
 - id: mechanics/integrable-systems-and-perturbations
   title: Integrable systems and perturbations
   from: MEC.08
   pages:
+  - id: mechanics/integrable-systems-and-perturbations/integrable-systems
+    title: Integrable systems
+    summary: 'The Liouville-Arnold theorem: n conserved quantities in involution and motion on invariant tori.'
+    prerequisites:
+    - mechanics/hamiltonian-mechanics/action-angle-variables
+    - mechanics/hamiltonian-mechanics/poisson-brackets
   - id: mechanics/integrable-systems-and-perturbations/canonical-perturbation-theory
     title: Canonical perturbation theory
     summary: Systematic expansion of the dynamics of a nearly integrable system using canonical transformations.
     prerequisites:
-    - mechanics/hamiltonian-mechanics/action-angle-variables
+    - mechanics/integrable-systems-and-perturbations/integrable-systems
   - id: mechanics/integrable-systems-and-perturbations/resonances-in-hamiltonian-systems
     title: Resonances in Hamiltonian systems
     summary: Commensurabilities between frequencies that destroy invariant tori and produce small divisors in perturbation series.
@@ -342,8 +951,7 @@ sections:
   - id: mechanics/nonlinear-dynamics-and-chaos/phase-space
     title: Phase space
     summary: The space of all states of a system, whose trajectories represent its possible evolutions.
-    prerequisites:
-    - mechanics/hamiltonian-mechanics/hamiltons-equations
+    prerequisites: []
   - id: mechanics/nonlinear-dynamics-and-chaos/fixed-points
     title: Fixed points
     summary: Equilibrium states of a dynamical system, classified by the stability of nearby trajectories.
@@ -359,6 +967,11 @@ sections:
     summary: Qualitative changes in a system's dynamics as a parameter varies.
     prerequisites:
     - mechanics/nonlinear-dynamics-and-chaos/fixed-points
+  - id: mechanics/nonlinear-dynamics-and-chaos/poincare-sections
+    title: Poincare sections
+    summary: Reducing a continuous flow to a discrete map by recording crossings of a surface.
+    prerequisites:
+    - mechanics/nonlinear-dynamics-and-chaos/phase-space
   - id: mechanics/nonlinear-dynamics-and-chaos/logistic-map
     title: Logistic map
     summary: A one-dimensional iterated map showing period doubling and chaos.
@@ -368,19 +981,29 @@ sections:
     title: Standard map
     summary: An area-preserving two-dimensional map modelling the kicked rotor and the transition to Hamiltonian chaos.
     prerequisites:
-    - mechanics/nonlinear-dynamics-and-chaos/logistic-map
-    - mechanics/integrable-systems-and-perturbations/kam-theorem
+    - mechanics/nonlinear-dynamics-and-chaos/poincare-sections
   - id: mechanics/nonlinear-dynamics-and-chaos/lyapunov-exponents
     title: Lyapunov exponents
     summary: Rates at which nearby trajectories diverge or converge, quantifying sensitivity to initial conditions.
     prerequisites:
-    - mechanics/nonlinear-dynamics-and-chaos/fixed-points
+    - mechanics/nonlinear-dynamics-and-chaos/phase-space
   - id: mechanics/nonlinear-dynamics-and-chaos/strange-attractors
     title: Strange attractors
     summary: Fractal sets in phase space that attract trajectories of dissipative chaotic systems.
     prerequisites:
     - mechanics/nonlinear-dynamics-and-chaos/lyapunov-exponents
-    - mechanics/nonlinear-dynamics-and-chaos/limit-cycles
+  - id: mechanics/nonlinear-dynamics-and-chaos/lorenz-system
+    title: Lorenz system
+    summary: The three-variable model of convection whose butterfly-shaped attractor started the study of chaos.
+    prerequisites:
+    - mechanics/nonlinear-dynamics-and-chaos/strange-attractors
+  - id: mechanics/nonlinear-dynamics-and-chaos/duffing-oscillator
+    title: Duffing oscillator
+    summary: 'The driven oscillator with a cubic restoring force: hysteresis, jumps and chaos.'
+    prerequisites:
+    - mechanics/oscillations/anharmonic-oscillations
+    - mechanics/oscillations/driven-oscillator
+    - mechanics/nonlinear-dynamics-and-chaos/poincare-sections
   - id: mechanics/nonlinear-dynamics-and-chaos/fractals
     title: Fractals
     summary: Self-similar geometric sets with non-integer dimension, characteristic of chaotic attractors.
@@ -390,14 +1013,12 @@ sections:
     title: Hamiltonian chaos
     summary: Irregular motion in conservative systems, coexisting with regular islands in a mixed phase space.
     prerequisites:
-    - mechanics/nonlinear-dynamics-and-chaos/standard-map
-    - mechanics/nonlinear-dynamics-and-chaos/lyapunov-exponents
+    - mechanics/integrable-systems-and-perturbations/kam-theorem
   - id: mechanics/nonlinear-dynamics-and-chaos/synchronization
     title: Synchronization
     summary: Coupled oscillators adjusting their rhythms to a common frequency or phase.
     prerequisites:
     - mechanics/nonlinear-dynamics-and-chaos/limit-cycles
-    - mechanics/oscillations/coupled-oscillators
 - id: mechanics/classical-field-theory
   title: Classical field theory
   from: MEC.10
@@ -417,4 +1038,3 @@ sections:
     summary: Continuous symmetries of a field theory give conserved currents, from which energy-momentum and charges follow.
     prerequisites:
     - mechanics/classical-field-theory/lagrangian-density
-    - mechanics/lagrangian-mechanics/noethers-theorem

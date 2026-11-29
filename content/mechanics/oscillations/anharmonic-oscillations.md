@@ -2,7 +2,7 @@
 id: mechanics/oscillations/anharmonic-oscillations
 title: Anharmonic oscillations
 summary: Oscillations beyond the linear approximation, with amplitude-dependent frequency and harmonic generation.
-prerequisites: [mechanics/oscillations/small-oscillations]
+prerequisites: [mechanics/oscillations/harmonic-oscillator]
 tags: [oscillations, nonlinear, pendulum]
 status: ai-draft
 generated_by: claude-sonnet-5-5

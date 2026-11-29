@@ -5,181 +5,488 @@ sections:
   title: Temperature and heat
   from: TER.01
   pages:
+  - id: thermodynamics/temperature-and-heat/thermodynamic-systems-and-states
+    title: Thermodynamic systems and states
+    summary: Systems, surroundings and walls; state variables, equilibrium states and extensive versus intensive quantities.
+    prerequisites: []
   - id: thermodynamics/temperature-and-heat/zeroth-law
     title: Zeroth law of thermodynamics
-    summary: Systems in thermal equilibrium with a third are in equilibrium with each other, which defines temperature.
-    prerequisites: []
+    summary: Thermal equilibrium is transitive, which makes temperature a well-defined state variable.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/thermodynamic-systems-and-states
   - id: thermodynamics/temperature-and-heat/thermometry
     title: Thermometry
-    summary: Methods and scales for measuring temperature, from gas thermometers to the Kelvin scale.
+    summary: Thermometers, thermometric properties and empirical temperature scales, with the constant-volume gas thermometer.
     prerequisites:
     - thermodynamics/temperature-and-heat/zeroth-law
-  - id: thermodynamics/temperature-and-heat/calorimetry
-    title: Calorimetry
-    summary: Measurement of heat exchanged between bodies using heat capacity and latent heat.
+  - id: thermodynamics/temperature-and-heat/ideal-gas-law
+    title: Ideal gas law
+    summary: The equation of state pV = nRT, its experimental basis (Boyle, Charles, Gay-Lussac) and the gas constant.
     prerequisites:
     - thermodynamics/temperature-and-heat/thermometry
+  - id: thermodynamics/temperature-and-heat/equations-of-state
+    title: Equations of state
+    summary: Relations among p, V and T for a substance, and the p-V-T surface.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/ideal-gas-law
   - id: thermodynamics/temperature-and-heat/thermal-expansion
     title: Thermal expansion
-    summary: The change in size of materials with temperature.
+    summary: Linear and volume expansion coefficients, thermal stress and the anomalous expansion of water.
     prerequisites:
     - thermodynamics/temperature-and-heat/thermometry
-  - id: thermodynamics/temperature-and-heat/heat-transfer
-    title: Heat transfer
-    summary: Transport of heat by conduction, convection and radiation.
-    prerequisites:
-    - thermodynamics/temperature-and-heat/calorimetry
-- id: thermodynamics/first-law
-  title: First law of thermodynamics
-  from: TER.02
-  pages:
-  - id: thermodynamics/first-law/thermodynamic-work
-    title: Work in thermodynamics
-    summary: Energy transferred by changes in volume or other external parameters, computed along a process.
+  - id: thermodynamics/temperature-and-heat/heat
+    title: Heat
+    summary: Heat as energy transferred because of a temperature difference, and the mechanical equivalent of heat.
     prerequisites:
     - thermodynamics/temperature-and-heat/zeroth-law
-  - id: thermodynamics/first-law/internal-energy
-    title: Internal energy and the first law
-    summary: Energy conservation for thermodynamic systems, relating internal energy change to heat and work.
+  - id: thermodynamics/temperature-and-heat/heat-capacity
+    title: Heat capacity
+    summary: Heat capacity, specific heat and molar heat, and how they depend on the process.
     prerequisites:
-    - thermodynamics/first-law/thermodynamic-work
+    - thermodynamics/temperature-and-heat/heat
+  - id: thermodynamics/temperature-and-heat/calorimetry
+    title: Calorimetry
+    summary: Measuring heat exchanges and specific heats with the method of mixtures.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/heat-capacity
+  - id: thermodynamics/temperature-and-heat/latent-heat
+    title: Latent heat and phase changes
+    summary: Heat absorbed or released at constant temperature during melting, boiling and sublimation.
+    prerequisites:
     - thermodynamics/temperature-and-heat/calorimetry
-  - id: thermodynamics/first-law/ideal-gas-processes
-    title: Ideal gas processes
-    summary: Isothermal, isobaric, isochoric and adiabatic transformations of an ideal gas.
+  - id: thermodynamics/temperature-and-heat/heat-transfer
+    title: Heat transfer
+    summary: 'The three mechanisms of heat transfer: conduction, convection and radiation.'
     prerequisites:
-    - thermodynamics/first-law/internal-energy
-  - id: thermodynamics/first-law/specific-heats
-    title: Specific heats
-    summary: Heat capacities at constant volume and pressure and their relation for gases.
+    - thermodynamics/temperature-and-heat/heat
+  - id: thermodynamics/temperature-and-heat/thermal-conduction
+    title: Thermal conduction
+    summary: Fourier's law, thermal conductivity, conduction through slabs and thermal resistance.
     prerequisites:
-    - thermodynamics/first-law/ideal-gas-processes
-- id: thermodynamics/second-law
-  title: Second law of thermodynamics
+    - thermodynamics/temperature-and-heat/heat-transfer
+  - id: thermodynamics/temperature-and-heat/convection
+    title: Convection
+    summary: Heat transport by fluid motion, natural and forced convection and Newton's law of cooling.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/heat-transfer
+  - id: thermodynamics/temperature-and-heat/thermal-radiation
+    title: Thermal radiation
+    summary: Emission and absorption of radiation by bodies, the Stefan-Boltzmann law and emissivity.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/heat-transfer
+- id: thermodynamics/kinetic-theory-of-gases
+  title: Kinetic theory of gases
+  from: TER.02
+  pages:
+  - id: thermodynamics/kinetic-theory-of-gases/molecular-model-of-an-ideal-gas
+    title: Molecular model of an ideal gas
+    summary: 'The assumptions of kinetic theory: point molecules, elastic collisions, random motion.'
+    prerequisites:
+    - thermodynamics/temperature-and-heat/ideal-gas-law
+    - mechanics/newtonian-dynamics/collisions
+  - id: thermodynamics/kinetic-theory-of-gases/pressure-from-molecular-motion
+    title: Pressure from molecular motion
+    summary: Derivation of p = (1/3) n m <v^2> from momentum transfer to the walls.
+    prerequisites:
+    - thermodynamics/kinetic-theory-of-gases/molecular-model-of-an-ideal-gas
+    - mechanics/newtonian-dynamics/impulse
+  - id: thermodynamics/kinetic-theory-of-gases/temperature-and-molecular-kinetic-energy
+    title: Temperature and molecular kinetic energy
+    summary: The mean translational kinetic energy (3/2) k T and the root-mean-square speed.
+    prerequisites:
+    - thermodynamics/kinetic-theory-of-gases/pressure-from-molecular-motion
+  - id: thermodynamics/kinetic-theory-of-gases/equipartition-of-energy
+    title: Equipartition of energy
+    summary: (1/2) k T per quadratic degree of freedom, and the specific heats of monatomic and diatomic gases.
+    prerequisites:
+    - thermodynamics/kinetic-theory-of-gases/temperature-and-molecular-kinetic-energy
+    - thermodynamics/first-law/specific-heats-of-gases
+  - id: thermodynamics/kinetic-theory-of-gases/distribution-of-molecular-speeds
+    title: Distribution of molecular speeds
+    summary: The Maxwell speed distribution and its most probable, mean and rms speeds.
+    prerequisites:
+    - thermodynamics/kinetic-theory-of-gases/temperature-and-molecular-kinetic-energy
+  - id: thermodynamics/kinetic-theory-of-gases/mean-free-path-of-gas-molecules
+    title: Mean free path
+    summary: The average distance between collisions, lambda = 1/(sqrt 2 n sigma).
+    prerequisites:
+    - thermodynamics/kinetic-theory-of-gases/molecular-model-of-an-ideal-gas
+- id: thermodynamics/first-law
+  title: First law of thermodynamics
   from: TER.03
   pages:
-  - id: thermodynamics/second-law/kelvin-planck-statement
-    title: Kelvin-Planck statement
-    summary: No cyclic process can convert heat from a single reservoir entirely into work.
+  - id: thermodynamics/first-law/quasi-static-processes
+    title: Quasi-static processes
+    summary: Processes made of a succession of equilibrium states, and reversible versus irreversible processes.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/thermodynamic-systems-and-states
+  - id: thermodynamics/first-law/thermodynamic-work
+    title: Thermodynamic work
+    summary: Work done by a system, W = integral of p dV, and its path dependence on a p-V diagram.
+    prerequisites:
+    - thermodynamics/first-law/quasi-static-processes
+    - mechanics/work-and-energy/work
+  - id: thermodynamics/first-law/internal-energy
+    title: Internal energy
+    summary: 'The state function whose change is fixed by adiabatic work: Joule''s experiments.'
+    prerequisites:
+    - thermodynamics/first-law/thermodynamic-work
+    - thermodynamics/temperature-and-heat/heat
+  - id: thermodynamics/first-law/first-law-of-thermodynamics
+    title: First law of thermodynamics
+    summary: 'Energy conservation for thermodynamic systems: dU = delta Q - delta W, and its sign conventions.'
     prerequisites:
     - thermodynamics/first-law/internal-energy
-  - id: thermodynamics/second-law/clausius-statement
-    title: Clausius statement
-    summary: No process has the sole effect of transferring heat from a colder to a hotter body.
+  - id: thermodynamics/first-law/free-expansion
+    title: Free expansion
+    summary: Joule's free expansion of a gas and why the internal energy of an ideal gas depends only on T.
     prerequisites:
-    - thermodynamics/second-law/kelvin-planck-statement
-  - id: thermodynamics/second-law/heat-engines
-    title: Heat engines and refrigerators
-    summary: Cyclic devices converting heat into work or using work to move heat, and their efficiency.
+    - thermodynamics/first-law/first-law-of-thermodynamics
+    - thermodynamics/temperature-and-heat/ideal-gas-law
+  - id: thermodynamics/first-law/specific-heats-of-gases
+    title: Specific heats of gases
+    summary: C_V and C_p of an ideal gas, Mayer's relation and the ratio gamma.
     prerequisites:
-    - thermodynamics/second-law/kelvin-planck-statement
-  - id: thermodynamics/second-law/carnot-cycle
-    title: Carnot cycle
-    summary: The reversible cycle between two reservoirs, giving the maximum possible efficiency.
+    - thermodynamics/first-law/first-law-of-thermodynamics
+    - thermodynamics/first-law/free-expansion
+    - thermodynamics/temperature-and-heat/heat-capacity
+  - id: thermodynamics/first-law/ideal-gas-processes
+    title: Ideal gas processes
+    summary: Overview of isochoric, isobaric, isothermal and adiabatic processes with heat, work and energy change for each.
     prerequisites:
-    - thermodynamics/second-law/heat-engines
+    - thermodynamics/first-law/specific-heats-of-gases
+  - id: thermodynamics/first-law/isothermal-process
+    title: Isothermal process
+    summary: 'Expansion at constant temperature: pV = const and work n R T ln(V2/V1).'
+    prerequisites:
     - thermodynamics/first-law/ideal-gas-processes
-  - id: thermodynamics/second-law/entropy
-    title: Entropy
-    summary: A state function measuring irreversibility, defined through reversible heat exchange divided by temperature.
+  - id: thermodynamics/first-law/adiabatic-process
+    title: Adiabatic process
+    summary: 'Reversible adiabatic process of an ideal gas: p V^gamma = const and the work done.'
     prerequisites:
-    - thermodynamics/second-law/carnot-cycle
-    - thermodynamics/second-law/clausius-statement
-  - id: thermodynamics/second-law/clausius-inequality
-    title: Clausius inequality
-    summary: The integral of heat over temperature around a cycle is non-positive, equal to zero only for reversible cycles.
+    - thermodynamics/first-law/ideal-gas-processes
+  - id: thermodynamics/first-law/polytropic-process
+    title: Polytropic process
+    summary: Processes with p V^n = const, which include the four classical cases.
     prerequisites:
-    - thermodynamics/second-law/entropy
-- id: thermodynamics/thermodynamic-potentials
-  title: Thermodynamic potentials
+    - thermodynamics/first-law/adiabatic-process
+    - thermodynamics/first-law/isothermal-process
+  - id: thermodynamics/first-law/cyclic-processes
+    title: Cyclic processes
+    summary: Cycles on the p-V diagram, net work as enclosed area, and zero change of state functions.
+    prerequisites:
+    - thermodynamics/first-law/first-law-of-thermodynamics
+    - thermodynamics/first-law/thermodynamic-work
+- id: thermodynamics/second-law
+  title: Second law of thermodynamics
   from: TER.04
   pages:
-  - id: thermodynamics/thermodynamic-potentials/enthalpy
-    title: Enthalpy
-    summary: The potential equal to internal energy plus pressure times volume, natural for processes at constant pressure.
+  - id: thermodynamics/second-law/heat-engines
+    title: Heat engines
+    summary: Engines working between reservoirs, with thermal efficiency eta = W/Q_h.
+    prerequisites:
+    - thermodynamics/first-law/cyclic-processes
+  - id: thermodynamics/second-law/refrigerators-and-heat-pumps
+    title: Refrigerators and heat pumps
+    summary: Reversed cycles and their coefficients of performance.
+    prerequisites:
+    - thermodynamics/second-law/heat-engines
+  - id: thermodynamics/second-law/kelvin-planck-statement
+    title: Kelvin-Planck statement
+    summary: No cyclic process can convert heat from one reservoir entirely into work.
+    prerequisites:
+    - thermodynamics/second-law/heat-engines
+  - id: thermodynamics/second-law/clausius-statement
+    title: Clausius statement
+    summary: Heat cannot flow spontaneously from a colder to a hotter body.
+    prerequisites:
+    - thermodynamics/second-law/refrigerators-and-heat-pumps
+  - id: thermodynamics/second-law/equivalence-of-the-statements-of-the-second-law
+    title: Equivalence of the Kelvin-Planck and Clausius statements
+    summary: Proof that violating either statement allows violating the other.
+    prerequisites:
+    - thermodynamics/second-law/kelvin-planck-statement
+    - thermodynamics/second-law/clausius-statement
+  - id: thermodynamics/second-law/carnot-cycle
+    title: Carnot cycle
+    summary: Two isotherms and two adiabats, and the efficiency 1 - T_c/T_h for an ideal gas.
+    prerequisites:
+    - thermodynamics/second-law/heat-engines
+    - thermodynamics/first-law/adiabatic-process
+    - thermodynamics/first-law/isothermal-process
+  - id: thermodynamics/second-law/carnot-theorem
+    title: Carnot's theorem
+    summary: All reversible engines between two reservoirs have the same efficiency, and none is more efficient.
+    prerequisites:
+    - thermodynamics/second-law/carnot-cycle
+    - thermodynamics/second-law/equivalence-of-the-statements-of-the-second-law
+  - id: thermodynamics/second-law/thermodynamic-temperature-scale
+    title: Thermodynamic temperature scale
+    summary: Kelvin's absolute scale defined from Carnot efficiencies, independent of any substance.
+    prerequisites:
+    - thermodynamics/second-law/carnot-theorem
+  - id: thermodynamics/second-law/otto-cycle
+    title: Otto cycle
+    summary: The idealized petrol engine cycle and its efficiency in terms of the compression ratio.
+    prerequisites:
+    - thermodynamics/second-law/heat-engines
+    - thermodynamics/first-law/adiabatic-process
+  - id: thermodynamics/second-law/diesel-cycle
+    title: Diesel cycle
+    summary: The idealized compression-ignition cycle and its efficiency.
+    prerequisites:
+    - thermodynamics/second-law/otto-cycle
+  - id: thermodynamics/second-law/stirling-and-brayton-cycles
+    title: Stirling and Brayton cycles
+    summary: Regenerative Stirling and gas-turbine Brayton cycles.
+    prerequisites:
+    - thermodynamics/second-law/otto-cycle
+  - id: thermodynamics/second-law/clausius-inequality
+    title: Clausius inequality
+    summary: The cyclic integral of delta Q / T is non-positive, with equality for reversible cycles.
+    prerequisites:
+    - thermodynamics/second-law/carnot-theorem
+  - id: thermodynamics/second-law/entropy
+    title: Entropy
+    summary: The state function S with dS = delta Q_rev / T, defined from the Clausius equality.
+    prerequisites:
+    - thermodynamics/second-law/clausius-inequality
+  - id: thermodynamics/second-law/entropy-of-an-ideal-gas
+    title: Entropy of an ideal gas
+    summary: S(T, V) and S(T, p) for an ideal gas, with entropy changes in simple processes.
     prerequisites:
     - thermodynamics/second-law/entropy
-  - id: thermodynamics/thermodynamic-potentials/free-energies
-    title: Helmholtz and Gibbs free energies
-    summary: Potentials whose minima give equilibrium at constant temperature with fixed volume or pressure.
+    - thermodynamics/first-law/specific-heats-of-gases
+  - id: thermodynamics/second-law/principle-of-increase-of-entropy
+    title: Principle of increase of entropy
+    summary: The entropy of an isolated system never decreases.
     prerequisites:
+    - thermodynamics/second-law/clausius-inequality
+    - thermodynamics/second-law/entropy
+  - id: thermodynamics/second-law/entropy-change-in-irreversible-processes
+    title: Entropy change in irreversible processes
+    summary: Computing Delta S for free expansion, heat conduction and mixing by a reversible path.
+    prerequisites:
+    - thermodynamics/second-law/principle-of-increase-of-entropy
+    - thermodynamics/second-law/entropy-of-an-ideal-gas
+  - id: thermodynamics/second-law/temperature-entropy-diagrams
+    title: Temperature-entropy diagrams
+    summary: T-S diagrams, heat as area, and the Carnot cycle as a rectangle.
+    prerequisites:
+    - thermodynamics/second-law/entropy
+    - thermodynamics/second-law/carnot-cycle
+  - id: thermodynamics/second-law/entropy-and-irreversibility
+    title: Entropy and irreversibility
+    summary: Lost work, the degradation of energy and the arrow of time.
+    prerequisites:
+    - thermodynamics/second-law/principle-of-increase-of-entropy
+- id: thermodynamics/thermodynamic-potentials
+  title: Thermodynamic potentials
+  from: TER.05
+  pages:
+  - id: thermodynamics/thermodynamic-potentials/fundamental-thermodynamic-relation
+    title: Fundamental thermodynamic relation
+    summary: dU = T dS - p dV, with U(S, V) as a fundamental relation.
+    prerequisites:
+    - thermodynamics/second-law/entropy
+    - thermodynamics/first-law/first-law-of-thermodynamics
+  - id: thermodynamics/thermodynamic-potentials/enthalpy
+    title: Enthalpy
+    summary: H = U + pV, heat at constant pressure and enthalpy of transformation.
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/fundamental-thermodynamic-relation
+  - id: thermodynamics/thermodynamic-potentials/helmholtz-free-energy
+    title: Helmholtz free energy
+    summary: F = U - TS, maximum work at constant temperature and equilibrium at fixed T and V.
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/fundamental-thermodynamic-relation
+    - mechanics/hamiltonian-mechanics/legendre-transform
+  - id: thermodynamics/thermodynamic-potentials/gibbs-free-energy
+    title: Gibbs free energy
+    summary: G = H - TS and equilibrium at fixed T and p.
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/helmholtz-free-energy
     - thermodynamics/thermodynamic-potentials/enthalpy
   - id: thermodynamics/thermodynamic-potentials/maxwell-relations
     title: Maxwell relations
-    summary: Equalities between partial derivatives of thermodynamic variables that follow from the potentials.
+    summary: The four Maxwell relations from the equality of mixed second derivatives.
     prerequisites:
-    - thermodynamics/thermodynamic-potentials/free-energies
-  - id: thermodynamics/thermodynamic-potentials/stability-conditions
-    title: Stability conditions
-    summary: Convexity requirements on thermodynamic potentials ensuring positive heat capacities and compressibilities.
+    - thermodynamics/thermodynamic-potentials/gibbs-free-energy
+  - id: thermodynamics/thermodynamic-potentials/response-functions
+    title: Response functions
+    summary: Heat capacities, compressibilities and the expansion coefficient, with C_p - C_V = T V alpha^2 / kappa_T.
     prerequisites:
     - thermodynamics/thermodynamic-potentials/maxwell-relations
+  - id: thermodynamics/thermodynamic-potentials/energy-equation
+    title: Energy equation
+    summary: (dU/dV)_T = T (dp/dT)_V - p and its consequences for ideal and van der Waals gases.
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/maxwell-relations
+  - id: thermodynamics/thermodynamic-potentials/joule-thomson-effect
+    title: Joule-Thomson effect
+    summary: Throttling at constant enthalpy, the Joule-Thomson coefficient and the inversion temperature.
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/enthalpy
+    - thermodynamics/thermodynamic-potentials/maxwell-relations
+  - id: thermodynamics/thermodynamic-potentials/availability-and-maximum-work
+    title: Availability and maximum work
+    summary: 'Exergy: the maximum useful work obtainable from a system in a given environment.'
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/gibbs-free-energy
+    - thermodynamics/second-law/entropy-and-irreversibility
+  - id: thermodynamics/thermodynamic-potentials/stability-conditions
+    title: Stability conditions
+    summary: Convexity of the potentials and the positivity of C_V and kappa_T.
+    prerequisites:
+    - thermodynamics/thermodynamic-potentials/response-functions
   - id: thermodynamics/thermodynamic-potentials/third-law
     title: Third law of thermodynamics
-    summary: The entropy of a system tends to a constant as the temperature approaches absolute zero.
+    summary: The Nernst heat theorem and the unattainability of absolute zero.
     prerequisites:
-    - thermodynamics/second-law/entropy
+    - thermodynamics/thermodynamic-potentials/response-functions
 - id: thermodynamics/thermodynamic-phase-transitions
-  title: Phase transitions
-  from: TER.05
+  title: Phase equilibrium and phase transitions
+  from: TER.06
   pages:
-  - id: thermodynamics/thermodynamic-phase-transitions/real-gases
-    title: Real gases
-    summary: Gases deviating from ideal behaviour because of molecular size and interactions.
+  - id: thermodynamics/thermodynamic-phase-transitions/phases-of-matter
+    title: Phases of matter
+    summary: Solids, liquids and gases as phases, and phase coexistence.
     prerequisites:
-    - thermodynamics/first-law/ideal-gas-processes
-  - id: thermodynamics/thermodynamic-phase-transitions/van-der-waals-equation
-    title: Van der Waals equation
-    summary: An equation of state accounting for molecular volume and attraction, describing the liquid-gas transition.
-    prerequisites:
-    - thermodynamics/thermodynamic-phase-transitions/real-gases
+    - thermodynamics/temperature-and-heat/latent-heat
   - id: thermodynamics/thermodynamic-phase-transitions/phase-diagrams
     title: Phase diagrams
-    summary: Maps of the stable phases of a substance versus pressure and temperature, with triple and critical points.
+    summary: p-T and p-V diagrams with coexistence lines, triple point and critical point.
     prerequisites:
-    - thermodynamics/thermodynamic-phase-transitions/van-der-waals-equation
-    - thermodynamics/thermodynamic-potentials/free-energies
+    - thermodynamics/thermodynamic-phase-transitions/phases-of-matter
+    - thermodynamics/temperature-and-heat/equations-of-state
+  - id: thermodynamics/thermodynamic-phase-transitions/conditions-for-phase-equilibrium
+    title: Conditions for phase equilibrium
+    summary: Equal temperature, pressure and chemical potential between coexisting phases.
+    prerequisites:
+    - thermodynamics/thermodynamic-phase-transitions/phase-diagrams
+    - thermodynamics/open-and-chemical-systems/chemical-potential
   - id: thermodynamics/thermodynamic-phase-transitions/clausius-clapeyron-equation
     title: Clausius-Clapeyron equation
-    summary: The slope of a first-order phase boundary in terms of latent heat and volume change.
+    summary: The slope of a coexistence line, dp/dT = L / (T Delta v), and the vapour pressure curve.
     prerequisites:
-    - thermodynamics/thermodynamic-phase-transitions/phase-diagrams
+    - thermodynamics/thermodynamic-phase-transitions/conditions-for-phase-equilibrium
+  - id: thermodynamics/thermodynamic-phase-transitions/real-gases
+    title: Real gases
+    summary: Deviations from ideal behaviour, the compressibility factor and the isotherms of a real gas.
+    prerequisites:
+    - thermodynamics/temperature-and-heat/ideal-gas-law
+  - id: thermodynamics/thermodynamic-phase-transitions/van-der-waals-equation
+    title: Van der Waals equation
+    summary: The van der Waals equation of state, its constants and its critical point.
+    prerequisites:
+    - thermodynamics/thermodynamic-phase-transitions/real-gases
+  - id: thermodynamics/thermodynamic-phase-transitions/maxwell-construction
+    title: Maxwell construction
+    summary: The equal-area rule that replaces the unstable part of van der Waals isotherms.
+    prerequisites:
+    - thermodynamics/thermodynamic-phase-transitions/van-der-waals-equation
+    - thermodynamics/thermodynamic-potentials/gibbs-free-energy
+  - id: thermodynamics/thermodynamic-phase-transitions/law-of-corresponding-states
+    title: Law of corresponding states
+    summary: Reduced variables and the near-universal behaviour of real gases.
+    prerequisites:
+    - thermodynamics/thermodynamic-phase-transitions/van-der-waals-equation
+  - id: thermodynamics/thermodynamic-phase-transitions/virial-equation-of-state
+    title: Virial equation of state
+    summary: The expansion of pV/nRT in powers of density, with the second virial coefficient.
+    prerequisites:
+    - thermodynamics/thermodynamic-phase-transitions/real-gases
   - id: thermodynamics/thermodynamic-phase-transitions/gibbs-phase-rule
     title: Gibbs phase rule
-    summary: The number of independent intensive variables of a system equals components minus phases plus two.
+    summary: F = C - P + 2 degrees of freedom for C components in P phases.
     prerequisites:
-    - thermodynamics/thermodynamic-phase-transitions/phase-diagrams
+    - thermodynamics/thermodynamic-phase-transitions/conditions-for-phase-equilibrium
+  - id: thermodynamics/thermodynamic-phase-transitions/ehrenfest-classification
+    title: Ehrenfest classification
+    summary: First- and second-order phase transitions from discontinuities in derivatives of G.
+    prerequisites:
+    - thermodynamics/thermodynamic-phase-transitions/conditions-for-phase-equilibrium
 - id: thermodynamics/open-and-chemical-systems
-  title: Open and chemical systems
-  from: TER.06
+  title: Open systems and mixtures
+  from: TER.07
   pages:
   - id: thermodynamics/open-and-chemical-systems/chemical-potential
     title: Chemical potential
-    summary: The energy change on adding a particle to a system, governing particle exchange.
+    summary: The energy cost of adding particles, mu = (dG/dN)_{T,p}, for open systems.
     prerequisites:
-    - thermodynamics/thermodynamic-potentials/free-energies
-  - id: thermodynamics/open-and-chemical-systems/chemical-equilibrium
-    title: Chemical equilibrium
-    summary: The condition where reaction affinities vanish, expressed through the equilibrium constant.
+    - thermodynamics/thermodynamic-potentials/gibbs-free-energy
+  - id: thermodynamics/open-and-chemical-systems/euler-relation-and-gibbs-duhem
+    title: Euler relation and Gibbs-Duhem equation
+    summary: Extensivity gives U = TS - pV + mu N and the Gibbs-Duhem relation among intensive variables.
     prerequisites:
     - thermodynamics/open-and-chemical-systems/chemical-potential
+  - id: thermodynamics/open-and-chemical-systems/grand-potential
+    title: Grand potential
+    summary: Omega = F - mu N, the potential for systems at fixed T, V and mu.
+    prerequisites:
+    - thermodynamics/open-and-chemical-systems/chemical-potential
+  - id: thermodynamics/open-and-chemical-systems/entropy-of-mixing
+    title: Entropy of mixing
+    summary: Mixing of ideal gases, partial pressures and the entropy increase.
+    prerequisites:
+    - thermodynamics/open-and-chemical-systems/chemical-potential
+    - thermodynamics/second-law/entropy-of-an-ideal-gas
   - id: thermodynamics/open-and-chemical-systems/solutions
     title: Solutions
-    summary: Mixtures described by chemical potentials, with ideal solutions, Raoult's law and osmotic pressure.
+    summary: Ideal and dilute solutions, Raoult's and Henry's laws.
+    prerequisites:
+    - thermodynamics/open-and-chemical-systems/entropy-of-mixing
+  - id: thermodynamics/open-and-chemical-systems/colligative-properties
+    title: Colligative properties
+    summary: Vapour-pressure lowering, boiling-point elevation and freezing-point depression.
+    prerequisites:
+    - thermodynamics/open-and-chemical-systems/solutions
+  - id: thermodynamics/open-and-chemical-systems/osmotic-pressure
+    title: Osmotic pressure
+    summary: Van 't Hoff's law for the osmotic pressure of a dilute solution.
+    prerequisites:
+    - thermodynamics/open-and-chemical-systems/colligative-properties
+  - id: thermodynamics/open-and-chemical-systems/chemical-equilibrium
+    title: Chemical equilibrium
+    summary: Equilibrium of reactions, affinity and the condition sum nu_i mu_i = 0.
     prerequisites:
     - thermodynamics/open-and-chemical-systems/chemical-potential
+  - id: thermodynamics/open-and-chemical-systems/law-of-mass-action
+    title: Law of mass action
+    summary: Equilibrium constants for gas reactions and van 't Hoff's equation.
+    prerequisites:
+    - thermodynamics/open-and-chemical-systems/chemical-equilibrium
 - id: thermodynamics/irreversible-thermodynamics
   title: Irreversible thermodynamics
-  from: TER.07
+  from: TER.08
   pages:
-  - id: thermodynamics/irreversible-thermodynamics/entropy-production
-    title: Entropy production
-    summary: The rate at which irreversible processes create entropy, always non-negative.
+  - id: thermodynamics/irreversible-thermodynamics/local-equilibrium
+    title: Local equilibrium
+    summary: The assumption that thermodynamic variables are defined locally in a system out of equilibrium.
     prerequisites:
     - thermodynamics/second-law/entropy
-    - thermodynamics/second-law/clausius-inequality
-  - id: thermodynamics/irreversible-thermodynamics/onsager-relations
-    title: Onsager relations
-    summary: Symmetry of the coefficients linking thermodynamic fluxes and forces, following from microscopic reversibility.
+  - id: thermodynamics/irreversible-thermodynamics/entropy-production
+    title: Entropy production
+    summary: The local entropy balance and the positive entropy production rate.
+    prerequisites:
+    - thermodynamics/irreversible-thermodynamics/local-equilibrium
+  - id: thermodynamics/irreversible-thermodynamics/fluxes-and-forces
+    title: Thermodynamic fluxes and forces
+    summary: Entropy production as a sum of fluxes times forces, and linear phenomenological laws.
     prerequisites:
     - thermodynamics/irreversible-thermodynamics/entropy-production
+  - id: thermodynamics/irreversible-thermodynamics/onsager-relations
+    title: Onsager reciprocal relations
+    summary: Symmetry of the phenomenological coefficients from microscopic reversibility.
+    prerequisites:
+    - thermodynamics/irreversible-thermodynamics/fluxes-and-forces
+  - id: thermodynamics/irreversible-thermodynamics/thermoelectric-effects
+    title: Thermoelectric effects
+    summary: Seebeck, Peltier and Thomson effects as coupled flows of heat and charge.
+    prerequisites:
+    - thermodynamics/irreversible-thermodynamics/onsager-relations
+  - id: thermodynamics/irreversible-thermodynamics/minimum-entropy-production
+    title: Minimum entropy production
+    summary: Prigogine's principle for linear non-equilibrium steady states.
+    prerequisites:
+    - thermodynamics/irreversible-thermodynamics/onsager-relations

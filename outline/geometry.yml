@@ -1,6 +1,45 @@
 area: geometry
 title: Geometry
 sections:
+- id: geometry/vector-algebra
+  title: Vector algebra
+  from: MAT.02
+  pages:
+  - id: geometry/vector-algebra/vectors
+    title: Vectors
+    summary: Quantities with magnitude and direction, their geometric representation and the difference from scalars.
+    prerequisites: []
+  - id: geometry/vector-algebra/vector-addition
+    title: Vector addition and scalar multiplication
+    summary: Adding vectors by the parallelogram rule and scaling them, with the algebraic properties.
+    prerequisites:
+    - geometry/vector-algebra/vectors
+  - id: geometry/vector-algebra/vector-components
+    title: Vector components
+    summary: Components in a Cartesian basis, unit vectors and how to add vectors by components.
+    prerequisites:
+    - geometry/vector-algebra/vector-addition
+  - id: geometry/vector-algebra/dot-product
+    title: Dot product
+    summary: The scalar product, its geometric meaning as projection and its component formula.
+    prerequisites:
+    - geometry/vector-algebra/vector-components
+  - id: geometry/vector-algebra/cross-product
+    title: Cross product
+    summary: The vector product, its magnitude as an area, the right-hand rule and its component formula.
+    prerequisites:
+    - geometry/vector-algebra/vector-components
+  - id: geometry/vector-algebra/triple-products
+    title: Triple products
+    summary: The scalar triple product as a volume and the vector triple product identity.
+    prerequisites:
+    - geometry/vector-algebra/dot-product
+    - geometry/vector-algebra/cross-product
+  - id: geometry/vector-algebra/vector-functions-of-a-scalar
+    title: Derivatives of vector functions
+    summary: Differentiating and integrating vectors that depend on a parameter such as time.
+    prerequisites:
+    - geometry/vector-algebra/vector-components
 - id: geometry/vector-and-tensor-calculus
   title: Vector and tensor calculus
   from: MAT.02

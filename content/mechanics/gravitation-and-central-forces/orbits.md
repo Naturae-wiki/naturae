@@ -2,7 +2,7 @@
 id: mechanics/gravitation-and-central-forces/orbits
 title: Orbits
 summary: "Bound and unbound trajectories in an inverse-square force are conic sections, ellipses, parabolas or hyperbolas, with shape set by the energy and angular momentum."
-prerequisites: [mechanics/gravitation-and-central-forces/effective-potential, mechanics/gravitation-and-central-forces/keplers-laws]
+prerequisites: [mechanics/gravitation-and-central-forces/orbit-equation]
 tags: [gravitation, orbits, conic-sections]
 status: ai-draft
 generated_by: claude-sonnet-5-5

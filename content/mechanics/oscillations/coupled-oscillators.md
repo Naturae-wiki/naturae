@@ -2,7 +2,7 @@
 id: mechanics/oscillations/coupled-oscillators
 title: Coupled oscillators
 summary: Several oscillators linked by springs or other interactions, exchanging energy between them.
-prerequisites: [mechanics/oscillations/small-oscillations]
+prerequisites: [mechanics/oscillations/harmonic-oscillator]
 tags: [oscillations, coupling, beats]
 status: ai-draft
 generated_by: claude-sonnet-5-5

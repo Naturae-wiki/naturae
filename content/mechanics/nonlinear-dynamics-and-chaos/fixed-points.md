@@ -2,7 +2,7 @@
 id: mechanics/nonlinear-dynamics-and-chaos/fixed-points
 title: Fixed points
 summary: Equilibrium states of a dynamical system, where the vector field vanishes, classified by linearisation into nodes, foci, saddles and centres according to the eigenvalues of the Jacobian.
-prerequisites: [mechanics/nonlinear-dynamics-and-chaos/phase-space, differential-equations/ordinary-differential-equations/stability-of-ode-solutions]
+prerequisites: [mechanics/nonlinear-dynamics-and-chaos/phase-space]
 tags: [dynamical-systems, stability, linearization]
 status: ai-draft
 generated_by: claude-opus-5-5

@@ -2,7 +2,7 @@
 id: mechanics/newtonian-dynamics/newtons-laws
 title: Newton's laws
 summary: "The three laws of motion: free particles move uniformly in inertial frames, the net force equals the rate of change of momentum, and forces between two bodies come in equal and opposite pairs."
-prerequisites: [mechanics/kinematics/velocity, mechanics/kinematics/reference-frames]
+prerequisites: [mechanics/kinematics/acceleration, mechanics/kinematics/reference-frames]
 tags: [dynamics, force, newton]
 status: ai-draft
 generated_by: claude-sonnet-5-5
