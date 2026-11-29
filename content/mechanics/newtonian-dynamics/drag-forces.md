@@ -61,4 +61,4 @@ At high Reynolds number drag scales with the cross-sectional area, which is why 
 - [Projectiles](../kinematics/projectile-motion.md) in air have shorter, asymmetric trajectories.
 - Drag is a non-conservative force: it always removes mechanical energy.
 
-The detailed theory of drag belongs to [fluid dynamics](../../fluid-dynamics/viscous-fluids/stokes-flow.md).
+The detailed theory of drag belongs to fluid dynamics.

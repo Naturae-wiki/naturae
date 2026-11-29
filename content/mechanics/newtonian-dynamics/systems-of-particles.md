@@ -2,7 +2,7 @@
 id: mechanics/newtonian-dynamics/systems-of-particles
 title: Systems of particles
 summary: For a collection of interacting particles, internal forces cancel in pairs so the total momentum changes only because of external forces.
-prerequisites: [mechanics/newtonian-dynamics/momentum]
+prerequisites: [mechanics/newtonian-dynamics/newtons-laws]
 tags: [dynamics, many-body, momentum]
 status: ai-draft
 generated_by: claude-sonnet-5-5

@@ -2,7 +2,7 @@
 id: mechanics/kinematics/curvilinear-motion
 title: Curvilinear motion
 summary: Motion along a curved path, with acceleration split into a tangential part that changes the speed and a normal part v^2/rho that turns the velocity.
-prerequisites: [mechanics/kinematics/velocity, mechanics/kinematics/rectilinear-motion]
+prerequisites: [mechanics/kinematics/acceleration]
 tags: [kinematics, acceleration, curvature]
 status: ai-draft
 generated_by: claude-sonnet-5-5

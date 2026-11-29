@@ -2,7 +2,7 @@
 id: mechanics/oscillations/normal-modes
 title: Normal modes
 summary: Independent collective patterns of oscillation, each with its own frequency, that diagonalise a coupled system.
-prerequisites: [mechanics/oscillations/coupled-oscillators, algebra/linear-algebra/eigenvalues-and-eigenvectors]
+prerequisites: [mechanics/oscillations/coupled-oscillators, mechanics/oscillations/small-oscillations]
 tags: [oscillations, normal-modes, eigenvalues]
 status: ai-draft
 generated_by: claude-sonnet-5-5

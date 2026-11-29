@@ -2,7 +2,7 @@
 id: mechanics/integrable-systems-and-perturbations/canonical-perturbation-theory
 title: Canonical perturbation theory
 summary: Systematic expansion of the dynamics of a nearly integrable Hamiltonian system, removing the angle dependence order by order with near-identity canonical transformations.
-prerequisites: [mechanics/hamiltonian-mechanics/action-angle-variables, analysis/fourier-analysis-and-transforms/fourier-series]
+prerequisites: [mechanics/integrable-systems-and-perturbations/integrable-systems]
 tags: [hamiltonian-mechanics, perturbation-theory, action-angle-variables]
 status: ai-draft
 generated_by: claude-opus-5-5

@@ -2,7 +2,7 @@
 id: mechanics/hamiltonian-mechanics/legendre-transform
 title: Legendre transform
 summary: A transformation that swaps a function's variable for its slope, taking the Lagrangian to the Hamiltonian.
-prerequisites: [mechanics/lagrangian-mechanics/principle-of-least-action]
+prerequisites: [mechanics/lagrangian-mechanics/lagranges-equations]
 tags: [legendre-transform, hamiltonian, convexity]
 status: ai-draft
 generated_by: claude-sonnet-5-5

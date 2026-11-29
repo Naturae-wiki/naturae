@@ -2,7 +2,7 @@
 id: mechanics/nonlinear-dynamics-and-chaos/phase-space
 title: Phase space
 summary: The space of all instantaneous states of a system; each point fixes the future, and trajectories through it represent the possible evolutions.
-prerequisites: [mechanics/hamiltonian-mechanics/hamiltons-equations]
+prerequisites: []
 tags: [dynamical-systems, phase-space, hamiltonian-mechanics]
 status: ai-draft
 generated_by: claude-opus-5-5

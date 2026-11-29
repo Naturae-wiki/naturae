@@ -50,7 +50,7 @@ Cutting a spring in half doubles its constant.
 
 ## Range of validity
 
-Hooke's law is a linear approximation. Any smooth force that vanishes at an equilibrium point is approximately linear for small displacements, which is why it applies to so many systems: this is the basis of [small oscillations](../oscillations/small-oscillations.md). Beyond the **elastic limit** a real spring deforms permanently. In materials the same law is written in terms of stress and strain, with Young's modulus ([linear elasticity](../../continuum-mechanics/stress-and-constitutive-laws/linear-elasticity-and-hookes-law.md)).
+Hooke's law is a linear approximation. Any smooth force that vanishes at an equilibrium point is approximately linear for small displacements, which is why it applies to so many systems: this is the basis of [small oscillations](../oscillations/small-oscillations.md). Beyond the **elastic limit** a real spring deforms permanently. In materials the same law is written in terms of stress and strain, with Young's modulus (linear elasticity).
 
 ## Consequences
 

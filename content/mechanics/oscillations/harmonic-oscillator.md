@@ -2,7 +2,7 @@
 id: mechanics/oscillations/harmonic-oscillator
 title: Simple harmonic oscillator
 summary: A system with a linear restoring force, oscillating sinusoidally at a fixed frequency.
-prerequisites: [mechanics/newtonian-dynamics/forces-in-mechanics, mechanics/newtonian-dynamics/work-and-energy]
+prerequisites: [mechanics/newtonian-dynamics/spring-force]
 tags: [oscillations, harmonic, springs]
 status: ai-draft
 generated_by: claude-sonnet-5-5

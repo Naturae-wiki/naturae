@@ -2,7 +2,7 @@
 id: mechanics/lagrangian-mechanics/dalemberts-principle
 title: "D'Alembert's principle"
 summary: The statement that constraint forces do no virtual work, leading to equations of motion free of constraint forces.
-prerequisites: [mechanics/lagrangian-mechanics/generalized-coordinates]
+prerequisites: [mechanics/lagrangian-mechanics/virtual-work-principle]
 tags: [virtual-work, constraints, lagrange-equations]
 status: ai-draft
 generated_by: claude-sonnet-5-5

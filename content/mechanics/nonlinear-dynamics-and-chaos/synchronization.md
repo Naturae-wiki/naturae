@@ -2,7 +2,7 @@
 id: mechanics/nonlinear-dynamics-and-chaos/synchronization
 title: Synchronization
 summary: Self-sustained oscillators adjusting their rhythms through weak coupling to a common frequency, described by phase equations such as the Adler and Kuramoto models.
-prerequisites: [mechanics/nonlinear-dynamics-and-chaos/limit-cycles, mechanics/oscillations/coupled-oscillators]
+prerequisites: [mechanics/nonlinear-dynamics-and-chaos/limit-cycles]
 tags: [synchronization, oscillations, dynamical-systems]
 status: ai-draft
 generated_by: claude-opus-5-5
