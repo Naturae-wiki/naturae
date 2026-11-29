@@ -19,7 +19,7 @@ $$
 m\ddot x = -kx \quad\Longrightarrow\quad \ddot x + \omega_0^2\,x = 0, \qquad \omega_0 = \sqrt{\frac{k}{m}} .
 $$
 
-This is a linear second-order [ODE](../../mathematical-methods/ordinary-differential-equations/second-order-linear-odes.md) with constant coefficients. Its general solution is
+This is a linear second-order [ODE](../../differential-equations/ordinary-differential-equations/second-order-linear-odes.md) with constant coefficients. Its general solution is
 
 $$
 x(t) = A\cos(\omega_0 t + \varphi) = C\cos\omega_0 t + S\sin\omega_0 t ,

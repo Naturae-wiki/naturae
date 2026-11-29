@@ -1,0 +1,68 @@
+area: numerical-analysis
+title: Numerical analysis
+sections:
+- id: numerical-analysis/core-algorithms
+  title: Core algorithms
+  from: MAT.16
+  pages:
+  - id: numerical-analysis/core-algorithms/rounding-errors
+    title: Rounding errors
+    summary: Finite-precision arithmetic, error propagation and numerical stability.
+    prerequisites: []
+  - id: numerical-analysis/core-algorithms/root-finding
+    title: Root finding
+    summary: Iterative methods such as bisection and Newton's method for solving nonlinear equations.
+    prerequisites:
+    - numerical-analysis/core-algorithms/rounding-errors
+  - id: numerical-analysis/core-algorithms/interpolation
+    title: Interpolation
+    summary: Constructing functions that pass through given data points, using polynomials and splines.
+    prerequisites:
+    - numerical-analysis/core-algorithms/rounding-errors
+  - id: numerical-analysis/core-algorithms/numerical-quadrature
+    title: Numerical quadrature
+    summary: Approximating definite integrals by weighted sums, as in Simpson's rule and Gaussian quadrature.
+    prerequisites:
+    - numerical-analysis/core-algorithms/interpolation
+  - id: numerical-analysis/core-algorithms/numerical-linear-algebra
+    title: Numerical linear algebra
+    summary: Algorithms for linear systems and eigenvalue problems, such as LU, QR and iterative methods.
+    prerequisites:
+    - numerical-analysis/core-algorithms/rounding-errors
+    - algebra/linear-algebra/eigenvalues-and-eigenvectors
+  - id: numerical-analysis/core-algorithms/fast-fourier-transform
+    title: Fast Fourier transform
+    summary: An algorithm computing the discrete Fourier transform in N log N operations.
+    prerequisites:
+    - analysis/fourier-analysis-and-transforms/fourier-transform
+  - id: numerical-analysis/core-algorithms/monte-carlo-methods
+    title: Monte Carlo methods
+    summary: Estimating integrals and averages with random sampling, including importance sampling.
+    prerequisites:
+    - probability-and-statistics/probability/central-limit-theorem
+- id: numerical-analysis/differential-equations
+  title: Differential equations
+  from: MAT.16
+  pages:
+  - id: numerical-analysis/differential-equations/numerical-integration-of-odes
+    title: Numerical integration of ODEs
+    summary: Euler and Runge-Kutta schemes for initial value problems, with accuracy and stability.
+    prerequisites:
+    - numerical-analysis/core-algorithms/root-finding
+    - differential-equations/ordinary-differential-equations/first-order-odes
+  - id: numerical-analysis/differential-equations/symplectic-integrators
+    title: Symplectic integrators
+    summary: Time-stepping schemes that preserve the geometric structure of Hamiltonian dynamics and conserve energy over long times.
+    prerequisites:
+    - numerical-analysis/differential-equations/numerical-integration-of-odes
+  - id: numerical-analysis/differential-equations/finite-difference-methods
+    title: Finite difference methods
+    summary: Discretizing PDEs on a grid by replacing derivatives with differences.
+    prerequisites:
+    - numerical-analysis/differential-equations/numerical-integration-of-odes
+    - differential-equations/partial-differential-equations/classification-of-pdes
+  - id: numerical-analysis/differential-equations/finite-element-methods
+    title: Finite element methods
+    summary: Solving PDEs by expanding in piecewise polynomial functions on a mesh using a weak formulation.
+    prerequisites:
+    - numerical-analysis/differential-equations/finite-difference-methods

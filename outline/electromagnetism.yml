@@ -70,13 +70,13 @@ sections:
     summary: A solution of Poisson's equation is fixed by the charge density and the potential or its normal derivative
       on the boundary.
     prerequisites:
-    - mathematical-methods/partial-differential-equations/laplace-and-poisson-equations
+    - differential-equations/partial-differential-equations/laplace-and-poisson-equations
   - id: electromagnetism/boundary-value-problems/greens-functions-in-electrostatics
     title: Green's functions in electrostatics
     summary: The potential of a point source with given boundary conditions, from which the solution for any charge
       distribution follows.
     prerequisites:
-    - mathematical-methods/partial-differential-equations/laplace-and-poisson-equations
+    - differential-equations/partial-differential-equations/laplace-and-poisson-equations
 - id: electromagnetism/electric-current
   title: Electric current
   from: ELM.03

@@ -2,7 +2,7 @@
 id: mechanics/rigid-body/inertia-tensor
 title: Inertia tensor
 summary: The matrix relating angular momentum to angular velocity for a rigid body, with its principal axes and moments.
-prerequisites: [mechanics/rigid-body/moment-of-inertia, mathematical-methods/linear-algebra/eigenvalues-and-eigenvectors]
+prerequisites: [mechanics/rigid-body/moment-of-inertia, algebra/linear-algebra/eigenvalues-and-eigenvectors]
 tags: [rigid-body, tensors, rotation]
 status: ai-draft
 generated_by: claude-sonnet-5-5
@@ -31,11 +31,11 @@ $$
 K = \tfrac12\,\vec\omega\cdot\vec L = \tfrac12\sum_{jk} I_{jk}\,\omega_j\omega_k ,
 $$
 
-a [quadratic form](../../mathematical-methods/linear-algebra/quadratic-forms.md) in $\vec\omega$ that is positive for any $\vec\omega\ne 0$.
+a [quadratic form](../../algebra/linear-algebra/quadratic-forms.md) in $\vec\omega$ that is positive for any $\vec\omega\ne 0$.
 
 ## Principal axes
 
-A real symmetric matrix can always be diagonalised by an orthogonal change of axes (see [eigenvalues and eigenvectors](../../mathematical-methods/linear-algebra/eigenvalues-and-eigenvectors.md)). In the body-fixed axes that do this, the **principal axes**, the tensor is $\mathrm{diag}(I_1, I_2, I_3)$ and
+A real symmetric matrix can always be diagonalised by an orthogonal change of axes (see [eigenvalues and eigenvectors](../../algebra/linear-algebra/eigenvalues-and-eigenvectors.md)). In the body-fixed axes that do this, the **principal axes**, the tensor is $\mathrm{diag}(I_1, I_2, I_3)$ and
 
 $$
 L_a = I_a\,\omega_a, \qquad K = \tfrac12\left(I_1\omega_1^2 + I_2\omega_2^2 + I_3\omega_3^2\right).

@@ -2,7 +2,7 @@
 id: mechanics/classical-field-theory/lagrangian-density
 title: Lagrangian density
 summary: The function of fields and their derivatives whose integral over space and time is the action of a field theory; its stationarity gives the Euler-Lagrange field equations.
-prerequisites: [mechanics/lagrangian-mechanics/principle-of-least-action, mathematical-methods/vector-and-tensor-calculus/index-notation]
+prerequisites: [mechanics/lagrangian-mechanics/principle-of-least-action, geometry/vector-and-tensor-calculus/index-notation]
 tags: [field-theory, lagrangian-mechanics, variational-principles]
 status: ai-draft
 generated_by: claude-opus-5-5
@@ -35,7 +35,7 @@ The function $\mathcal{L}$ is the **Lagrangian density**: kinetic minus potentia
 
 ## Euler–Lagrange field equations
 
-Let fields $\phi_a(x)$, labelled by $a$, depend on spacetime coordinates $x^\mu = (ct, x, y, z)$, $\mu = 0,1,2,3$, and write $\partial_\mu = \partial/\partial x^\mu$, with summation over repeated indices ([index notation](../../mathematical-methods/vector-and-tensor-calculus/index-notation.md)). Take a local density $\mathcal{L}(\phi_a, \partial_\mu\phi_a, x)$ and the action $S = \frac1c\int\mathcal{L}\,\dd^4x$ over a region $\Omega$, where $\dd^4x = \dd x^0\,\dd^3x$. For a variation $\delta\phi_a$ that vanishes on the boundary of $\Omega$,
+Let fields $\phi_a(x)$, labelled by $a$, depend on spacetime coordinates $x^\mu = (ct, x, y, z)$, $\mu = 0,1,2,3$, and write $\partial_\mu = \partial/\partial x^\mu$, with summation over repeated indices ([index notation](../../geometry/vector-and-tensor-calculus/index-notation.md)). Take a local density $\mathcal{L}(\phi_a, \partial_\mu\phi_a, x)$ and the action $S = \frac1c\int\mathcal{L}\,\dd^4x$ over a region $\Omega$, where $\dd^4x = \dd x^0\,\dd^3x$. For a variation $\delta\phi_a$ that vanishes on the boundary of $\Omega$,
 
 $$
 \delta S = \frac1c\int_\Omega\left[\frac{\partial\mathcal{L}}{\partial\phi_a}\delta\phi_a + \frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)}\partial_\mu\delta\phi_a\right]\dd^4x .
@@ -47,7 +47,7 @@ $$
 \partial_\mu\frac{\partial\mathcal{L}}{\partial(\partial_\mu\phi_a)} - \frac{\partial\mathcal{L}}{\partial\phi_a} = 0 .
 $$
 
-These are the field equations, the analogue of the [Euler–Lagrange equation](../../mathematical-methods/variational-and-asymptotic-methods/euler-lagrange-equation.md) for a function of several variables. Two densities that differ by a total divergence $\partial_\mu K^\mu$ give the same equations, because the difference integrates to a boundary term. The canonical momentum density is $\pi_a = \partial\mathcal{L}/\partial(\partial_t\phi_a)$, and the Hamiltonian density $\mathcal{H} = \pi_a\partial_t\phi_a - \mathcal{L}$ follows by a Legendre transform at each point.
+These are the field equations, the analogue of the [Euler–Lagrange equation](../../analysis/variational-and-asymptotic-methods/euler-lagrange-equation.md) for a function of several variables. Two densities that differ by a total divergence $\partial_\mu K^\mu$ give the same equations, because the difference integrates to a boundary term. The canonical momentum density is $\pi_a = \partial\mathcal{L}/\partial(\partial_t\phi_a)$, and the Hamiltonian density $\mathcal{H} = \pi_a\partial_t\phi_a - \mathcal{L}$ follows by a Legendre transform at each point.
 
 ## Worked example: the string and the wave equation
 
@@ -57,7 +57,7 @@ $$
 \mu\,\partial_t^2 u - T\,\partial_x^2 u = 0,
 $$
 
-the [wave equation](../../mathematical-methods/partial-differential-equations/wave-equation.md) with speed $v = \sqrt{T/\mu}$. For $T = 100\unit{N}$ and $\mu = 0.01\unit{kg/m}$, $v = \sqrt{10^4}\unit{m/s} = 100\unit{m/s}$. **Dimensional check:** $T/\mu$ has units $\mathrm{N\,m/kg} = \mathrm{m^2/s^2}$. **Limiting case:** as $T\to 0$ the speed vanishes and each point of the string moves independently, as the beads would with no springs between them.
+the [wave equation](../../differential-equations/partial-differential-equations/wave-equation.md) with speed $v = \sqrt{T/\mu}$. For $T = 100\unit{N}$ and $\mu = 0.01\unit{kg/m}$, $v = \sqrt{10^4}\unit{m/s} = 100\unit{m/s}$. **Dimensional check:** $T/\mu$ has units $\mathrm{N\,m/kg} = \mathrm{m^2/s^2}$. **Limiting case:** as $T\to 0$ the speed vanishes and each point of the string moves independently, as the beads would with no springs between them.
 
 ## Relativistic fields
 

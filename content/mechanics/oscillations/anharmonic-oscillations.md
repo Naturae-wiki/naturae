@@ -39,6 +39,6 @@ $$
 T \approx T_0\left(1 + \frac{\theta_0^2}{16}\right), \qquad T_0 = 2\pi\sqrt{L/g}.
 $$
 
-The exact period is $T = (2/\pi)\,K\!\left(\sin\tfrac{\theta_0}{2}\right)T_0$ with $K$ the complete [elliptic integral](../../mathematical-methods/special-functions/elliptic-integrals-and-functions.md) of the first kind.
+The exact period is $T = (2/\pi)\,K\!\left(\sin\tfrac{\theta_0}{2}\right)T_0$ with $K$ the complete [elliptic integral](../../differential-equations/special-functions/elliptic-integrals-and-functions.md) of the first kind.
 
 **Example.** For $\theta_0 = 30^\circ = 0.524\unit{rad}$, the approximation gives $T/T_0 = 1 + 0.2742/16 = 1.0171$, while the elliptic integral gives $1.0174$. For $L = 1\unit{m}$, $T_0 = 2.006\unit{s}$, so the period is longer by about $0.034\unit{s}$, enough to make a pendulum clock lose roughly $1.7\%$ of its time if its amplitude were this large. For $\theta_0\to0$ the correction vanishes and the harmonic result returns; for $\theta_0\to\pi$ the period diverges, as the pendulum spends longer and longer near the unstable upright position.

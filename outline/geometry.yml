@@ -1,0 +1,116 @@
+area: geometry
+title: Geometry
+sections:
+- id: geometry/vector-and-tensor-calculus
+  title: Vector and tensor calculus
+  from: MAT.02
+  pages:
+  - id: geometry/vector-and-tensor-calculus/gradient
+    title: Gradient
+    summary: The vector of partial derivatives of a scalar field, pointing in the direction of steepest increase.
+    prerequisites: []
+  - id: geometry/vector-and-tensor-calculus/divergence
+    title: Divergence
+    summary: A scalar measure of how much a vector field spreads out from a point.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/gradient
+  - id: geometry/vector-and-tensor-calculus/curl
+    title: Curl
+    summary: A vector measure of the local rotation of a vector field.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/gradient
+  - id: geometry/vector-and-tensor-calculus/laplacian
+    title: Laplacian
+    summary: The divergence of the gradient, a second-order operator measuring how a field differs from its local average.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/divergence
+  - id: geometry/vector-and-tensor-calculus/divergence-theorem
+    title: Divergence theorem
+    summary: The flux of a vector field through a closed surface equals the integral of its divergence over the enclosed volume.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/divergence
+  - id: geometry/vector-and-tensor-calculus/stokes-theorem
+    title: Stokes' theorem
+    summary: The circulation of a vector field around a closed curve equals the flux of its curl through a bounded surface.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/curl
+  - id: geometry/vector-and-tensor-calculus/greens-theorem
+    title: Green's theorem
+    summary: The planar case of Stokes' theorem relating a line integral around a closed curve to a double integral over its interior.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/stokes-theorem
+  - id: geometry/vector-and-tensor-calculus/curvilinear-coordinates
+    title: Curvilinear coordinates
+    summary: Coordinate systems such as cylindrical and spherical, with scale factors and local orthogonal basis vectors.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/laplacian
+  - id: geometry/vector-and-tensor-calculus/index-notation
+    title: Index notation
+    summary: Writing vector and tensor expressions with indices and the Einstein summation convention.
+    prerequisites:
+    - algebra/linear-algebra/inner-product
+  - id: geometry/vector-and-tensor-calculus/levi-civita-symbol
+    title: Levi-Civita symbol
+    summary: The totally antisymmetric symbol used to express cross products, determinants and curls in index notation.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/index-notation
+  - id: geometry/vector-and-tensor-calculus/cartesian-tensors
+    title: Cartesian tensors
+    summary: Multi-index quantities that transform under rotations of Cartesian axes, such as the inertia and stress tensors.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/index-notation
+    - geometry/vector-and-tensor-calculus/levi-civita-symbol
+  - id: geometry/vector-and-tensor-calculus/covariance-and-contravariance
+    title: Covariance and contravariance
+    summary: How vector and covector components transform under general changes of coordinates, and how the metric relates them.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/cartesian-tensors
+    - algebra/linear-algebra/dual-spaces
+    - geometry/vector-and-tensor-calculus/curvilinear-coordinates
+- id: geometry/differential-geometry
+  title: Differential geometry
+  from: MAT.14
+  pages:
+  - id: geometry/differential-geometry/manifolds
+    title: Manifolds
+    summary: Spaces that look locally like Euclidean space, with charts and smooth structure.
+    prerequisites:
+    - geometry/vector-and-tensor-calculus/covariance-and-contravariance
+  - id: geometry/differential-geometry/vector-fields-on-manifolds
+    title: Vector fields on manifolds
+    summary: Smooth assignments of tangent vectors to points of a manifold, with flows and commutators.
+    prerequisites:
+    - geometry/differential-geometry/manifolds
+  - id: geometry/differential-geometry/differential-forms
+    title: Differential forms
+    summary: Antisymmetric covariant tensor fields integrated over submanifolds, with the exterior derivative.
+    prerequisites:
+    - geometry/differential-geometry/vector-fields-on-manifolds
+    - algebra/linear-algebra/dual-spaces
+  - id: geometry/differential-geometry/lie-derivative
+    title: Lie derivative
+    summary: The rate of change of a tensor field along the flow of a vector field.
+    prerequisites:
+    - geometry/differential-geometry/vector-fields-on-manifolds
+  - id: geometry/differential-geometry/connections-and-covariant-derivative
+    title: Connections and covariant derivative
+    summary: A rule for differentiating tensor fields that accounts for the geometry of the space.
+    prerequisites:
+    - geometry/differential-geometry/vector-fields-on-manifolds
+  - id: geometry/differential-geometry/curvature
+    title: Curvature
+    summary: A measure of how parallel transport depends on the path, encoded in the Riemann tensor.
+    prerequisites:
+    - geometry/differential-geometry/connections-and-covariant-derivative
+  - id: geometry/differential-geometry/fiber-bundles-and-gauge-connections
+    title: Fiber bundles and gauge connections
+    summary: The geometric framework for gauge fields, with the connection as the gauge potential and curvature as field strength.
+    prerequisites:
+    - geometry/differential-geometry/curvature
+    - geometry/differential-geometry/differential-forms
+    - algebra/lie-groups-and-lie-algebras/lie-groups-and-lie-algebras
+  - id: geometry/differential-geometry/topology-for-physicists
+    title: Topology for physicists
+    summary: Homotopy, homology and characteristic classes as tools for classifying topological defects and gauge sectors.
+    prerequisites:
+    - geometry/differential-geometry/manifolds

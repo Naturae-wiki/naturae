@@ -5,7 +5,7 @@ Writing and notation rules for every page. If a page needs something that isn't 
 ## Pages
 
 - **One page = one concept.** If a page grows beyond 4–5 sections, it is probably two concepts.
-- **`id` = path** of the file inside `content/`, without `.md`, lowercase with hyphens: `mechanics/kinematics/velocity`. Never change it after publishing: links, the concept graph and the RAG API depend on it.
+- **`id` = path** of the file inside `content/`, without `.md`, lowercase with hyphens: `mechanics/kinematics/velocity`. Never change it after publishing: links, the concept graph and the RAG API depend on it. If an id really must change, add `old-id: new-id` to [redirects.yml](redirects.yml) in the same pull request, so old links keep working.
 - **Minimal prerequisites:** only the pages *really* needed to understand this one, not everything related.
 - Sections use `##` headings. Each section must stand on its own: it becomes a chunk for the RAG API.
 - Internal links use paths relative to the `.md` file, e.g. `[velocity](velocity.md)`, so they also work on GitHub.

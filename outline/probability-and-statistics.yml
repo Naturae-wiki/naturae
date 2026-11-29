@@ -1,0 +1,55 @@
+area: probability-and-statistics
+title: Probability and statistics
+sections:
+- id: probability-and-statistics/probability
+  title: Probability
+  from: MAT.15
+  pages:
+  - id: probability-and-statistics/probability/probability-axioms
+    title: Probability axioms
+    summary: The Kolmogorov axioms and basic rules for probabilities of events, including conditioning.
+    prerequisites: []
+  - id: probability-and-statistics/probability/random-variables
+    title: Random variables
+    summary: Quantities with probabilistic outcomes, described by distribution functions, expectation and variance.
+    prerequisites:
+    - probability-and-statistics/probability/probability-axioms
+  - id: probability-and-statistics/probability/binomial-and-poisson-distributions
+    title: Binomial and Poisson distributions
+    summary: Discrete distributions for counting successes and rare independent events.
+    prerequisites:
+    - probability-and-statistics/probability/random-variables
+  - id: probability-and-statistics/probability/gaussian-distribution
+    title: Gaussian distribution
+    summary: The normal distribution, ubiquitous due to the central limit theorem.
+    prerequisites:
+    - probability-and-statistics/probability/random-variables
+  - id: probability-and-statistics/probability/central-limit-theorem
+    title: Central limit theorem
+    summary: The sum of many independent random variables tends to a Gaussian distribution.
+    prerequisites:
+    - probability-and-statistics/probability/gaussian-distribution
+- id: probability-and-statistics/statistics
+  title: Statistics
+  from: MAT.15
+  pages:
+  - id: probability-and-statistics/statistics/chi-squared-and-student-t-distributions
+    title: Chi-squared and Student t distributions
+    summary: Sampling distributions for fit quality and for small-sample estimates of a mean.
+    prerequisites:
+    - probability-and-statistics/probability/gaussian-distribution
+- id: probability-and-statistics/stochastic-processes
+  title: Stochastic processes
+  from: MAT.15
+  pages:
+  - id: probability-and-statistics/stochastic-processes/stochastic-processes
+    title: Stochastic processes
+    summary: Families of random variables indexed by time, such as random walks and Brownian motion.
+    prerequisites:
+    - probability-and-statistics/probability/central-limit-theorem
+  - id: probability-and-statistics/stochastic-processes/markov-chains
+    title: Markov chains
+    summary: Stochastic processes where the next state depends only on the current one, with transition matrices and stationary distributions.
+    prerequisites:
+    - probability-and-statistics/stochastic-processes/stochastic-processes
+    - algebra/linear-algebra/eigenvalues-and-eigenvectors

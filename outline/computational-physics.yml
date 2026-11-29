@@ -9,12 +9,12 @@ sections:
     title: Numerical solution of PDEs
     summary: Finite difference, finite element and spectral methods for partial differential equations.
     prerequisites:
-    - mathematical-methods/numerical-methods/numerical-integration-of-odes
+    - numerical-analysis/differential-equations/numerical-integration-of-odes
   - id: computational-physics/computational-methods/metropolis-algorithm
     title: Metropolis algorithm
     summary: Markov chain sampling method that accepts or rejects moves so that configurations follow a target distribution.
     prerequisites:
-    - mathematical-methods/numerical-methods/monte-carlo-methods
+    - numerical-analysis/core-algorithms/monte-carlo-methods
   - id: computational-physics/computational-methods/quantum-monte-carlo
     title: Quantum Monte Carlo
     summary: Stochastic methods for the ground state and thermal properties of quantum many-body systems.
@@ -24,7 +24,7 @@ sections:
     title: Molecular dynamics
     summary: Simulation of many interacting particles by integrating Newton's equations with model force fields.
     prerequisites:
-    - mathematical-methods/numerical-methods/symplectic-integrators
+    - numerical-analysis/differential-equations/symplectic-integrators
   - id: computational-physics/computational-methods/exact-diagonalization
     title: Exact diagonalization
     summary: Numerical solution of a many-body Hamiltonian by diagonalizing its matrix in a finite basis.
@@ -50,4 +50,4 @@ sections:
     summary: Use of neural networks and related models to represent physical states, accelerate simulations and
       analyze data.
     prerequisites:
-    - mathematical-methods/numerical-methods/monte-carlo-methods
+    - numerical-analysis/core-algorithms/monte-carlo-methods
