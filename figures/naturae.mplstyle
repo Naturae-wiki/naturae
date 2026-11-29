@@ -1,0 +1,32 @@
+# naturae.wiki figure style. Load it in every figure script (see README.md).
+# The site shows figures on a light panel in both themes: dark ink, transparent background.
+
+figure.figsize: 6.4, 4.0
+figure.dpi: 100
+savefig.bbox: tight
+savefig.pad_inches: 0.05
+savefig.transparent: True
+svg.fonttype: path
+svg.hashsalt: naturae
+
+font.family: DejaVu Sans
+font.size: 11
+mathtext.fontset: dejavuserif
+text.color: 2b2724
+
+axes.edgecolor: 2b2724
+axes.labelcolor: 2b2724
+axes.linewidth: 0.9
+axes.facecolor: none
+axes.spines.top: False
+axes.spines.right: False
+axes.titlesize: 12
+axes.labelsize: 12
+# Ink red, blue, green, ochre: distinct also in grey; never use colour alone to carry meaning.
+axes.prop_cycle: cycler('color', ['8C3B2E', '2F5D7C', '5B7F3A', 'B07A2A'])
+
+xtick.color: 2b2724
+ytick.color: 2b2724
+lines.linewidth: 2
+lines.markersize: 6
+legend.frameon: False
