@@ -134,3 +134,5 @@ mathematical-methods/numerical-methods/numerical-integration-of-odes: numerical-
 mathematical-methods/numerical-methods/symplectic-integrators: numerical-analysis/differential-equations/symplectic-integrators
 mathematical-methods/numerical-methods/finite-difference-methods: numerical-analysis/differential-equations/finite-difference-methods
 mathematical-methods/numerical-methods/finite-element-methods: numerical-analysis/differential-equations/finite-element-methods
+# 2026-11-29: work and energy split into its own section, one page per concept.
+mechanics/newtonian-dynamics/work-and-energy: mechanics/work-and-energy/work
