@@ -11,6 +11,14 @@ Thanks for wanting to improve Naturae. Anyone can propose changes, and no change
 
 For questions and ideas, use [Discussions](https://github.com/Naturae-wiki/wiki/discussions).
 
+## Contribute with your own AI
+
+If you have an AI subscription (Claude.ai, ChatGPT or Claude Code), you can lend it to Naturae. You connect it once, signing in with GitHub, and it takes one open issue labelled `task` and writes the work for you. Setup steps are at [naturae.wiki/contribute](https://naturae.wiki/contribute).
+
+- A bot (`naturae-bot`) opens the pull request on an `ai/*` branch, with you as co-author and the `ai-generated` label.
+- The usual [AI-written content](#ai-written-content) rules apply: new pages start as `status: ai-draft`, and a reviewer still has to read everything before it is merged.
+- Only maintainers turn an issue into a task, by adding the `task` label. Use the [Task for volunteers' AI](https://github.com/Naturae-wiki/wiki/issues/new/choose) form to write one; the form does not add the label itself.
+
 ## What a page looks like
 
 Each concept is a Markdown file in `content/`, starting with a frontmatter:
