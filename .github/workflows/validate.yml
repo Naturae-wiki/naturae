@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: read
+  # Read-only: lets validate.py read the PR's current labels.
+  pull-requests: read
 
 jobs:
   validate:
@@ -39,4 +41,8 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
           PR_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+          # The labels above are frozen when the event fires; a label added a second later
+          # (the task bot opens a PR, then labels it) is read live through these.
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/validate.py
