@@ -1,3 +1,3 @@
-# Areas whose outline pages may be opened as task issues, in prerequisite order.
+# Areas whose outline pages may be opened as task issues. Released areas take turns in name order.
 # A maintainer adds an area's slug here (for example `- acoustics`) when it is ready.
 []

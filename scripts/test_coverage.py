@@ -76,3 +76,10 @@ def test_by_area_counts_written_pages(tmp_path):
 def test_no_files_is_fine(tmp_path, capsys):
     assert cov.main(["--root", str(tmp_path)]) == 0
     assert "no coverage lists yet" in capsys.readouterr().out
+
+
+def test_empty_out_of_scope_is_an_error(tmp_path):
+    for value in ("", None):
+        f = write(tmp_path, doc([{"key": "A", "out_of_scope": value}]))
+        r = cov.check_file(f, KNOWN, WRITTEN)
+        assert any("out_of_scope needs a reason" in e for e in r.errors)

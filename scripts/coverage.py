@@ -55,6 +55,8 @@ def check_file(path: Path, known_ids: set[str], written: set[str]) -> Report:
             r.errors.append(f"{name}: '{key}' has both pages and out_of_scope")
             continue
         if has_oos:
+            if not str(c.get("out_of_scope") or "").strip():
+                r.errors.append(f"{name}: '{key}' out_of_scope needs a reason")
             r.out_of_scope += 1
         elif has_pages:
             pages = c.get("pages") or []

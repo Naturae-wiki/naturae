@@ -73,7 +73,12 @@ def released_areas(root: Path) -> set[str]:
     f = root / ".github" / "released-areas.yml"
     if not f.exists():
         return set()
-    return set(yaml.safe_load(f.read_text(encoding="utf-8")) or [])
+    data = yaml.safe_load(f.read_text(encoding="utf-8"))
+    if data is None:
+        return set()
+    if not isinstance(data, list) or not all(isinstance(a, str) for a in data):
+        raise ValueError(f"{f}: must be a list of area names (strings), got {data!r}")
+    return set(data)
 
 
 def marker(page_id: str) -> str:
@@ -250,7 +255,15 @@ def plan_run(root: Path, issues: list[TaskIssue], max_available: int,
     ready = ready_pages(pages, written, released_areas(root), after)
     creates = plan_release(ready, after, by_id, dependents(pages),
                            max_available, max_open, MAX_CREATE)
-    return (sync + creates)[:MAX_WRITES]
+    out: list[Create | Edit | Close] = []
+    writes = 0
+    for a in sync + creates:
+        cost = 2 if isinstance(a, Close) else 1  # a Close is a comment plus a PATCH
+        if writes + cost > MAX_WRITES:
+            break
+        out.append(a)
+        writes += cost
+    return out
 
 
 class GitHubError(Exception):
@@ -279,6 +292,10 @@ class GitHubIssues:
                 return (json.loads(body) if body else None), resp.headers.get("Link", "")
         except urllib.error.HTTPError as e:
             raise GitHubError(method, url, e.code, e.read().decode("utf-8", "replace")) from e
+        except urllib.error.URLError as e:
+            raise GitHubError(method, url, 0, f"request failed: {e.reason}") from e
+        except OSError as e:  # socket timeouts and resets while reading the response
+            raise GitHubError(method, url, 0, f"request failed: {e!r}") from e
 
     @staticmethod
     def _next(link: str) -> str | None:
@@ -308,15 +325,23 @@ class GitHubIssues:
     def create(self, title: str, body: str) -> int:
         data, _ = self._request("POST", f"{self.api}/repos/{self.repo}/issues", {
             "title": title, "body": body, "labels": ["task", OUTLINE_LABEL]})
+        names = {l.get("name") for l in data.get("labels") or []}
+        if OUTLINE_LABEL not in names:
+            raise GitHubError("POST", f"{self.api}/repos/{self.repo}/issues", 200,
+                              f"issue #{data['number']} was created without the "
+                              f"'{OUTLINE_LABEL}' label; check the token's permissions")
         return data["number"]
 
     def edit(self, number: int, title: str, body: str) -> None:
         self._request("PATCH", f"{self.api}/repos/{self.repo}/issues/{number}",
                       {"title": title, "body": body})
 
-    def close(self, number: int, reason: str, comment: str, body: str | None) -> None:
+    def close(self, number: int, reason: str, comment: str, body: str | None,
+              pause: float = 0.0) -> None:
         base = f"{self.api}/repos/{self.repo}/issues/{number}"
         self._request("POST", f"{base}/comments", {"body": comment})
+        if pause:
+            time.sleep(pause)
         payload: dict = {"state": "closed", "state_reason": reason}
         if body is not None:
             payload["body"] = body + "\n" + WITHDRAWN
@@ -343,7 +368,7 @@ def apply(actions: list[Create | Edit | Close], client, dry_run: bool, pause: fl
             client.edit(a.number, a.title, a.body)
         else:
             client.close(a.number, a.reason, a.comment,
-                         bodies.get(a.number, "") if a.withdraw else None)
+                         bodies.get(a.number, "") if a.withdraw else None, pause=pause)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -355,6 +380,8 @@ def main(argv: list[str] | None = None) -> int:
     client = GitHubIssues(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"],
                           os.environ.get("GITHUB_API_URL", "https://api.github.com"))
     try:
+        for name in sorted(released_areas(args.root) - {p.area for p in load_outline(args.root)}):
+            print(f"warning: released area '{name}' is not an area of the outline", file=sys.stderr)
         issues = client.outline_issues()
         actions = plan_run(args.root, issues, int(os.environ.get("MAX_AVAILABLE", "50")),
                            int(os.environ.get("MAX_OPEN", "200")))
@@ -363,6 +390,9 @@ def main(argv: list[str] | None = None) -> int:
         apply(actions, client, dry, bodies={i.number: i.body for i in issues})
     except GitHubError as e:
         print(f"GitHub API error: {e}", file=sys.stderr)
+        return 1
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
         return 1
     return 0
 

@@ -19,7 +19,7 @@ If you have an AI subscription (Claude.ai, ChatGPT or Claude Code), you can lend
 - The usual [AI-written content](#ai-written-content) rules apply: new pages start as `status: ai-draft`, and a reviewer still has to read everything before it is merged.
 - Only maintainers turn an issue into a task, by adding the `task` label. Use the [Task for volunteers' AI](https://github.com/Naturae-wiki/wiki/issues/new/choose) form to write one; the form does not add the label itself.
 
-Outline pages can also be opened as tasks automatically. Once a maintainer releases an area by adding it to `.github/released-areas.yml`, a scheduled workflow (`release-tasks`) opens one task issue per page of that area that is ready, in prerequisite order: a page appears only after the pages it depends on are on `main`. Changes to the outline itself (`outline/`) are proposed as a pull request, like any other change.
+Outline pages can also be opened as tasks automatically. Once a maintainer releases an area by adding it to `.github/released-areas.yml`, the `release-tasks` workflow (it runs on every push to `main` and daily) opens one task issue per page of that area that is ready, in prerequisite order: a page appears only after the pages it depends on are on `main`. Changes to the outline itself (`outline/`) are proposed as a pull request, like any other change.
 
 ## What a page looks like
 

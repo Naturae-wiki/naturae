@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -105,6 +106,29 @@ def test_ready_round_robin_across_areas():
     assert [p.id for p in got] == ["a/s/a1", "b/s/b1", "a/s/a2", "a/s/a3"]
 
 
+def test_released_areas_rejects_non_list(tmp_path):
+    f = tmp_path / ".github" / "released-areas.yml"
+    f.parent.mkdir()
+    for text in ("acoustics\n", "a: 1\n", "[1, 2]\n"):
+        f.write_text(text, encoding="utf-8")
+        with pytest.raises(ValueError, match="list of area names"):
+            rt.released_areas(tmp_path)
+    f.write_text("", encoding="utf-8")
+    assert rt.released_areas(tmp_path) == set()
+
+
+def test_ready_round_robin_starts_with_first_area_by_name():
+    pages = [P("b/s/b1", area="b"), P("a/s/a1")]
+    got = rt.ready_pages(pages, set(), {"a", "b"}, [])
+    assert [p.id for p in got] == ["a/s/a1", "b/s/b1"]
+
+
+def test_ready_open_issue_with_withdrawn_marker_still_blocks():
+    odd = issue("a/s/x", open=True, extra="<!-- naturae-outline-withdrawn -->")
+    assert rt.is_withdrawn(odd)
+    assert rt.ready_pages([P("a/s/x")], set(), {"a"}, [odd]) == []
+
+
 def test_render_issue_title_marker_and_sections():
     pre = P("a/s/pre", title="Wave functions")
     me = P("a/s/born", pre=["a/s/pre"], title="Born approximation")
@@ -203,14 +227,14 @@ def test_plan_run_truncates_to_100_writes(tmp_path):
     release(tmp_path, "a")
     stale = [open_issue(1000 + i, f"a/gone{i}", labels=("outline-page", "x")) for i in range(120)]
     acts = rt.plan_run(tmp_path, stale, 1000, 1000)
-    # sync actions come first, so the creates are cut off
-    assert len(acts) == 100 and all(isinstance(a, rt.Close) for a in acts)
+    # sync actions come first, so the creates are cut off; a Close is two writes
+    assert len(acts) == 50 and all(isinstance(a, rt.Close) for a in acts)
 
 
 class Stub:
     """Local GitHub stand-in recording every request."""
 
-    def __init__(self, issues_by_page=None, fail_post=False):
+    def __init__(self, issues_by_page=None, fail_post=False, drop_labels=False):
         self.log = []
         self.pages = issues_by_page or {}
         stub = self
@@ -250,7 +274,8 @@ class Stub:
                     self.end_headers()
                     self.wfile.write(b"boom")
                     return
-                self._send({"number": 99})
+                labels = [] if drop_labels else [{"name": "task"}, {"name": "outline-page"}]
+                self._send({"number": 99, "labels": labels})
 
             def do_PATCH(self):
                 stub.log.append(("PATCH", self.path, self.headers.get("Authorization"), self._read()))
@@ -367,3 +392,60 @@ def test_main_http_error_exits_1_and_stops(tmp_path, monkeypatch, capsys):
     err = capsys.readouterr().err
     assert "POST" in err and "/repos/o/r/issues" in err and "500" in err and "boom" in err
     assert len(stub.writes()) == 1
+
+
+def test_client_create_without_label_is_an_error():
+    stub = Stub(drop_labels=True)
+    try:
+        with pytest.raises(rt.GitHubError, match="outline-page"):
+            rt.GitHubIssues("o/r", "tok", stub.url).create("T", "B")
+    finally:
+        stub.stop()
+
+
+def test_apply_pauses_between_the_two_requests_of_a_close(monkeypatch):
+    stub = Stub()
+    events = []
+    monkeypatch.setattr(rt.time, "sleep", lambda s: events.append(("sleep", s)))
+    try:
+        c = rt.GitHubIssues("o/r", "tok", stub.url)
+        orig = c._request
+
+        def spy(method, url, payload=None):
+            events.append((method, url.rsplit("/", 1)[-1]))
+            return orig(method, url, payload)
+
+        c._request = spy
+        rt.apply([rt.Close(4, "completed", "done", False)], c, dry_run=False, pause=0.5)
+    finally:
+        stub.stop()
+    assert events == [("POST", "comments"), ("sleep", 0.5), ("PATCH", "4")]
+
+
+def test_main_unreachable_server_exits_1_with_readable_error(tmp_path, monkeypatch, capsys):
+    write_outline(tmp_path, "a", "A", [{"id": "a/s", "title": "S", "pages": [page("a/s/one", "One")]}])
+    release(tmp_path, "a")
+    stub = Stub()
+    url = stub.url
+    stub.stop()  # the port is now closed
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setenv("GITHUB_API_URL", url)
+    assert rt.main(["--root", str(tmp_path)]) == 1
+    err = capsys.readouterr().err
+    assert "GitHub API error" in err and "GET" in err and "/repos/o/r/issues" in err
+
+
+def test_main_warns_about_released_area_not_in_outline(tmp_path, monkeypatch, capsys):
+    write_outline(tmp_path, "a", "A", [{"id": "a/s", "title": "S", "pages": [page("a/s/one", "One")]}])
+    release(tmp_path, "a", "typo")
+    stub = Stub({1: []})
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setenv("GITHUB_API_URL", stub.url)
+    try:
+        assert rt.main(["--dry-run", "--root", str(tmp_path)]) == 0
+    finally:
+        stub.stop()
+    err = capsys.readouterr().err
+    assert "'typo'" in err and "'a'" not in err
