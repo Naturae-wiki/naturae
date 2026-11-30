@@ -28,6 +28,7 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -188,10 +189,39 @@ def file_at(rev: str, path: str) -> str | None:
         return None
 
 
+def live_labels() -> set[str] | None:
+    """The PR's labels now, from the GitHub API; None outside CI or if the call fails.
+
+    The event's own label list is a snapshot from when the event fired, so a label added
+    right after a PR opens is missing from the run that "opened" started.
+    """
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    number = os.environ.get("PR_NUMBER", "")
+    token = os.environ.get("GH_TOKEN", "")
+    if not (repo and number.isdigit() and token):
+        return None
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/issues/{number}/labels?per_page=100",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return {label["name"] for label in json.load(r)}
+    except Exception as e:  # noqa: BLE001 - any failure falls back to the event's labels
+        print(f"warning: could not read live labels ({e}); using the event's", file=sys.stderr)
+        return None
+
+
 def check_pr(base: str) -> None:
     author = os.environ.get("PR_AUTHOR", "")
     head_ref = os.environ.get("PR_HEAD_REF", "")
-    labels = set(json.loads(os.environ.get("PR_LABELS") or "[]"))
+    labels = live_labels()
+    if labels is None:
+        labels = set(json.loads(os.environ.get("PR_LABELS") or "[]"))
 
     reviewers_src = file_at(base, ".github/reviewers.yml") or ""
     reviewers = set((yaml.safe_load(reviewers_src) or {}).get("reviewers") or [])
