@@ -127,3 +127,212 @@ def test_render_issue_without_prerequisites_or_dependents():
     me = P("a/s/x", title="X")
     _, body = rt.render_issue(me, {"a/s/x": me}, rt.dependents([me]))
     assert "Prerequisites: none" in body
+
+
+# --- sync, caps, client ---------------------------------------------------
+
+import json  # noqa: E402
+import re  # noqa: E402
+import threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler, HTTPServer  # noqa: E402
+
+
+def open_issue(n, pid, labels=("outline-page",), body_extra="", title="t"):
+    return rt.TaskIssue(n, title, rt.marker(pid) + "\n" + body_extra, True, tuple(labels), None)
+
+
+def rendered(pages, pid):
+    by_id = {p.id: p for p in pages}
+    return rt.render_issue(by_id[pid], by_id, rt.dependents(pages))
+
+
+def test_sync_closes_removed_page_as_withdrawn():
+    acts = rt.plan_sync([P("a/x")], set(), [open_issue(5, "a/gone")])
+    assert acts == [rt.Close(5, "not_planned", "This page was removed from the outline.", True)]
+
+
+def test_sync_closes_written_page_as_completed():
+    acts = rt.plan_sync([P("a/x")], {"a/x"}, [open_issue(5, "a/x")])
+    assert acts == [rt.Close(5, "completed", "This page now exists on main.", False)]
+
+
+def test_sync_withdraws_when_prerequisite_unwritten():
+    pages = [P("a/y"), P("a/x", pre=["a/y"])]
+    acts = rt.plan_sync(pages, set(), [open_issue(5, "a/x")])
+    assert len(acts) == 1 and acts[0].withdraw and acts[0].reason == "not_planned"
+    assert "prerequisite" in acts[0].comment
+
+
+def test_sync_edits_changed_summary():
+    pages = [P("a/x")]
+    title, body = rendered(pages, "a/x")
+    same = rt.TaskIssue(1, title, body, True, ("outline-page",), None)
+    assert rt.plan_sync(pages, set(), [same]) == []
+    stale = rt.TaskIssue(1, title, body.replace("Summary from the outline: s", "old"), True,
+                         ("outline-page",), None)
+    assert rt.plan_sync(pages, set(), [stale]) == [rt.Edit(1, title, body)]
+
+
+def test_sync_leaves_claimed_issue_alone():
+    claimed = open_issue(5, "a/gone", labels=("outline-page", "claimed"))
+    assert rt.plan_sync([P("a/x")], set(), [claimed]) == []
+
+
+def _ready_setup(n):
+    pages = [P(f"a/p{i}") for i in range(n)]
+    by_id = {p.id: p for p in pages}
+    return pages, by_id, rt.dependents(pages)
+
+
+def test_release_respects_available_cap():
+    pages, by_id, deps = _ready_setup(10)
+    issues = [open_issue(i, f"z/{i}") for i in range(48)]
+    out = rt.plan_release(pages, issues, by_id, deps, 50, 200, 100)
+    assert len(out) == 2 and out[0].title == "[task] Write: a/p0"
+
+
+def test_release_respects_open_cap():
+    pages, by_id, deps = _ready_setup(10)
+    issues = [open_issue(i, f"z/{i}", labels=("outline-page", "claimed")) for i in range(199)]
+    assert len(rt.plan_release(pages, issues, by_id, deps, 50, 200, 100)) == 1
+
+
+def test_plan_run_truncates_to_100_writes(tmp_path):
+    secs = [{"id": "a/s", "title": "S", "pages": [page(f"a/s/p{i}", f"P{i}") for i in range(150)]}]
+    write_outline(tmp_path, "a", "A", secs)
+    release(tmp_path, "a")
+    assert len(rt.plan_run(tmp_path, [], 1000, 1000)) == 100
+    # sync actions come first
+    stale = open_issue(7, "a/gone")
+    acts = rt.plan_run(tmp_path, [stale], 1000, 1000)
+    assert isinstance(acts[0], rt.Close) and len(acts) == 100
+
+
+class Stub:
+    """Local GitHub stand-in recording every request."""
+
+    def __init__(self, issues_by_page=None):
+        self.log = []
+        self.pages = issues_by_page or {}
+        stub = self
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def _read(self):
+                n = int(self.headers.get("Content-Length") or 0)
+                return json.loads(self.rfile.read(n)) if n else None
+
+            def _send(self, obj, link=None):
+                data = json.dumps(obj).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                if link:
+                    self.send_header("Link", link)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def do_GET(self):
+                stub.log.append(("GET", self.path, self.headers.get("Authorization"), None))
+                m = re.search(r"[?&]page=(\d+)", self.path)
+                page = int(m.group(1)) if m else 1
+                link = None
+                if page == 1 and 2 in stub.pages:
+                    link = f'<http://127.0.0.1:{stub.port}/repos/o/r/issues?page=2>; rel="next"'
+                self._send(stub.pages.get(page, []), link)
+
+            def do_POST(self):
+                stub.log.append(("POST", self.path, self.headers.get("Authorization"), self._read()))
+                self._send({"number": 99})
+
+            def do_PATCH(self):
+                stub.log.append(("PATCH", self.path, self.headers.get("Authorization"), self._read()))
+                self._send({})
+
+        self.server = HTTPServer(("127.0.0.1", 0), H)
+        self.port = self.server.server_address[1]
+        self.url = f"http://127.0.0.1:{self.port}"
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def stop(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+    def writes(self):
+        return [e for e in self.log if e[0] != "GET"]
+
+
+def _gh_issue(n, pr=False):
+    d = {"number": n, "title": f"t{n}", "body": rt.marker(f"a/{n}"), "state": "open",
+         "labels": [{"name": "outline-page"}], "state_reason": None}
+    if pr:
+        d["pull_request"] = {}
+    return d
+
+
+def test_client_follows_link_pagination():
+    p1 = [_gh_issue(i) for i in range(100)]
+    p2 = [_gh_issue(100 + i, pr=(i == 0)) for i in range(51)]
+    stub = Stub({1: p1, 2: p2})
+    try:
+        issues = rt.GitHubIssues("o/r", "tok", stub.url).outline_issues()
+    finally:
+        stub.stop()
+    assert len(issues) == 150
+    assert all(i.number != 100 for i in issues)
+    assert issues[0].labels == ("outline-page",) and issues[0].open
+    assert {e[2] for e in stub.log} == {"Bearer tok"}
+
+
+def test_client_close_withdraw_appends_marker():
+    stub = Stub()
+    try:
+        rt.GitHubIssues("o/r", "tok", stub.url).close(4, "not_planned", "bye", "orig body")
+    finally:
+        stub.stop()
+    (m1, u1, _, b1), (m2, u2, _, b2) = stub.writes()
+    assert (m1, u1, b1) == ("POST", "/repos/o/r/issues/4/comments", {"body": "bye"})
+    assert (m2, u2) == ("PATCH", "/repos/o/r/issues/4")
+    assert b2["state"] == "closed" and b2["state_reason"] == "not_planned"
+    assert b2["body"].startswith("orig body") and rt.WITHDRAWN in b2["body"]
+
+
+def test_client_close_completed_leaves_body():
+    stub = Stub()
+    try:
+        rt.GitHubIssues("o/r", "tok", stub.url).close(4, "completed", "done", None)
+    finally:
+        stub.stop()
+    assert stub.writes()[1][3] == {"state": "closed", "state_reason": "completed"}
+
+
+def test_apply_writes_in_order_without_pause():
+    stub = Stub()
+    try:
+        c = rt.GitHubIssues("o/r", "tok", stub.url)
+        rt.apply([rt.Create("T", "B"), rt.Edit(3, "T3", "B3")], c, dry_run=False, pause=0)
+    finally:
+        stub.stop()
+    assert [(m, u) for m, u, _, _ in stub.writes()] == [
+        ("POST", "/repos/o/r/issues"), ("PATCH", "/repos/o/r/issues/3")]
+    assert stub.writes()[0][3]["labels"] == ["task", "outline-page"]
+
+
+def test_main_dry_run_writes_nothing(tmp_path, monkeypatch, capsys):
+    write_outline(tmp_path, "a", "A", [{"id": "a/s", "title": "S", "pages": [page("a/s/one", "One")]}])
+    release(tmp_path, "a")
+    stale = _gh_issue(1)
+    stale["body"] = rt.marker("a/gone")
+    stub = Stub({1: [stale]})
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setenv("GITHUB_API_URL", stub.url)
+    try:
+        assert rt.main(["--dry-run", "--root", str(tmp_path)]) == 0
+    finally:
+        stub.stop()
+    out = capsys.readouterr().out
+    assert "close #1" in out and "create: [task] Write: One" in out
+    assert stub.writes() == []

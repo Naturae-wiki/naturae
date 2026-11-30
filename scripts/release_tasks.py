@@ -1,12 +1,19 @@
 """Open task issues for outline pages that are ready to be written.
 
-This module holds the data types and pure functions: reading the outline and
-content, the hidden issue marker, readiness and the issue text.
+This module holds the data types and pure functions (reading the outline and
+content, the hidden issue marker, readiness, the issue text), the sync and cap
+rules, a small GitHub client and the command line entry point.
 """
 from __future__ import annotations
 
+import argparse
+import json
+import os
 import re
-from dataclasses import dataclass
+import sys
+import time
+import urllib.request
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import yaml
@@ -14,6 +21,10 @@ import yaml
 WITHDRAWN = "<!-- naturae-outline-withdrawn -->"
 MARKER_RE = re.compile(r"<!-- naturae-outline id=(\S+) -->")
 SITE = "https://naturae.wiki"
+CLAIMED = "claimed"
+OUTLINE_LABEL = "outline-page"
+MAX_WRITES = 100
+MAX_CREATE = MAX_WRITES
 
 
 @dataclass(frozen=True)
@@ -151,3 +162,197 @@ def ready_pages(pages: list[OutlinePage], written: set[str], released: set[str],
     for rank in range(max(map(len, queues), default=0)):
         out += [q[rank] for q in queues if rank < len(q)]
     return out
+
+
+@dataclass(frozen=True)
+class Create:
+    title: str
+    body: str
+
+
+@dataclass(frozen=True)
+class Edit:
+    number: int
+    title: str
+    body: str
+
+
+@dataclass(frozen=True)
+class Close:
+    number: int
+    reason: str  # "completed" | "not_planned"
+    comment: str
+    withdraw: bool
+
+
+def _same(a: str, b: str) -> bool:
+    return (a or "").replace("\r\n", "\n").strip() == b.strip()
+
+
+def plan_sync(pages: list[OutlinePage], written: set[str],
+              issues: list[TaskIssue]) -> list[Edit | Close]:
+    by_id = {p.id: p for p in pages}
+    deps = dependents(pages)
+    actions: list[Edit | Close] = []
+    for i in issues:
+        if not i.open or CLAIMED in i.labels:
+            continue
+        pid = parse_marker(i.body)
+        if pid is None:
+            continue
+        page = by_id.get(pid)
+        if page is None:
+            actions.append(Close(i.number, "not_planned",
+                                 "This page was removed from the outline.", True))
+        elif pid in written:
+            actions.append(Close(i.number, "completed", "This page now exists on main.", False))
+        elif any(q not in written for q in page.prerequisites):
+            actions.append(Close(i.number, "not_planned",
+                                 "A prerequisite is not written yet; this task will come back when it is.",
+                                 True))
+        else:
+            title, body = render_issue(page, by_id, deps)
+            if i.title != title or not _same(i.body, body):
+                actions.append(Edit(i.number, title, body))
+    return actions
+
+
+def plan_release(ready: list[OutlinePage], issues: list[TaskIssue],
+                 by_id: dict[str, OutlinePage], deps: dict[str, list[OutlinePage]],
+                 max_available: int, max_open: int, max_create: int) -> list[Create]:
+    available = sum(1 for i in issues if i.open and CLAIMED not in i.labels)
+    open_count = sum(1 for i in issues if i.open)
+    n = max(0, min(max_available - available, max_open - open_count, max_create))
+    return [Create(*render_issue(p, by_id, deps)) for p in ready[:n]]
+
+
+def _after_sync(issues: list[TaskIssue], sync: list[Edit | Close]) -> list[TaskIssue]:
+    closes = {a.number: a for a in sync if isinstance(a, Close)}
+    out = []
+    for i in issues:
+        c = closes.get(i.number)
+        if c is None:
+            out.append(i)
+            continue
+        body = i.body + "\n" + WITHDRAWN if c.withdraw else i.body
+        out.append(replace(i, open=False, body=body, state_reason=c.reason))
+    return out
+
+
+def plan_run(root: Path, issues: list[TaskIssue], max_available: int,
+             max_open: int) -> list[Create | Edit | Close]:
+    pages = load_outline(root)
+    written = written_ids(root)
+    sync = plan_sync(pages, written, issues)
+    after = _after_sync(issues, sync)
+    by_id = {p.id: p for p in pages}
+    ready = ready_pages(pages, written, released_areas(root), after)
+    creates = plan_release(ready, after, by_id, dependents(pages),
+                           max_available, max_open, MAX_CREATE)
+    return (sync + creates)[:MAX_WRITES]
+
+
+class GitHubIssues:
+    def __init__(self, repo: str, token: str, api: str = "https://api.github.com"):
+        self.repo = repo
+        self.token = token
+        self.api = api.rstrip("/")
+
+    def _request(self, method: str, url: str, payload: dict | None = None):
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            "Authorization": f"Bearer {self.token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "naturae-release-tasks",
+            "Content-Type": "application/json",
+        })
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            body = resp.read()
+            return (json.loads(body) if body else None), resp.headers.get("Link", "")
+
+    @staticmethod
+    def _next(link: str) -> str | None:
+        for part in link.split(","):
+            m = re.match(r'\s*<([^>]+)>\s*;\s*rel="next"', part)
+            if m:
+                return m.group(1)
+        return None
+
+    def outline_issues(self) -> list[TaskIssue]:
+        url: str | None = (f"{self.api}/repos/{self.repo}/issues"
+                           f"?labels={OUTLINE_LABEL}&state=all&per_page=100")
+        out = []
+        while url:
+            items, link = self._request("GET", url)
+            for it in items:
+                if "pull_request" in it:
+                    continue
+                out.append(TaskIssue(
+                    number=it["number"], title=it["title"], body=it.get("body") or "",
+                    open=it["state"] == "open",
+                    labels=tuple(l["name"] for l in it.get("labels", [])),
+                    state_reason=it.get("state_reason")))
+            url = self._next(link)
+        return out
+
+    def create(self, title: str, body: str) -> int:
+        data, _ = self._request("POST", f"{self.api}/repos/{self.repo}/issues", {
+            "title": title, "body": body, "labels": ["task", OUTLINE_LABEL]})
+        return data["number"]
+
+    def edit(self, number: int, title: str, body: str) -> None:
+        self._request("PATCH", f"{self.api}/repos/{self.repo}/issues/{number}",
+                      {"title": title, "body": body})
+
+    def close(self, number: int, reason: str, comment: str, body: str | None) -> None:
+        base = f"{self.api}/repos/{self.repo}/issues/{number}"
+        self._request("POST", f"{base}/comments", {"body": comment})
+        payload: dict = {"state": "closed", "state_reason": reason}
+        if body is not None:
+            payload["body"] = body + "\n" + WITHDRAWN
+        self._request("PATCH", base, payload)
+
+
+def apply(actions: list[Create | Edit | Close], client, dry_run: bool, pause: float = 1.0,
+          bodies: dict[int, str] | None = None) -> None:
+    bodies = bodies or {}
+    for n, a in enumerate(actions):
+        if isinstance(a, Create):
+            print(f"create: {a.title}")
+        elif isinstance(a, Edit):
+            print(f"edit #{a.number}: {a.title}")
+        else:
+            print(f"close #{a.number} ({a.reason}{', withdrawn' if a.withdraw else ''}): {a.comment}")
+        if dry_run:
+            continue
+        if n and pause:
+            time.sleep(pause)
+        if isinstance(a, Create):
+            client.create(a.title, a.body)
+        elif isinstance(a, Edit):
+            client.edit(a.number, a.title, a.body)
+        else:
+            client.close(a.number, a.reason, a.comment,
+                         bodies.get(a.number, "") if a.withdraw else None)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+    args = ap.parse_args(argv)
+    dry = args.dry_run or os.environ.get("DRY_RUN", "").lower() == "true"
+    client = GitHubIssues(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"],
+                          os.environ.get("GITHUB_API_URL", "https://api.github.com"))
+    issues = client.outline_issues()
+    actions = plan_run(args.root, issues, int(os.environ.get("MAX_AVAILABLE", "50")),
+                       int(os.environ.get("MAX_OPEN", "200")))
+    if not actions:
+        print("nothing to do")
+    apply(actions, client, dry, bodies={i.number: i.body for i in issues})
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
