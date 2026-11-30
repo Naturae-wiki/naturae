@@ -198,20 +198,19 @@ def test_release_respects_open_cap():
 
 
 def test_plan_run_truncates_to_100_writes(tmp_path):
-    secs = [{"id": "a/s", "title": "S", "pages": [page(f"a/s/p{i}", f"P{i}") for i in range(150)]}]
+    secs = [{"id": "a/s", "title": "S", "pages": [page(f"a/s/p{i}", f"P{i}") for i in range(80)]}]
     write_outline(tmp_path, "a", "A", secs)
     release(tmp_path, "a")
-    assert len(rt.plan_run(tmp_path, [], 1000, 1000)) == 100
-    # sync actions come first
-    stale = open_issue(7, "a/gone")
-    acts = rt.plan_run(tmp_path, [stale], 1000, 1000)
-    assert isinstance(acts[0], rt.Close) and len(acts) == 100
+    stale = [open_issue(1000 + i, f"a/gone{i}", labels=("outline-page", "x")) for i in range(120)]
+    acts = rt.plan_run(tmp_path, stale, 1000, 1000)
+    # sync actions come first, so the creates are cut off
+    assert len(acts) == 100 and all(isinstance(a, rt.Close) for a in acts)
 
 
 class Stub:
     """Local GitHub stand-in recording every request."""
 
-    def __init__(self, issues_by_page=None):
+    def __init__(self, issues_by_page=None, fail_post=False):
         self.log = []
         self.pages = issues_by_page or {}
         stub = self
@@ -245,6 +244,12 @@ class Stub:
 
             def do_POST(self):
                 stub.log.append(("POST", self.path, self.headers.get("Authorization"), self._read()))
+                if fail_post:
+                    self.send_response(500)
+                    self.send_header("Content-Length", "4")
+                    self.end_headers()
+                    self.wfile.write(b"boom")
+                    return
                 self._send({"number": 99})
 
             def do_PATCH(self):
@@ -336,3 +341,29 @@ def test_main_dry_run_writes_nothing(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "close #1" in out and "create: [task] Write: One" in out
     assert stub.writes() == []
+
+
+def test_plan_run_creates_at_most_50(tmp_path):
+    secs = [{"id": "a/s", "title": "S", "pages": [page(f"a/s/p{i}", f"P{i}") for i in range(80)]}]
+    write_outline(tmp_path, "a", "A", secs)
+    release(tmp_path, "a")
+    acts = rt.plan_run(tmp_path, [], 500, 500)
+    assert len(acts) == 50 and all(isinstance(a, rt.Create) for a in acts)
+
+
+def test_main_http_error_exits_1_and_stops(tmp_path, monkeypatch, capsys):
+    write_outline(tmp_path, "a", "A", [{"id": "a/s", "title": "S", "pages": [
+        page("a/s/one", "One"), page("a/s/two", "Two")]}])
+    release(tmp_path, "a")
+    stub = Stub({1: []}, fail_post=True)
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setenv("GITHUB_API_URL", stub.url)
+    monkeypatch.setattr(rt.time, "sleep", lambda s: None)
+    try:
+        assert rt.main(["--root", str(tmp_path)]) == 1
+    finally:
+        stub.stop()
+    err = capsys.readouterr().err
+    assert "POST" in err and "/repos/o/r/issues" in err and "500" in err and "boom" in err
+    assert len(stub.writes()) == 1

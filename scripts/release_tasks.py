@@ -12,6 +12,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -24,7 +25,7 @@ SITE = "https://naturae.wiki"
 CLAIMED = "claimed"
 OUTLINE_LABEL = "outline-page"
 MAX_WRITES = 100
-MAX_CREATE = MAX_WRITES
+MAX_CREATE = 50
 
 
 @dataclass(frozen=True)
@@ -252,6 +253,11 @@ def plan_run(root: Path, issues: list[TaskIssue], max_available: int,
     return (sync + creates)[:MAX_WRITES]
 
 
+class GitHubError(Exception):
+    def __init__(self, method: str, url: str, status: int, body: str):
+        super().__init__(f"{method} {url} -> {status}: {body}")
+
+
 class GitHubIssues:
     def __init__(self, repo: str, token: str, api: str = "https://api.github.com"):
         self.repo = repo
@@ -267,9 +273,12 @@ class GitHubIssues:
             "User-Agent": "naturae-release-tasks",
             "Content-Type": "application/json",
         })
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read()
-            return (json.loads(body) if body else None), resp.headers.get("Link", "")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                body = resp.read()
+                return (json.loads(body) if body else None), resp.headers.get("Link", "")
+        except urllib.error.HTTPError as e:
+            raise GitHubError(method, url, e.code, e.read().decode("utf-8", "replace")) from e
 
     @staticmethod
     def _next(link: str) -> str | None:
@@ -345,12 +354,16 @@ def main(argv: list[str] | None = None) -> int:
     dry = args.dry_run or os.environ.get("DRY_RUN", "").lower() == "true"
     client = GitHubIssues(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"],
                           os.environ.get("GITHUB_API_URL", "https://api.github.com"))
-    issues = client.outline_issues()
-    actions = plan_run(args.root, issues, int(os.environ.get("MAX_AVAILABLE", "50")),
-                       int(os.environ.get("MAX_OPEN", "200")))
-    if not actions:
-        print("nothing to do")
-    apply(actions, client, dry, bodies={i.number: i.body for i in issues})
+    try:
+        issues = client.outline_issues()
+        actions = plan_run(args.root, issues, int(os.environ.get("MAX_AVAILABLE", "50")),
+                           int(os.environ.get("MAX_OPEN", "200")))
+        if not actions:
+            print("nothing to do")
+        apply(actions, client, dry, bodies={i.number: i.body for i in issues})
+    except GitHubError as e:
+        print(f"GitHub API error: {e}", file=sys.stderr)
+        return 1
     return 0
 
 
