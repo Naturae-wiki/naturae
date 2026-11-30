@@ -31,6 +31,8 @@ $$
 
 As $\Delta t \to 0$ the vector $\Delta \vec r$ becomes an ever shorter chord of the trajectory and lines up with the tangent: **the instantaneous velocity is always tangent to the trajectory**.
 
+The average velocity describes a whole interval, while the instantaneous velocity describes a single moment, so the two generally differ; they agree at every instant of the interval only when the velocity is constant. The average is in fact the time average of the instantaneous velocity, $\vec v_\text{avg} = \frac{1}{\Delta t}\int_{t_1}^{t_2} \vec v(t)\,\dd t$, which follows from integrating $\dd \vec r / \dd t$ over the interval.
+
 ![For motion along a line, the average velocity between $t_1$ and $t_2$ is the slope $\Delta x / \Delta t$ of the chord of $x(t)$; as $t_2 \to t_1$ the chord turns into the tangent at $t_1$, whose slope is the instantaneous velocity $v(t_1)$.](../../../figures/mechanics/kinematics/velocity-secant-tangent.svg)
 
 ## Speed
