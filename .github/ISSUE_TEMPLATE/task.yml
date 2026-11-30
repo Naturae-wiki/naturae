@@ -1,0 +1,40 @@
+name: Task for volunteers' AI
+description: For maintainers. A piece of work a volunteer's AI can take. A maintainer adds the "task" label after reading it.
+title: "[task] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form does not add the `task` label on purpose. A maintainer adds `task` after reading the issue, and only then can a volunteer's AI take it. See [naturae.wiki/contribute](https://naturae.wiki/contribute).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New page
+        - Figure
+        - Change to existing pages
+    validations:
+      required: true
+  - type: textarea
+    id: pages
+    attributes:
+      label: Pages involved
+      description: Page ids or paths in content/, one per line. For a new page, give the proposed id.
+      placeholder: mechanics/kinematics/uniform-circular-motion
+    validations:
+      required: true
+  - type: textarea
+    id: instructions
+    attributes:
+      label: Instructions
+      description: What the AI should do. Be specific about scope, level and notation. You can use LaTeX between $...$
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How a reviewer can tell the work is complete
+    validations:
+      required: true
