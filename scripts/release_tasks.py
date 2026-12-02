@@ -1,7 +1,8 @@
-"""Open task issues for outline pages that are ready to be written.
+"""Open task issues for outline pages that are ready to be written, and for written
+pages that still have no figure.
 
 This module holds the data types and pure functions (reading the outline and
-content, the hidden issue marker, readiness, the issue text), the sync and cap
+content, the hidden issue markers, readiness, the issue text), the sync and cap
 rules, a small GitHub client and the command line entry point.
 """
 from __future__ import annotations
@@ -19,11 +20,17 @@ from pathlib import Path
 
 import yaml
 
+from content_lib import parse_frontmatter, strip_code
+
 WITHDRAWN = "<!-- naturae-outline-withdrawn -->"
 MARKER_RE = re.compile(r"<!-- naturae-outline id=(\S+) -->")
 SITE = "https://naturae.wiki"
 CLAIMED = "claimed"
 OUTLINE_LABEL = "outline-page"
+FIGURE_LABEL = "page-figure"
+FIGURE_MARKER_RE = re.compile(r"<!-- naturae-figure id=(\S+) -->")
+# A figure as `figures/README.md` asks: an SVG from `figures/`, embedded as an image.
+EMBEDDED_FIGURE_RE = re.compile(r"!\[[^\]]*\]\([^)\s]*figures/[^)\s]+\.svg\)")
 MAX_WRITES = 100
 MAX_CREATE = 50
 
@@ -69,16 +76,50 @@ def written_ids(root: Path) -> set[str]:
     return {str(p.relative_to(base).with_suffix("")) for p in base.rglob("*.md") if p.name != "README.md"}
 
 
-def released_areas(root: Path) -> set[str]:
-    f = root / ".github" / "released-areas.yml"
+@dataclass(frozen=True)
+class WrittenPage:
+    id: str
+    title: str
+    area: str
+    has_figure: bool
+
+
+def written_pages(root: Path) -> list[WrittenPage]:
+    """Every page in `content/`, in outline order within each area (pages the outline does
+    not list come after, by id)."""
+    order = {p.id: n for n, p in enumerate(load_outline(root))}
+    base = root / "content"
+    out = []
+    for f in base.rglob("*.md"):
+        if f.name == "README.md":
+            continue
+        pid = str(f.relative_to(base).with_suffix(""))
+        fm, body, _ = parse_frontmatter(f.read_text(encoding="utf-8"))
+        title = (fm or {}).get("title") or pid.rsplit("/", 1)[-1]
+        out.append(WrittenPage(id=pid, title=str(title), area=pid.split("/")[0],
+                               has_figure=bool(EMBEDDED_FIGURE_RE.search(strip_code(body)))))
+    return sorted(out, key=lambda p: (order.get(p.id, len(order)), p.id))
+
+
+def _string_list(f: Path, what: str) -> set[str]:
+    """A YAML list of strings; a missing or empty file is an empty set."""
     if not f.exists():
         return set()
     data = yaml.safe_load(f.read_text(encoding="utf-8"))
     if data is None:
         return set()
     if not isinstance(data, list) or not all(isinstance(a, str) for a in data):
-        raise ValueError(f"{f}: must be a list of area names (strings), got {data!r}")
+        raise ValueError(f"{f}: must be a list of {what} (strings), got {data!r}")
     return set(data)
+
+
+def no_figure_ids(root: Path) -> set[str]:
+    """Pages a maintainer decided need no figure."""
+    return _string_list(root / ".github" / "no-figure.yml", "page ids")
+
+
+def released_areas(root: Path) -> set[str]:
+    return _string_list(root / ".github" / "released-areas.yml", "area names")
 
 
 def marker(page_id: str) -> str:
@@ -87,6 +128,15 @@ def marker(page_id: str) -> str:
 
 def parse_marker(body: str) -> str | None:
     m = MARKER_RE.search(body or "")
+    return m.group(1) if m else None
+
+
+def figure_marker(page_id: str) -> str:
+    return f"<!-- naturae-figure id={page_id} -->"
+
+
+def parse_figure_marker(body: str) -> str | None:
+    m = FIGURE_MARKER_RE.search(body or "")
     return m.group(1) if m else None
 
 
@@ -170,10 +220,63 @@ def ready_pages(pages: list[OutlinePage], written: set[str], released: set[str],
     return out
 
 
+def render_figure_issue(page: WrittenPage) -> tuple[str, str]:
+    folder = page.id.rsplit("/", 1)[0]
+    lines = [
+        figure_marker(page.id),
+        "### Kind",
+        "Figure",
+        "",
+        "### Pages involved",
+        page.id,
+        "",
+        "### Instructions",
+        f"Add a figure to **{page.title}** (`content/{page.id}.md`): the page has none yet.",
+        "",
+        "Read the page and pick what a picture would make clearer: a setup, a geometry, the graph",
+        "of a result. One good figure is enough; add more only where each one earns its place.",
+        "",
+        f"Follow `figures/README.md`: the script goes in `figures/{folder}/<name>.py` and writes",
+        "`<name>.svg` next to itself (commit both), and the page embeds the SVG as a paragraph of",
+        "its own, with alt text that works as a caption. Change the page's text only where it",
+        "refers to the figure, and leave its front matter as it is.",
+        "",
+        "If no figure would really help this page, release the task and say why in a comment: a",
+        "maintainer can then add the page to `.github/no-figure.yml`.",
+        "",
+        "### Done when",
+        f"- `content/{page.id}.md` embeds at least one SVG from `figures/{folder}/`;",
+        "- every SVG is committed together with the script that generates it;",
+        "- `validate.py` passes.",
+        "",
+    ]
+    return f"[task] Figure: {page.title}", "\n".join(lines)
+
+
+def figure_ready(pages: list[WrittenPage], no_figure: set[str],
+                 issues: list[TaskIssue]) -> list[WrittenPage]:
+    """Written pages without a figure that have no figure task yet, taking areas in turn."""
+    blocked = set()
+    for i in issues:
+        pid = parse_figure_marker(i.body)
+        if pid and (i.open or not is_withdrawn(i)):
+            blocked.add(pid)
+    by_area: dict[str, list[WrittenPage]] = {}
+    for p in pages:
+        if not p.has_figure and p.id not in no_figure and p.id not in blocked:
+            by_area.setdefault(p.area, []).append(p)
+    queues = [by_area[a] for a in sorted(by_area)]
+    out = []
+    for rank in range(max(map(len, queues), default=0)):
+        out += [q[rank] for q in queues if rank < len(q)]
+    return out
+
+
 @dataclass(frozen=True)
 class Create:
     title: str
     body: str
+    label: str = OUTLINE_LABEL
 
 
 @dataclass(frozen=True)
@@ -223,6 +326,33 @@ def plan_sync(pages: list[OutlinePage], written: set[str],
     return actions
 
 
+def plan_figure_sync(pages: list[WrittenPage], no_figure: set[str],
+                     issues: list[TaskIssue]) -> list[Edit | Close]:
+    by_id = {p.id: p for p in pages}
+    actions: list[Edit | Close] = []
+    for i in issues:
+        if not i.open or CLAIMED in i.labels:
+            continue
+        pid = parse_figure_marker(i.body)
+        if pid is None:
+            continue
+        page = by_id.get(pid)
+        if page is None:
+            actions.append(Close(i.number, "not_planned", "This page is no longer on main.", True))
+        elif page.has_figure:
+            actions.append(Close(i.number, "completed", "This page now has a figure on main.",
+                                 False))
+        elif pid in no_figure:
+            actions.append(Close(i.number, "not_planned",
+                                 "A maintainer decided this page needs no figure "
+                                 "(`.github/no-figure.yml`).", True))
+        else:
+            title, body = render_figure_issue(page)
+            if i.title != title or not _same(i.body, body):
+                actions.append(Edit(i.number, title, body))
+    return actions
+
+
 def plan_release(ready: list[OutlinePage], issues: list[TaskIssue],
                  by_id: dict[str, OutlinePage], deps: dict[str, list[OutlinePage]],
                  max_available: int, max_open: int, max_create: int) -> list[Create]:
@@ -246,15 +376,29 @@ def _after_sync(issues: list[TaskIssue], sync: list[Edit | Close]) -> list[TaskI
 
 
 def plan_run(root: Path, issues: list[TaskIssue], max_available: int,
-             max_open: int) -> list[Create | Edit | Close]:
+             max_open: int, max_figures_available: int = 0) -> list[Create | Edit | Close]:
+    """Sync, then new page tasks, then new figure tasks. `max_available` and
+    `max_figures_available` cap the unclaimed open tasks of each kind; `max_open` caps the
+    open tasks of both kinds together, and page tasks are opened first."""
     pages = load_outline(root)
     written = written_ids(root)
-    sync = plan_sync(pages, written, issues)
+    wpages = written_pages(root)
+    no_figure = no_figure_ids(root)
+    sync = plan_sync(pages, written, issues) + plan_figure_sync(wpages, no_figure, issues)
     after = _after_sync(issues, sync)
+    page_issues = [i for i in after if parse_marker(i.body)]
+    figure_issues = [i for i in after if parse_figure_marker(i.body)]
+    open_figures = sum(1 for i in figure_issues if i.open)
     by_id = {p.id: p for p in pages}
-    ready = ready_pages(pages, written, released_areas(root), after)
-    creates = plan_release(ready, after, by_id, dependents(pages),
-                           max_available, max_open, MAX_CREATE)
+    ready = ready_pages(pages, written, released_areas(root), page_issues)
+    creates = plan_release(ready, page_issues, by_id, dependents(pages),
+                           max_available, max_open - open_figures, MAX_CREATE)
+    available_figures = sum(1 for i in figure_issues if i.open and CLAIMED not in i.labels)
+    open_all = sum(1 for i in page_issues if i.open) + open_figures + len(creates)
+    n = max(0, min(max_figures_available - available_figures, max_open - open_all,
+                   MAX_CREATE - len(creates)))
+    creates += [Create(*render_figure_issue(p), label=FIGURE_LABEL)
+                for p in figure_ready(wpages, no_figure, figure_issues)[:n]]
     out: list[Create | Edit | Close] = []
     writes = 0
     for a in sync + creates:
@@ -305,15 +449,25 @@ class GitHubIssues:
                 return m.group(1)
         return None
 
-    def outline_issues(self) -> list[TaskIssue]:
+    def outline_issues(self, labels: tuple[str, ...] = (OUTLINE_LABEL, FIGURE_LABEL)
+                       ) -> list[TaskIssue]:
+        """Every issue, open or closed, with any of `labels`."""
+        out = []
+        seen = set()
+        for label in labels:
+            out += self._issues_with(label, seen)
+        return out
+
+    def _issues_with(self, label: str, seen: set[int]) -> list[TaskIssue]:
         url: str | None = (f"{self.api}/repos/{self.repo}/issues"
-                           f"?labels={OUTLINE_LABEL}&state=all&per_page=100")
+                           f"?labels={label}&state=all&per_page=100")
         out = []
         while url:
             items, link = self._request("GET", url)
             for it in items:
-                if "pull_request" in it:
+                if "pull_request" in it or it["number"] in seen:
                     continue
+                seen.add(it["number"])
                 out.append(TaskIssue(
                     number=it["number"], title=it["title"], body=it.get("body") or "",
                     open=it["state"] == "open",
@@ -322,14 +476,14 @@ class GitHubIssues:
             url = self._next(link)
         return out
 
-    def create(self, title: str, body: str) -> int:
+    def create(self, title: str, body: str, label: str = OUTLINE_LABEL) -> int:
         data, _ = self._request("POST", f"{self.api}/repos/{self.repo}/issues", {
-            "title": title, "body": body, "labels": ["task", OUTLINE_LABEL]})
+            "title": title, "body": body, "labels": ["task", label]})
         names = {l.get("name") for l in data.get("labels") or []}
-        if OUTLINE_LABEL not in names:
+        if label not in names:
             raise GitHubError("POST", f"{self.api}/repos/{self.repo}/issues", 200,
                               f"issue #{data['number']} was created without the "
-                              f"'{OUTLINE_LABEL}' label; check the token's permissions")
+                              f"'{label}' label; check the token's permissions")
         return data["number"]
 
     def edit(self, number: int, title: str, body: str) -> None:
@@ -363,7 +517,7 @@ def apply(actions: list[Create | Edit | Close], client, dry_run: bool, pause: fl
         if n and pause:
             time.sleep(pause)
         if isinstance(a, Create):
-            client.create(a.title, a.body)
+            client.create(a.title, a.body, a.label)
         elif isinstance(a, Edit):
             client.edit(a.number, a.title, a.body)
         else:
@@ -384,7 +538,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"warning: released area '{name}' is not an area of the outline", file=sys.stderr)
         issues = client.outline_issues()
         actions = plan_run(args.root, issues, int(os.environ.get("MAX_AVAILABLE", "50")),
-                           int(os.environ.get("MAX_OPEN", "200")))
+                           int(os.environ.get("MAX_OPEN", "200")),
+                           int(os.environ.get("MAX_FIGURES_AVAILABLE", "0")))
         if not actions:
             print("nothing to do")
         apply(actions, client, dry, bodies={i.number: i.body for i in issues})

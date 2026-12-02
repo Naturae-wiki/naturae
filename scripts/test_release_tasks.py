@@ -449,3 +449,163 @@ def test_main_warns_about_released_area_not_in_outline(tmp_path, monkeypatch, ca
         stub.stop()
     err = capsys.readouterr().err
     assert "'typo'" in err and "'a'" not in err
+
+
+# --- figure tasks -------------------------------------------------------------------------
+
+FIG = "![A figure](../../../figures/a/s/one.svg)"
+
+
+def write_page(root, pid, title, body=""):
+    f = root / "content" / f"{pid}.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"---\nid: {pid}\ntitle: {title}\n---\n\n{body}\n", encoding="utf-8")
+
+
+def W(pid, area="a", fig=False, title=None):
+    return rt.WrittenPage(pid, title or pid, area, fig)
+
+
+def fig_issue(n, pid, open=True, reason=None, labels=("page-figure",), extra="", title="t"):
+    return rt.TaskIssue(n, title, rt.figure_marker(pid) + "\n" + extra, open, tuple(labels), reason)
+
+
+def test_written_pages_detect_figures_titles_and_outline_order(tmp_path):
+    write_outline(tmp_path, "a", "A", [{"id": "a/s", "title": "S", "pages": [
+        page("a/s/zeta", "Zeta"), page("a/s/alpha", "Alpha")]}])
+    write_page(tmp_path, "a/s/alpha", "Alpha", FIG)
+    write_page(tmp_path, "a/s/zeta", "Zeta", "Text only.")
+    # A figure shown only as an example inside code does not count.
+    write_page(tmp_path, "a/s/extra", "Extra", "```markdown\n" + FIG + "\n```")
+    (tmp_path / "content" / "README.md").write_text("# Content\n" + FIG, encoding="utf-8")
+    pages = rt.written_pages(tmp_path)
+    assert [(p.id, p.title, p.has_figure) for p in pages] == [
+        ("a/s/zeta", "Zeta", False), ("a/s/alpha", "Alpha", True), ("a/s/extra", "Extra", False)]
+    assert {p.area for p in pages} == {"a"}
+
+
+def test_no_figure_ids_reads_list_and_rejects_non_list(tmp_path):
+    assert rt.no_figure_ids(tmp_path) == set()
+    f = tmp_path / ".github" / "no-figure.yml"
+    f.parent.mkdir()
+    f.write_text("- a/s/one\n", encoding="utf-8")
+    assert rt.no_figure_ids(tmp_path) == {"a/s/one"}
+    f.write_text("a/s/one: true\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="page ids"):
+        rt.no_figure_ids(tmp_path)
+
+
+def test_figure_marker_round_trip_and_kinds_do_not_mix():
+    assert rt.parse_figure_marker(rt.figure_marker("a/s/x")) == "a/s/x"
+    assert rt.parse_figure_marker(rt.marker("a/s/x")) is None
+    assert rt.parse_marker(rt.figure_marker("a/s/x")) is None
+
+
+def test_figure_ready_filters_and_takes_areas_in_turn():
+    pages = [W("a/1"), W("a/2", fig=True), W("a/3"), W("a/4"), W("a/5"), W("a/6"),
+             W("b/1", "b"), W("b/2", "b")]
+    issues = [fig_issue(1, "a/3"),                                  # open: blocks
+              fig_issue(2, "a/4", open=False, reason="completed"),  # done: blocks
+              fig_issue(3, "a/5", open=False, reason="not_planned",
+                        extra=rt.WITHDRAWN)]                        # withdrawn: may return
+    ready = rt.figure_ready(pages, {"a/6"}, issues)
+    assert [p.id for p in ready] == ["a/1", "b/1", "a/5", "b/2"]
+
+
+def test_render_figure_issue():
+    title, body = rt.render_figure_issue(W("mechanics/kinematics/velocity", title="Velocity"))
+    assert title == "[task] Figure: Velocity"
+    assert body.startswith(rt.figure_marker("mechanics/kinematics/velocity"))
+    assert "### Kind\nFigure\n" in body
+    assert "### Pages involved\nmechanics/kinematics/velocity\n" in body
+    assert "`figures/mechanics/kinematics/<name>.py`" in body
+    assert "`.github/no-figure.yml`" in body
+
+
+def test_figure_sync_closes_edits_and_leaves_claims_alone():
+    pages = [W("a/done", fig=True), W("a/skip"), W("a/renamed", title="New title"), W("a/same")]
+    _, same_body = rt.render_figure_issue(pages[3])
+    title_same, _ = rt.render_figure_issue(pages[3])
+    issues = [
+        fig_issue(1, "a/gone"),
+        fig_issue(2, "a/done"),
+        fig_issue(3, "a/skip"),
+        fig_issue(4, "a/renamed"),
+        fig_issue(5, "a/gone", labels=("page-figure", "claimed")),
+        rt.TaskIssue(6, title_same, same_body, True, ("page-figure",), None),
+        open_issue(7, "a/gone"),  # a page task: not this sync's business
+    ]
+    acts = rt.plan_figure_sync(pages, {"a/skip"}, issues)
+    closes = {a.number: (a.reason, a.withdraw) for a in acts if isinstance(a, rt.Close)}
+    assert closes == {1: ("not_planned", True), 2: ("completed", False),
+                      3: ("not_planned", True)}
+    edits = [a for a in acts if isinstance(a, rt.Edit)]
+    assert [(e.number, e.title) for e in edits] == [(4, "[task] Figure: New title")]
+
+
+def _figure_setup(root, n_outline, n_written):
+    secs = [{"id": "a/s", "title": "S",
+             "pages": [page(f"a/s/p{i}", f"P{i}") for i in range(n_outline)]}]
+    write_outline(root, "a", "A", secs)
+    release(root, "a")
+    for i in range(n_written):
+        write_page(root, f"a/s/w{i}", f"W{i}")
+
+
+def test_plan_run_opens_figure_tasks_after_page_tasks_with_their_own_cap(tmp_path):
+    _figure_setup(tmp_path, 3, 5)
+    acts = rt.plan_run(tmp_path, [], 50, 200, 2)
+    assert [(a.label, a.title) for a in acts] == [
+        ("outline-page", "[task] Write: P0"), ("outline-page", "[task] Write: P1"),
+        ("outline-page", "[task] Write: P2"),
+        ("page-figure", "[task] Figure: W0"), ("page-figure", "[task] Figure: W1")]
+
+
+def test_plan_run_without_a_figure_cap_opens_no_figure_tasks(tmp_path):
+    _figure_setup(tmp_path, 1, 3)
+    assert all(a.label == "outline-page" for a in rt.plan_run(tmp_path, [], 50, 200))
+
+
+def created(acts):
+    return [a.title for a in acts if isinstance(a, rt.Create)]
+
+
+def test_plan_run_caps_count_each_kind_separately_and_open_together(tmp_path):
+    _figure_setup(tmp_path, 3, 5)
+    figures = [fig_issue(100 + i, f"a/s/w{i}") for i in range(2)]
+    pages = [open_issue(200, "a/s/p0")]
+    # Two unclaimed figure tasks fill a figure cap of 2; they do not use up page slots.
+    acts = rt.plan_run(tmp_path, figures + pages, 50, 200, 2)
+    assert created(acts) == ["[task] Write: P1", "[task] Write: P2"]
+    # The open cap counts both kinds: 3 open + 1 slot left goes to a page task.
+    acts = rt.plan_run(tmp_path, figures + pages, 50, 4, 5)
+    assert created(acts) == ["[task] Write: P1"]
+
+
+def test_plan_run_creates_at_most_50_of_both_kinds(tmp_path):
+    _figure_setup(tmp_path, 30, 40)
+    acts = rt.plan_run(tmp_path, [], 500, 500, 500)
+    assert len(acts) == 50
+    assert sum(a.label == "outline-page" for a in acts) == 30
+
+
+def test_client_reads_both_labels_once_each_issue():
+    stub = Stub({1: [_gh_issue(1), _gh_issue(2)]})
+    try:
+        issues = rt.GitHubIssues("o/r", "tok", stub.url).outline_issues()
+    finally:
+        stub.stop()
+    assert [i.number for i in issues] == [1, 2]
+    urls = [e[1] for e in stub.log]
+    assert any("labels=outline-page" in u for u in urls)
+    assert any("labels=page-figure" in u for u in urls)
+
+
+def test_client_create_figure_checks_its_label():
+    stub = Stub()
+    try:
+        with pytest.raises(rt.GitHubError, match="page-figure"):
+            rt.GitHubIssues("o/r", "tok", stub.url).create("T", "B", "page-figure")
+    finally:
+        stub.stop()
+    assert stub.writes()[0][3]["labels"] == ["task", "page-figure"]

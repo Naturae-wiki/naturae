@@ -1,0 +1,4 @@
+# Written pages that need no figure, by page id (for example `- algebra/group-theory/groups`).
+# Figure tasks are opened for every other page on main that embeds no SVG from figures/;
+# listing a page here closes its open figure task.
+[]
