@@ -20,11 +20,12 @@ permissions:
   issues: write
 jobs:
   release:
-    # On issue events, only a claim or the closing of an outline task changes what can be opened.
+    # On issue events, only a claim or the closing of an automatic task changes what can be opened.
     if: >-
       github.event_name != 'issues' ||
       (github.event.action == 'labeled' && github.event.label.name == 'claimed') ||
-      (github.event.action == 'closed' && contains(github.event.issue.labels.*.name, 'outline-page'))
+      (github.event.action == 'closed' && (contains(github.event.issue.labels.*.name, 'outline-page') ||
+        contains(github.event.issue.labels.*.name, 'page-figure')))
     # A burst of claims queues at most one run behind the current one; each run reads fresh
     # state. Set on the job, not the workflow, so skipped runs never displace a pending refill.
     concurrency:
@@ -45,5 +46,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           MAX_AVAILABLE: "50"
           MAX_OPEN: "200"
+          # Unclaimed figure tasks for written pages that have no figure; 0 turns them off.
+          MAX_FIGURES_AVAILABLE: "20"
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
         run: python scripts/release_tasks.py $([ "$DRY_RUN" = true ] && echo --dry-run)

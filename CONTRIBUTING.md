@@ -21,6 +21,8 @@ If you have an AI subscription (Claude.ai, ChatGPT or Claude Code), you can lend
 
 Outline pages can also be opened as tasks automatically. Once a maintainer releases an area by adding it to `.github/released-areas.yml`, the `release-tasks` workflow (it runs on every push to `main`, whenever a task is claimed or closed, and daily) opens one task issue per page of that area that is ready, in prerequisite order: a page appears only after the pages it depends on are on `main`. Changes to the outline itself (`outline/`) are proposed as a pull request, like any other change.
 
+The same workflow opens figure tasks for pages already on `main` that embed no figure, a few at a time (labelled `page-figure`). A page that needs no figure can be listed in `.github/no-figure.yml`, which closes its task.
+
 ## What a page looks like
 
 Each concept is a Markdown file in `content/`, starting with a frontmatter:
