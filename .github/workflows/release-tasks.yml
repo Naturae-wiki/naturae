@@ -2,6 +2,11 @@ name: release-tasks
 on:
   push:
     branches: [main]
+  # Refill as soon as a task is claimed or closed, so volunteers never wait for the nightly run.
+  # The site claims through its GitHub App, whose label changes trigger workflows; issues this
+  # workflow opens with GITHUB_TOKEN do not, so it cannot set itself off.
+  issues:
+    types: [labeled, closed]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -10,14 +15,21 @@ on:
         description: Print what would happen, change nothing
         type: boolean
         default: true
-concurrency:
-  group: release-tasks
-  cancel-in-progress: false
 permissions:
   contents: read
   issues: write
 jobs:
   release:
+    # On issue events, only a claim or the closing of an outline task changes what can be opened.
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'claimed') ||
+      (github.event.action == 'closed' && contains(github.event.issue.labels.*.name, 'outline-page'))
+    # A burst of claims queues at most one run behind the current one; each run reads fresh
+    # state. Set on the job, not the workflow, so skipped runs never displace a pending refill.
+    concurrency:
+      group: release-tasks
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
