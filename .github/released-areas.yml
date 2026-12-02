@@ -1,0 +1,33 @@
+# Areas whose outline pages may be opened as task issues. Released areas take turns in name order.
+# A maintainer adds an area's slug here (for example `- acoustics`) when it is ready.
+# All areas are released; a page still waits until its prerequisites are written.
+- acoustics
+- algebra
+- analysis
+- astrophysics
+- atomic-molecular-optical-physics
+- biophysics
+- computational-physics
+- condensed-matter-physics
+- continuum-mechanics
+- cosmology
+- differential-equations
+- electromagnetism
+- experimental-methods
+- fluid-dynamics
+- geometry
+- geophysics
+- history-and-philosophy-of-physics
+- mechanics
+- medical-physics
+- nuclear-physics
+- numerical-analysis
+- optics
+- particle-physics
+- plasma-physics
+- probability-and-statistics
+- quantum-field-theory
+- quantum-mechanics
+- relativity
+- statistical-mechanics
+- thermodynamics

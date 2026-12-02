@@ -46,3 +46,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           GH_TOKEN: ${{ github.token }}
         run: python scripts/validate.py
+
+      - run: python scripts/check_outline.py
+      - run: python scripts/coverage.py
+      - run: python -m pytest scripts -q

@@ -1,0 +1,37 @@
+name: release-tasks
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print what would happen, change nothing
+        type: boolean
+        default: true
+concurrency:
+  group: release-tasks
+  cancel-in-progress: false
+permissions:
+  contents: read
+  issues: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Release tasks
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MAX_AVAILABLE: "50"
+          MAX_OPEN: "200"
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: python scripts/release_tasks.py $([ "$DRY_RUN" = true ] && echo --dry-run)
