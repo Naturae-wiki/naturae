@@ -1,0 +1,198 @@
+area: immunology
+title: "Immunology"
+sections:
+  - id: immunology/innate-immunity
+    title: "Innate immunity"
+    pages:
+      - id: immunology/innate-immunity/innate-immune-system
+        title: "The innate immune system"
+        summary: "The fast, germline-encoded first line of defence that recognises broad classes of microbes and alerts the adaptive immune system."
+        prerequisites: [microbiology/host-pathogen-interactions/colonisation-infection-and-disease]
+      - id: immunology/innate-immunity/immune-cell-lineages
+        title: "Cells of the immune system"
+        summary: "The white blood cells of the myeloid and lymphoid lineages, their origin from bone marrow stem cells and their main roles."
+        prerequisites: [immunology/innate-immunity/innate-immune-system, anatomy/tissues/tissue-types]
+      - id: immunology/innate-immunity/barrier-defences
+        title: "Barrier defences"
+        summary: "The physical, chemical and microbial barriers of skin and mucosae, including antimicrobial peptides, that keep microbes out."
+        prerequisites: [immunology/innate-immunity/innate-immune-system, anatomy/tissues/tissue-types]
+      - id: immunology/innate-immunity/pattern-recognition-receptors
+        title: "Pattern recognition receptors"
+        summary: "Receptors such as Toll-like receptors that detect conserved microbial molecules and signs of tissue damage and trigger innate responses."
+        prerequisites: [immunology/innate-immunity/innate-immune-system, microbiology/bacteria/bacterial-cell-wall]
+      - id: immunology/innate-immunity/phagocytosis
+        title: "Phagocytosis"
+        summary: "How neutrophils and macrophages engulf microbes and kill them inside phagolysosomes with enzymes and reactive oxygen species."
+        prerequisites: [immunology/innate-immunity/immune-cell-lineages, immunology/innate-immunity/pattern-recognition-receptors]
+      - id: immunology/innate-immunity/natural-killer-cells
+        title: "Natural killer cells"
+        summary: "Innate lymphocytes that kill infected or abnormal cells by sensing a balance of activating and inhibitory signals."
+        prerequisites: [immunology/innate-immunity/immune-cell-lineages]
+      - id: immunology/innate-immunity/cytokines
+        title: "Cytokines"
+        summary: "Small signalling proteins, including interleukins, chemokines and tumour necrosis factor, that coordinate immune cells and trigger inflammation."
+        prerequisites: [immunology/innate-immunity/pattern-recognition-receptors]
+      - id: immunology/innate-immunity/interferons
+        title: "Interferons"
+        summary: "Cytokines released by virus-infected cells that put neighbouring cells into an antiviral state and activate other immune cells."
+        prerequisites: [immunology/innate-immunity/cytokines, microbiology/viruses/virus-structure-and-replication]
+      - id: immunology/innate-immunity/complement-system
+        title: "The complement system"
+        summary: "A cascade of plasma proteins that coats microbes for phagocytosis, recruits immune cells and punches holes in microbial membranes."
+        prerequisites: [immunology/innate-immunity/innate-immune-system]
+      - id: immunology/innate-immunity/complement-pathways
+        title: "Complement activation pathways"
+        summary: "The classical, lectin and alternative pathways that start the complement cascade, and the regulators that protect host cells."
+        prerequisites: [immunology/innate-immunity/complement-system, immunology/adaptive-immunity/antibodies]
+
+  - id: immunology/antigen-presentation
+    title: "Antigens and antigen presentation"
+    pages:
+      - id: immunology/antigen-presentation/lymphoid-organs
+        title: "Lymphoid organs"
+        summary: "Primary lymphoid organs, bone marrow and thymus, where lymphocytes develop, and secondary ones, such as lymph nodes and spleen, where responses start."
+        prerequisites: [immunology/innate-immunity/immune-cell-lineages]
+      - id: immunology/antigen-presentation/antigens-and-epitopes
+        title: "Antigens and epitopes"
+        summary: "What makes a molecule an antigen, the parts of it (epitopes) that receptors bind, and the difference between antigenicity and immunogenicity."
+        prerequisites: [immunology/innate-immunity/innate-immune-system]
+      - id: immunology/antigen-presentation/mhc-molecules
+        title: "MHC molecules"
+        summary: "Class I and class II major histocompatibility complex molecules, which display peptides to T cells, and their great genetic diversity."
+        prerequisites: [immunology/antigen-presentation/antigens-and-epitopes]
+      - id: immunology/antigen-presentation/antigen-processing-and-presentation
+        title: "Antigen processing and presentation"
+        summary: "How cells cut proteins into peptides and load them onto MHC molecules, and the central role of dendritic cells in starting T cell responses."
+        prerequisites: [immunology/antigen-presentation/mhc-molecules, immunology/antigen-presentation/lymphoid-organs]
+
+  - id: immunology/adaptive-immunity
+    title: "Adaptive immunity: T cells and B cells"
+    pages:
+      - id: immunology/adaptive-immunity/clonal-selection
+        title: "Clonal selection"
+        summary: "The principle that each lymphocyte carries one receptor specificity and that antigen selects and expands the matching clones."
+        prerequisites: [immunology/antigen-presentation/antigens-and-epitopes]
+      - id: immunology/adaptive-immunity/vdj-recombination
+        title: "V(D)J recombination"
+        summary: "The gene rearrangement in developing lymphocytes that assembles receptor genes from segments and creates a vast receptor repertoire."
+        prerequisites: [immunology/adaptive-immunity/clonal-selection]
+      - id: immunology/adaptive-immunity/t-cell-receptor
+        title: "T cell receptor and T cell activation"
+        summary: "The T cell receptor, which recognises peptide bound to MHC, and the co-stimulatory signals needed to activate a naive T cell."
+        prerequisites: [immunology/adaptive-immunity/vdj-recombination, immunology/antigen-presentation/antigen-processing-and-presentation]
+      - id: immunology/adaptive-immunity/helper-t-cell-subsets
+        title: "Helper T cells and their subsets"
+        summary: "CD4 T cells that direct immune responses through cytokines, and their main subsets such as Th1, Th2, Th17 and follicular helper cells."
+        prerequisites: [immunology/adaptive-immunity/t-cell-receptor, immunology/innate-immunity/cytokines]
+      - id: immunology/adaptive-immunity/cytotoxic-t-lymphocytes
+        title: "Cytotoxic T lymphocytes"
+        summary: "CD8 T cells that recognise peptide on MHC class I and kill infected or abnormal cells with perforin, granzymes and death receptors."
+        prerequisites: [immunology/adaptive-immunity/t-cell-receptor]
+      - id: immunology/adaptive-immunity/b-cell-activation
+        title: "B cell activation"
+        summary: "How B cells bind antigen through their receptor, receive T cell help or respond independently, and become antibody-secreting plasma cells."
+        prerequisites: [immunology/adaptive-immunity/vdj-recombination, immunology/adaptive-immunity/helper-t-cell-subsets]
+      - id: immunology/adaptive-immunity/antibodies
+        title: "Antibodies"
+        summary: "The structure of immunoglobulins, the five antibody classes and how antibodies neutralise, opsonise and activate complement."
+        prerequisites: [immunology/adaptive-immunity/b-cell-activation]
+      - id: immunology/adaptive-immunity/affinity-maturation-and-class-switching
+        title: "Affinity maturation and class switching"
+        summary: "Germinal centre processes in which somatic hypermutation and selection raise antibody affinity and B cells switch the antibody class they make."
+        prerequisites: [immunology/adaptive-immunity/antibodies]
+
+  - id: immunology/immunological-memory
+    title: "Immunological memory and vaccination"
+    pages:
+      - id: immunology/immunological-memory/immunological-memory
+        title: "Immunological memory"
+        summary: "Long-lived memory B and T cells and plasma cells that persist after an infection and allow a faster, stronger response to the same antigen."
+        prerequisites: [immunology/adaptive-immunity/affinity-maturation-and-class-switching, immunology/adaptive-immunity/cytotoxic-t-lymphocytes]
+      - id: immunology/immunological-memory/primary-and-secondary-immune-responses
+        title: "Primary and secondary immune responses"
+        summary: "How the antibody and T cell response to a first exposure differs in speed, size and antibody class from the response to a later exposure."
+        prerequisites: [immunology/immunological-memory/immunological-memory]
+      - id: immunology/immunological-memory/vaccination
+        title: "Vaccination"
+        summary: "The principle of inducing protective immunological memory by exposure to a harmless form or part of a pathogen."
+        prerequisites: [immunology/immunological-memory/primary-and-secondary-immune-responses]
+      - id: immunology/immunological-memory/vaccine-types
+        title: "Types of vaccines"
+        summary: "Live attenuated, inactivated, subunit, toxoid, conjugate, viral vector and mRNA vaccines, and the kind of immune response each tends to induce."
+        prerequisites: [immunology/immunological-memory/vaccination, microbiology/host-pathogen-interactions/bacterial-toxins]
+      - id: immunology/immunological-memory/passive-immunisation
+        title: "Passive immunity"
+        summary: "Protection given by antibodies made elsewhere, naturally from mother to child or by transfer of prepared antibodies, without forming memory."
+        prerequisites: [immunology/adaptive-immunity/antibodies]
+
+  - id: immunology/immune-tolerance
+    title: "Immune tolerance"
+    pages:
+      - id: immunology/immune-tolerance/central-tolerance
+        title: "Central tolerance"
+        summary: "The removal or redirection of self-reactive lymphocytes during their development in the thymus and bone marrow."
+        prerequisites: [immunology/adaptive-immunity/t-cell-receptor, immunology/antigen-presentation/lymphoid-organs]
+      - id: immunology/immune-tolerance/peripheral-tolerance
+        title: "Peripheral tolerance"
+        summary: "Mechanisms such as anergy, deletion and suppression that keep self-reactive lymphocytes that escaped central tolerance in check."
+        prerequisites: [immunology/immune-tolerance/central-tolerance]
+      - id: immunology/immune-tolerance/regulatory-t-cells
+        title: "Regulatory T cells"
+        summary: "A T cell population, marked by the transcription factor FOXP3, that suppresses immune responses and maintains self-tolerance."
+        prerequisites: [immunology/immune-tolerance/peripheral-tolerance]
+
+  - id: immunology/immune-disorders
+    title: "Hypersensitivity, autoimmunity and immunodeficiency"
+    pages:
+      - id: immunology/immune-disorders/hypersensitivity
+        title: "Hypersensitivity"
+        summary: "Immune responses that damage the host, and their classification into four types by the mechanism of injury."
+        prerequisites: [immunology/adaptive-immunity/antibodies, immunology/adaptive-immunity/helper-t-cell-subsets]
+      - id: immunology/immune-disorders/type-i-hypersensitivity
+        title: "Type I hypersensitivity and allergy"
+        summary: "Immediate reactions in which allergen binds IgE on mast cells and triggers release of histamine and other mediators."
+        prerequisites: [immunology/immune-disorders/hypersensitivity]
+      - id: immunology/immune-disorders/immune-complex-hypersensitivity
+        title: "Antibody-mediated and immune complex hypersensitivity"
+        summary: "Type II reactions, where antibodies bind antigens on cells or tissues, and type III reactions, where deposited antigen-antibody complexes cause damage."
+        prerequisites: [immunology/immune-disorders/hypersensitivity, immunology/innate-immunity/complement-pathways]
+      - id: immunology/immune-disorders/delayed-type-hypersensitivity
+        title: "Delayed-type hypersensitivity"
+        summary: "Type IV reactions mediated by T cells and macrophages that develop over one to three days after exposure to antigen."
+        prerequisites: [immunology/immune-disorders/hypersensitivity]
+      - id: immunology/immune-disorders/autoimmunity
+        title: "Autoimmunity"
+        summary: "Immune responses against self antigens that arise when tolerance fails, and the genetic and environmental factors involved."
+        prerequisites: [immunology/immune-tolerance/regulatory-t-cells, immunology/immune-disorders/hypersensitivity]
+      - id: immunology/immune-disorders/primary-immunodeficiencies
+        title: "Primary immunodeficiencies"
+        summary: "Inherited defects in immune cells or molecules, grouped by the arm of immunity affected, and the patterns of infection they lead to."
+        prerequisites: [immunology/adaptive-immunity/antibodies, immunology/adaptive-immunity/cytotoxic-t-lymphocytes]
+      - id: immunology/immune-disorders/secondary-immunodeficiency
+        title: "Secondary immunodeficiency"
+        summary: "Immune weakness acquired from causes such as infection, malnutrition or medical treatment, with HIV depletion of CD4 T cells as a key example."
+        prerequisites: [immunology/adaptive-immunity/helper-t-cell-subsets, microbiology/viruses/retroviruses]
+
+  - id: immunology/transplant-immunology
+    title: "Transplant immunology"
+    pages:
+      - id: immunology/transplant-immunology/abo-blood-group-antigens
+        title: "ABO and Rh blood group antigens"
+        summary: "Red cell surface antigens and the natural antibodies against them that make blood compatibility necessary in transfusion."
+        prerequisites: [immunology/adaptive-immunity/antibodies]
+      - id: immunology/transplant-immunology/allorecognition
+        title: "Allorecognition"
+        summary: "How T cells recognise foreign MHC molecules from another individual of the same species, directly or after antigen processing."
+        prerequisites: [immunology/antigen-presentation/mhc-molecules, immunology/adaptive-immunity/t-cell-receptor]
+      - id: immunology/transplant-immunology/histocompatibility-matching
+        title: "Histocompatibility matching"
+        summary: "HLA typing and crossmatching, which compare donor and recipient to estimate the risk of an immune response against a graft."
+        prerequisites: [immunology/transplant-immunology/allorecognition]
+      - id: immunology/transplant-immunology/graft-rejection
+        title: "Graft rejection"
+        summary: "Hyperacute, acute and chronic rejection of transplanted tissue and the immune mechanisms behind each."
+        prerequisites: [immunology/transplant-immunology/allorecognition]
+      - id: immunology/transplant-immunology/graft-versus-host-disease
+        title: "Graft-versus-host disease"
+        summary: "The reaction of immune cells in a graft, typically a haematopoietic stem cell transplant, against the tissues of the recipient."
+        prerequisites: [immunology/transplant-immunology/allorecognition]

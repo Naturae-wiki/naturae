@@ -1,0 +1,249 @@
+area: neuroscience
+title: "Neuroscience"
+sections:
+- id: neuroscience/neurons-and-synapses
+  title: "Neurons and synapses"
+  pages:
+  - id: neuroscience/neurons-and-synapses/neuron-structure
+    title: "Neuron structure"
+    summary: "The parts of a nerve cell (dendrites, cell body, axon and terminals) and the main neuron types classified by shape and function."
+    prerequisites:
+    - anatomy/tissues/tissue-types
+  - id: neuroscience/neurons-and-synapses/glial-cells
+    title: "Glial cells"
+    summary: "Astrocytes, oligodendrocytes, Schwann cells and microglia, the non-neuronal cells that support, insulate and protect neurons."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/neuron-structure
+  - id: neuroscience/neurons-and-synapses/action-potential
+    title: "Action potential"
+    summary: "The all-or-none electrical impulse of excitable cells, produced by voltage-gated sodium and potassium channels, with threshold and refractory periods."
+    prerequisites:
+    - physiology/cell-physiology/resting-membrane-potential
+    - biophysics/biophysics/ion-channels
+  - id: neuroscience/neurons-and-synapses/axonal-conduction-and-myelination
+    title: "Axonal conduction and myelination"
+    summary: "How action potentials propagate along axons, and how myelin and nodes of Ranvier make conduction faster through saltatory conduction."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/action-potential
+    - neuroscience/neurons-and-synapses/glial-cells
+  - id: neuroscience/neurons-and-synapses/synaptic-transmission
+    title: "Synaptic transmission"
+    summary: "Communication at chemical synapses: calcium-triggered vesicle release, neurotransmitter binding to postsynaptic receptors and signal termination."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/action-potential
+  - id: neuroscience/neurons-and-synapses/neurotransmitters-and-receptors
+    title: "Neurotransmitters and their receptors"
+    summary: "The main neurotransmitter families, such as glutamate, GABA, acetylcholine and monoamines, and their ionotropic and metabotropic receptors."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/synaptic-transmission
+  - id: neuroscience/neurons-and-synapses/synaptic-integration
+    title: "Synaptic integration"
+    summary: "How excitatory and inhibitory postsynaptic potentials sum in space and time to decide whether a neuron fires."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/synaptic-transmission
+- id: neuroscience/nervous-system-organisation
+  title: "Organisation of the nervous system"
+  pages:
+  - id: neuroscience/nervous-system-organisation/divisions-of-the-nervous-system
+    title: "Divisions of the nervous system"
+    summary: "The central and peripheral nervous systems, their main parts from spinal cord to forebrain, and the afferent and efferent pathways linking them."
+    prerequisites:
+    - anatomy/body-organization/levels-of-organization
+    - neuroscience/neurons-and-synapses/neuron-structure
+  - id: neuroscience/nervous-system-organisation/cerebral-cortex
+    title: "Cerebral cortex"
+    summary: "The layered outer sheet of the cerebrum, its lobes and its primary, association and motor areas."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/divisions-of-the-nervous-system
+  - id: neuroscience/nervous-system-organisation/hypothalamus
+    title: "Hypothalamus"
+    summary: "The small forebrain region that links the nervous and endocrine systems and regulates temperature, hunger, thirst and other homeostatic drives."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/divisions-of-the-nervous-system
+    - physiology/endocrine-physiology/hormone-signalling
+    - physiology/homeostasis/homeostasis-and-feedback
+  - id: neuroscience/nervous-system-organisation/limbic-system
+    title: "Limbic system and emotion"
+    summary: "The amygdala, hippocampus, cingulate cortex and connected structures, and their role in emotion and motivation."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+  - id: neuroscience/nervous-system-organisation/autonomic-nervous-system
+    title: "Autonomic nervous system"
+    summary: "The sympathetic and parasympathetic divisions that control internal organs, their two-neuron pathways and their transmitters."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/divisions-of-the-nervous-system
+    - neuroscience/neurons-and-synapses/neurotransmitters-and-receptors
+  - id: neuroscience/nervous-system-organisation/blood-brain-barrier
+    title: "Blood-brain barrier"
+    summary: "The tight endothelial barrier, supported by astrocytes, that controls which substances pass from the blood into brain tissue."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/glial-cells
+    - physiology/cell-physiology/membrane-transport
+- id: neuroscience/circuits-and-plasticity
+  title: "Circuits and plasticity"
+  pages:
+  - id: neuroscience/circuits-and-plasticity/neural-circuits
+    title: "Neural circuits"
+    summary: "Recurring wiring patterns such as convergence, divergence, feedforward and feedback inhibition, and lateral inhibition."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/synaptic-integration
+  - id: neuroscience/circuits-and-plasticity/neural-coding
+    title: "Neural coding"
+    summary: "How information is carried by spike trains, through firing rate, spike timing and the activity of populations of neurons."
+    prerequisites:
+    - neuroscience/circuits-and-plasticity/neural-circuits
+  - id: neuroscience/circuits-and-plasticity/synaptic-plasticity
+    title: "Synaptic plasticity"
+    summary: "Activity-dependent changes in synaptic strength, such as NMDA receptor-dependent long-term potentiation and depression, and the Hebbian principle."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/neurotransmitters-and-receptors
+  - id: neuroscience/circuits-and-plasticity/neuromodulation
+    title: "Neuromodulation"
+    summary: "Diffuse systems using dopamine, serotonin, noradrenaline and acetylcholine that change the state and gain of whole circuits."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/neurotransmitters-and-receptors
+    - neuroscience/circuits-and-plasticity/neural-circuits
+- id: neuroscience/sensory-systems
+  title: "Sensory systems"
+  pages:
+  - id: neuroscience/sensory-systems/sensory-transduction
+    title: "Sensory transduction"
+    summary: "How receptor cells convert stimuli into receptor potentials and spikes, with receptive fields, adaptation and labelled lines."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/action-potential
+  - id: neuroscience/sensory-systems/retina-and-phototransduction
+    title: "Retina and phototransduction"
+    summary: "How rods and cones convert light into electrical signals and how retinal circuits shape them before they reach the brain."
+    prerequisites:
+    - neuroscience/sensory-systems/sensory-transduction
+  - id: neuroscience/sensory-systems/central-visual-pathways
+    title: "Central visual pathways"
+    summary: "The route from retina through the lateral geniculate nucleus to the visual cortex, and the processing of form, colour and motion."
+    prerequisites:
+    - neuroscience/sensory-systems/retina-and-phototransduction
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+  - id: neuroscience/sensory-systems/cochlea-and-auditory-transduction
+    title: "Cochlea and auditory transduction"
+    summary: "How the cochlea separates sound by frequency and how hair cells turn vibration into nerve signals sent to the auditory pathway."
+    prerequisites:
+    - neuroscience/sensory-systems/sensory-transduction
+  - id: neuroscience/sensory-systems/somatosensation
+    title: "Somatosensation"
+    summary: "Touch, vibration and proprioception: skin and muscle mechanoreceptors and the dorsal column pathway to the somatosensory cortex."
+    prerequisites:
+    - neuroscience/sensory-systems/sensory-transduction
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+  - id: neuroscience/sensory-systems/nociception-and-pain
+    title: "Nociception and pain"
+    summary: "How nociceptors signal tissue damage, the spinothalamic pathway, sensitisation and the descending modulation of pain."
+    prerequisites:
+    - neuroscience/sensory-systems/somatosensation
+  - id: neuroscience/sensory-systems/chemical-senses
+    title: "Taste and smell"
+    summary: "The chemical senses: taste receptor cells for the basic tastes and olfactory receptor neurons with their many odorant receptors."
+    prerequisites:
+    - neuroscience/sensory-systems/sensory-transduction
+- id: neuroscience/motor-systems
+  title: "Motor systems"
+  pages:
+  - id: neuroscience/motor-systems/neuromuscular-junction
+    title: "Neuromuscular junction"
+    summary: "The cholinergic synapse between a motor neuron and a skeletal muscle fibre, and how it triggers muscle contraction."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/synaptic-transmission
+  - id: neuroscience/motor-systems/motor-units
+    title: "Motor units"
+    summary: "A motor neuron and the muscle fibres it controls, and how recruitment and firing rate grade muscle force."
+    prerequisites:
+    - neuroscience/motor-systems/neuromuscular-junction
+  - id: neuroscience/motor-systems/spinal-reflexes
+    title: "Spinal reflexes"
+    summary: "Automatic responses organised in the spinal cord, such as the stretch reflex driven by muscle spindles and the withdrawal reflex."
+    prerequisites:
+    - neuroscience/motor-systems/motor-units
+    - neuroscience/circuits-and-plasticity/neural-circuits
+  - id: neuroscience/motor-systems/motor-cortex-and-descending-pathways
+    title: "Motor cortex and descending pathways"
+    summary: "How the motor cortex plans and commands voluntary movement through the corticospinal tract and other descending pathways."
+    prerequisites:
+    - neuroscience/motor-systems/spinal-reflexes
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+  - id: neuroscience/motor-systems/basal-ganglia
+    title: "Basal ganglia"
+    summary: "Subcortical nuclei in loops with the cortex and thalamus that select and initiate actions, with direct and indirect pathways shaped by dopamine."
+    prerequisites:
+    - neuroscience/motor-systems/motor-cortex-and-descending-pathways
+    - neuroscience/circuits-and-plasticity/neuromodulation
+  - id: neuroscience/motor-systems/cerebellum
+    title: "Cerebellum"
+    summary: "The structure that coordinates movement and balance by comparing intended with actual motion and learning from the errors."
+    prerequisites:
+    - neuroscience/motor-systems/motor-cortex-and-descending-pathways
+- id: neuroscience/higher-functions
+  title: "Sleep, learning and memory"
+  pages:
+  - id: neuroscience/higher-functions/circadian-rhythms
+    title: "Circadian rhythms"
+    summary: "The roughly 24-hour biological clock in the suprachiasmatic nucleus, its molecular feedback loop and its resetting by light."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/hypothalamus
+  - id: neuroscience/higher-functions/sleep-stages
+    title: "Sleep stages and their regulation"
+    summary: "Non-REM and REM sleep, their brain activity patterns, and how circadian and homeostatic processes control the sleep-wake cycle."
+    prerequisites:
+    - neuroscience/higher-functions/circadian-rhythms
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+  - id: neuroscience/higher-functions/associative-learning
+    title: "Associative learning"
+    summary: "Classical and operant conditioning, and how dopamine signals a reward prediction error that drives learning."
+    prerequisites:
+    - neuroscience/circuits-and-plasticity/synaptic-plasticity
+    - neuroscience/circuits-and-plasticity/neuromodulation
+  - id: neuroscience/higher-functions/memory-systems
+    title: "Memory systems"
+    summary: "Working, declarative and procedural memory, the role of the hippocampus, and the consolidation of memories over time."
+    prerequisites:
+    - neuroscience/circuits-and-plasticity/synaptic-plasticity
+    - neuroscience/nervous-system-organisation/limbic-system
+  - id: neuroscience/higher-functions/language-and-lateralisation
+    title: "Language and hemispheric lateralisation"
+    summary: "The cortical networks for language, including Broca's and Wernicke's areas, and functional differences between the two hemispheres."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+- id: neuroscience/neurological-disorders
+  title: "Mechanisms of neurological disorders"
+  pages:
+  - id: neuroscience/neurological-disorders/neurodegeneration
+    title: "Neurodegeneration"
+    summary: "The progressive loss of neurons, driven by misfolded protein aggregates, excitotoxicity, mitochondrial failure and inflammation."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/neuron-structure
+    - pathology/cell-injury/cell-injury-and-death
+  - id: neuroscience/neurological-disorders/alzheimers-disease
+    title: "Alzheimer's disease"
+    summary: "The mechanism of the most common dementia: amyloid plaques, tau tangles and the loss of synapses in memory circuits."
+    prerequisites:
+    - neuroscience/neurological-disorders/neurodegeneration
+    - neuroscience/higher-functions/memory-systems
+  - id: neuroscience/neurological-disorders/parkinsons-disease
+    title: "Parkinson's disease"
+    summary: "The loss of dopamine neurons in the substantia nigra and how it disturbs basal ganglia circuits to produce slowness, rigidity and tremor."
+    prerequisites:
+    - neuroscience/neurological-disorders/neurodegeneration
+    - neuroscience/motor-systems/basal-ganglia
+  - id: neuroscience/neurological-disorders/epilepsy
+    title: "Epilepsy"
+    summary: "Seizures as abnormal, synchronised neuronal firing caused by an imbalance between excitation and inhibition in brain circuits."
+    prerequisites:
+    - neuroscience/circuits-and-plasticity/neural-circuits
+  - id: neuroscience/neurological-disorders/stroke-and-cerebral-ischaemia
+    title: "Stroke and cerebral ischaemia"
+    summary: "How blocked or burst brain vessels starve neurons of oxygen, the ischaemic core and penumbra, and how deficits match the territory affected."
+    prerequisites:
+    - neuroscience/nervous-system-organisation/cerebral-cortex
+    - pathology/cell-injury/cell-injury-and-death
+  - id: neuroscience/neurological-disorders/multiple-sclerosis
+    title: "Multiple sclerosis"
+    summary: "An immune-mediated disease that strips myelin from central nervous system axons, slowing or blocking conduction."
+    prerequisites:
+    - neuroscience/neurons-and-synapses/axonal-conduction-and-myelination

@@ -1,0 +1,194 @@
+area: pharmacology
+title: "Pharmacology"
+sections:
+  - id: pharmacology/pharmacokinetics
+    title: "Pharmacokinetics"
+    pages:
+      - id: pharmacology/pharmacokinetics/drug-absorption-and-distribution
+        title: "Drug absorption and distribution"
+        summary: "How a drug crosses membranes from its site of administration into the blood and then into tissues, governed by lipid solubility, ionisation, blood flow and barriers such as the blood-brain barrier."
+        prerequisites: [physiology/cell-physiology/membrane-transport]
+      - id: pharmacology/pharmacokinetics/bioavailability-and-first-pass-effect
+        title: "Bioavailability and the first-pass effect"
+        summary: "The fraction of an administered drug that reaches the systemic circulation unchanged, and how routes of administration and metabolism in the gut wall and liver before it gets there reduce it."
+        prerequisites: [pharmacology/pharmacokinetics/drug-absorption-and-distribution]
+      - id: pharmacology/pharmacokinetics/volume-of-distribution
+        title: "Volume of distribution and protein binding"
+        summary: "The apparent volume relating the amount of drug in the body to its plasma concentration, and how binding to plasma proteins and tissues makes it smaller or larger than body water."
+        prerequisites: [pharmacology/pharmacokinetics/drug-absorption-and-distribution]
+      - id: pharmacology/pharmacokinetics/hepatic-drug-metabolism
+        title: "Drug metabolism"
+        summary: "How the liver transforms drugs by phase I reactions, largely through cytochrome P450 enzymes, and phase II conjugation, usually into more water-soluble inactive products but sometimes into active or toxic ones."
+        prerequisites: [pharmacology/pharmacokinetics/drug-absorption-and-distribution]
+      - id: pharmacology/pharmacokinetics/renal-drug-excretion
+        title: "Renal drug excretion"
+        summary: "How the kidney removes drugs and their metabolites by glomerular filtration, active tubular secretion and pH-dependent passive reabsorption."
+        prerequisites: [pharmacology/pharmacokinetics/drug-absorption-and-distribution]
+      - id: pharmacology/pharmacokinetics/drug-clearance
+        title: "Drug clearance"
+        summary: "The volume of plasma cleared of drug per unit time, the sum of hepatic, renal and other routes, which determines the rate of elimination at a given plasma concentration."
+        prerequisites: [pharmacology/pharmacokinetics/hepatic-drug-metabolism, pharmacology/pharmacokinetics/renal-drug-excretion]
+      - id: pharmacology/pharmacokinetics/elimination-half-life
+        title: "Elimination half-life"
+        summary: "The time for plasma concentration to halve under first-order kinetics, set by volume of distribution and clearance, and why saturable elimination follows zero-order kinetics instead."
+        prerequisites: [pharmacology/pharmacokinetics/drug-clearance, pharmacology/pharmacokinetics/volume-of-distribution]
+      - id: pharmacology/pharmacokinetics/steady-state-drug-concentration
+        title: "Steady-state drug concentration"
+        summary: "How repeated or continuous administration makes drug levels accumulate until the rate in equals the rate out, a plateau approached after several half-lives, and the idea behind a loading dose."
+        prerequisites: [pharmacology/pharmacokinetics/elimination-half-life]
+
+  - id: pharmacology/pharmacodynamics
+    title: "Pharmacodynamics"
+    pages:
+      - id: pharmacology/pharmacodynamics/drug-receptor-interactions
+        title: "Drug-receptor interactions"
+        summary: "How drugs act by binding reversibly to target proteins, with affinity describing how tightly they bind and the law of mass action linking concentration to receptor occupancy."
+        prerequisites: [physiology/endocrine-physiology/hormone-signalling]
+      - id: pharmacology/pharmacodynamics/drug-target-families
+        title: "Families of drug targets"
+        summary: "The main kinds of protein drugs act on: ligand-gated ion channels, G-protein-coupled receptors, enzyme-linked receptors and nuclear receptors, as well as enzymes, transporters and voltage-gated channels."
+        prerequisites: [pharmacology/pharmacodynamics/drug-receptor-interactions]
+      - id: pharmacology/pharmacodynamics/agonists-and-antagonists
+        title: "Agonists and antagonists"
+        summary: "How full, partial and inverse agonists activate receptors to different degrees, and how competitive, non-competitive and irreversible antagonists block them."
+        prerequisites: [pharmacology/pharmacodynamics/drug-receptor-interactions]
+      - id: pharmacology/pharmacodynamics/dose-response-relationship
+        title: "Dose-response curves, potency and efficacy"
+        summary: "How the graded response to a drug rises sigmoidally with log concentration, with the EC50 measuring potency and the maximal effect measuring efficacy, and how antagonists shift the curve."
+        prerequisites: [pharmacology/pharmacodynamics/agonists-and-antagonists]
+      - id: pharmacology/pharmacodynamics/therapeutic-index
+        title: "Therapeutic index and therapeutic window"
+        summary: "The ratio between the doses that cause toxicity and those that give the desired effect in a population, and the range of concentrations between ineffective and toxic levels."
+        prerequisites: [pharmacology/pharmacodynamics/dose-response-relationship]
+      - id: pharmacology/pharmacodynamics/tolerance-and-receptor-desensitisation
+        title: "Tolerance and receptor desensitisation"
+        summary: "How repeated exposure to a drug weakens its effect, through receptor desensitisation and down-regulation, faster metabolism or physiological adaptation, and how this differs from dependence."
+        prerequisites: [pharmacology/pharmacodynamics/agonists-and-antagonists]
+
+  - id: pharmacology/autonomic-and-cardiovascular-drugs
+    title: "Autonomic and cardiovascular drugs"
+    pages:
+      - id: pharmacology/autonomic-and-cardiovascular-drugs/cholinergic-drugs
+        title: "Cholinergic and anticholinergic drugs"
+        summary: "Drugs that mimic, enhance or block acetylcholine at muscarinic and nicotinic receptors, including muscarinic agonists and antagonists, cholinesterase inhibitors and neuromuscular blockers."
+        prerequisites: [pharmacology/pharmacodynamics/agonists-and-antagonists, neuroscience/neurons-and-synapses/synaptic-transmission]
+      - id: pharmacology/autonomic-and-cardiovascular-drugs/adrenergic-drugs
+        title: "Adrenergic agonists and blockers"
+        summary: "Drugs acting on the alpha and beta adrenoceptors that respond to noradrenaline and adrenaline, including selective agonists, alpha blockers and beta blockers, and how receptor subtype decides their effects."
+        prerequisites: [pharmacology/pharmacodynamics/agonists-and-antagonists, neuroscience/neurons-and-synapses/synaptic-transmission]
+      - id: pharmacology/autonomic-and-cardiovascular-drugs/renin-angiotensin-system-inhibitors
+        title: "Renin-angiotensin system inhibitors"
+        summary: "How ACE inhibitors, angiotensin receptor blockers and aldosterone antagonists interrupt the renin-angiotensin-aldosterone cascade to relax vessels, reduce salt retention and limit cardiac remodelling."
+        prerequisites: [pathology/systemic-disease-mechanisms/heart-failure-pathophysiology, pharmacology/pharmacodynamics/drug-receptor-interactions]
+      - id: pharmacology/autonomic-and-cardiovascular-drugs/diuretic-drug-classes
+        title: "Diuretics"
+        summary: "How loop, thiazide, potassium-sparing and osmotic diuretics block sodium reabsorption in different segments of the nephron to increase salt and water excretion."
+        prerequisites: [pathology/haemodynamic-disorders/oedema, pharmacology/pharmacodynamics/drug-target-families]
+      - id: pharmacology/autonomic-and-cardiovascular-drugs/antithrombotic-drugs
+        title: "Antiplatelet, anticoagulant and fibrinolytic drugs"
+        summary: "How drugs prevent or dissolve clots by inhibiting platelet activation, blocking coagulation factors or their synthesis, or activating plasmin to break down fibrin."
+        prerequisites: [pathology/haemodynamic-disorders/thrombosis, pharmacology/pharmacodynamics/drug-receptor-interactions]
+      - id: pharmacology/autonomic-and-cardiovascular-drugs/lipid-lowering-drugs
+        title: "Lipid-lowering drugs"
+        summary: "How statins inhibit HMG-CoA reductase to cut cholesterol synthesis and increase LDL uptake by the liver, and how other classes block cholesterol absorption or the PCSK9 protein."
+        prerequisites: [pathology/systemic-disease-mechanisms/atherosclerosis, pharmacology/pharmacodynamics/drug-receptor-interactions]
+
+  - id: pharmacology/central-nervous-system-drugs
+    title: "Central nervous system drugs"
+    pages:
+      - id: pharmacology/central-nervous-system-drugs/sedative-hypnotic-drugs
+        title: "Sedative-hypnotics and anxiolytics"
+        summary: "How benzodiazepines, barbiturates and related drugs enhance chloride currents through GABA-A receptors to reduce anxiety and induce sleep, and why they cause tolerance and dependence."
+        prerequisites: [neuroscience/neurons-and-synapses/synaptic-transmission, pharmacology/pharmacodynamics/tolerance-and-receptor-desensitisation]
+      - id: pharmacology/central-nervous-system-drugs/antidepressant-drug-classes
+        title: "Antidepressant drug classes"
+        summary: "How SSRIs, SNRIs, tricyclics and monoamine oxidase inhibitors raise synaptic serotonin and noradrenaline, and why their clinical effect develops more slowly than their action at the synapse."
+        prerequisites: [neuroscience/neurons-and-synapses/synaptic-transmission, pharmacology/pharmacodynamics/drug-target-families]
+      - id: pharmacology/central-nervous-system-drugs/antipsychotic-drug-classes
+        title: "Antipsychotic drugs"
+        summary: "How first- and second-generation antipsychotics block dopamine D2 and serotonin receptors, and how blockade in different brain pathways explains both their benefits and their motor and metabolic effects."
+        prerequisites: [neuroscience/neurons-and-synapses/synaptic-transmission, pharmacology/pharmacodynamics/agonists-and-antagonists]
+      - id: pharmacology/central-nervous-system-drugs/antiseizure-drug-mechanisms
+        title: "Antiseizure drug mechanisms"
+        summary: "How drugs suppress seizures by blocking voltage-gated sodium or calcium channels, enhancing GABA-mediated inhibition or reducing glutamate-mediated excitation."
+        prerequisites: [neuroscience/neurons-and-synapses/synaptic-transmission, physiology/cell-physiology/resting-membrane-potential]
+      - id: pharmacology/central-nervous-system-drugs/opioid-analgesics
+        title: "Opioid analgesics"
+        summary: "How opioid drugs act on mu, delta and kappa receptors to inhibit pain transmission, and how the same receptors produce respiratory depression, tolerance and dependence."
+        prerequisites: [pharmacology/pharmacodynamics/agonists-and-antagonists, pharmacology/pharmacodynamics/tolerance-and-receptor-desensitisation]
+
+  - id: pharmacology/antimicrobial-and-anticancer-drugs
+    title: "Antimicrobial and anticancer drugs"
+    pages:
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/selective-toxicity-of-antimicrobials
+        title: "Selective toxicity and antimicrobial spectrum"
+        summary: "The principle that antimicrobial drugs exploit differences between microbe and host, and the ideas of bactericidal versus bacteriostatic action and narrow versus broad spectrum."
+        prerequisites: [microbiology/bacteria/bacterial-cell-structure]
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/cell-wall-synthesis-inhibitors
+        title: "Cell wall synthesis inhibitors"
+        summary: "How beta-lactams and glycopeptides block the assembly or cross-linking of peptidoglycan so that bacteria lyse, and why human cells, which lack a cell wall, are spared."
+        prerequisites: [pharmacology/antimicrobial-and-anticancer-drugs/selective-toxicity-of-antimicrobials]
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/bacterial-protein-synthesis-inhibitors
+        title: "Bacterial protein synthesis inhibitors"
+        summary: "How aminoglycosides, tetracyclines, macrolides and related classes bind the bacterial 70S ribosome to block translation, and why host ribosomes are largely spared."
+        prerequisites: [pharmacology/antimicrobial-and-anticancer-drugs/selective-toxicity-of-antimicrobials]
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/nucleic-acid-and-folate-synthesis-inhibitors
+        title: "Inhibitors of bacterial DNA and folate synthesis"
+        summary: "How fluoroquinolones inhibit bacterial DNA gyrase and topoisomerase IV, and how sulfonamides and trimethoprim block successive steps of bacterial folate synthesis."
+        prerequisites: [pharmacology/antimicrobial-and-anticancer-drugs/selective-toxicity-of-antimicrobials]
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/antiviral-drug-mechanisms
+        title: "Antiviral drug mechanisms"
+        summary: "How antiviral drugs target steps of the viral life cycle, such as entry, genome replication by viral polymerases, protein processing by viral proteases and release of new virions."
+        prerequisites: [microbiology/viruses/virus-structure-and-replication, pharmacology/antimicrobial-and-anticancer-drugs/selective-toxicity-of-antimicrobials]
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/selection-of-antimicrobial-resistance
+        title: "Selection of antimicrobial resistance by drug use"
+        summary: "How exposure to antimicrobial drugs selects resistant mutants and gene carriers, the mutant selection window between inhibitory concentrations, and why combination therapy slows the emergence of resistance."
+        prerequisites: [pharmacology/antimicrobial-and-anticancer-drugs/selective-toxicity-of-antimicrobials, microbiology/bacterial-genetics/antimicrobial-resistance-mechanisms]
+      - id: pharmacology/antimicrobial-and-anticancer-drugs/anticancer-drug-classes
+        title: "Cytotoxic and targeted anticancer drugs"
+        summary: "How cytotoxic drugs damage DNA or block division in rapidly dividing cells, and how targeted drugs and immunotherapies act on specific oncogenic proteins or immune checkpoints."
+        prerequisites: [pathology/neoplasia/oncogenes-and-tumour-suppressor-genes, pharmacology/pharmacodynamics/drug-target-families]
+
+  - id: pharmacology/anti-inflammatory-drugs
+    title: "Anti-inflammatory and immunosuppressive drugs"
+    pages:
+      - id: pharmacology/anti-inflammatory-drugs/cyclooxygenase-inhibitors
+        title: "NSAIDs and cyclooxygenase inhibition"
+        summary: "How non-steroidal anti-inflammatory drugs block the COX-1 and COX-2 enzymes to reduce prostaglandin synthesis, explaining their effects on pain, fever and inflammation and on stomach, kidney and platelets."
+        prerequisites: [pathology/inflammation-and-repair/inflammatory-mediators, pharmacology/pharmacodynamics/drug-receptor-interactions]
+      - id: pharmacology/anti-inflammatory-drugs/anti-inflammatory-glucocorticoids
+        title: "Glucocorticoids as anti-inflammatory drugs"
+        summary: "How synthetic glucocorticoids act through a nuclear receptor to switch off genes for cytokines and other inflammatory mediators, and why prolonged use suppresses the adrenal axis and immunity."
+        prerequisites: [pathology/inflammation-and-repair/inflammatory-mediators, pharmacology/pharmacodynamics/drug-target-families]
+      - id: pharmacology/anti-inflammatory-drugs/immunosuppressive-and-biologic-drugs
+        title: "Immunosuppressive and biologic drugs"
+        summary: "How calcineurin inhibitors, antiproliferative agents and monoclonal antibodies against cytokines such as TNF dampen immune responses in transplantation and autoimmune disease."
+        prerequisites: [pathology/inflammation-and-repair/chronic-inflammation, immunology/adaptive-immunity/antibodies]
+
+  - id: pharmacology/drug-development-and-safety
+    title: "Drug development and safety"
+    pages:
+      - id: pharmacology/drug-development-and-safety/drug-discovery-and-preclinical-testing
+        title: "Drug discovery and preclinical testing"
+        summary: "How candidate drugs are found through target identification, screening and medicinal chemistry, then tested in cells and animals for activity, pharmacokinetics and toxicity before any use in people."
+        prerequisites: [pharmacology/pharmacodynamics/drug-receptor-interactions, pharmacology/pharmacokinetics/drug-absorption-and-distribution]
+      - id: pharmacology/drug-development-and-safety/drug-trial-phases
+        title: "Phases of clinical drug trials"
+        summary: "The sequence from first-in-human phase 1 studies of safety and pharmacokinetics, through phase 2 and randomised controlled phase 3 trials of efficacy, to regulatory approval and phase 4 follow-up."
+        prerequisites: [pharmacology/drug-development-and-safety/drug-discovery-and-preclinical-testing, experimental-methods/statistics-for-physics/hypothesis-testing]
+      - id: pharmacology/drug-development-and-safety/adverse-drug-reactions
+        title: "Adverse drug reactions"
+        summary: "Harmful unintended effects of drugs, classed as predictable reactions that follow from a drug's known pharmacology and unpredictable ones such as allergic and idiosyncratic reactions."
+        prerequisites: [pharmacology/pharmacodynamics/therapeutic-index, immunology/immune-disorders/hypersensitivity]
+      - id: pharmacology/drug-development-and-safety/drug-interactions
+        title: "Drug interactions"
+        summary: "How one drug changes another's effect, pharmacokinetically by altering absorption, binding, metabolism through enzyme induction or inhibition, or excretion, and pharmacodynamically by adding or opposing actions."
+        prerequisites: [pharmacology/pharmacokinetics/hepatic-drug-metabolism, pharmacology/pharmacodynamics/agonists-and-antagonists]
+      - id: pharmacology/drug-development-and-safety/pharmacogenomics
+        title: "Pharmacogenomics"
+        summary: "How inherited variation in drug-metabolising enzymes, transporters and targets, such as cytochrome P450 polymorphisms, makes drug response and toxicity differ between individuals."
+        prerequisites: [pharmacology/pharmacokinetics/hepatic-drug-metabolism]
+      - id: pharmacology/drug-development-and-safety/pharmacovigilance
+        title: "Pharmacovigilance"
+        summary: "The monitoring of medicines after approval through spontaneous reporting, health databases and observational studies, to detect rare or delayed adverse reactions that trials were too small or short to reveal."
+        prerequisites: [pharmacology/drug-development-and-safety/adverse-drug-reactions, pharmacology/drug-development-and-safety/drug-trial-phases]

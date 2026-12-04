@@ -1,0 +1,194 @@
+area: anatomy
+title: "Human anatomy"
+sections:
+  - id: anatomy/body-organization
+    title: "Body organisation and anatomical terms"
+    pages:
+      - id: anatomy/body-organization/levels-of-organization
+        title: "Levels of organisation of the human body"
+        summary: "The body described as a hierarchy from molecules and cells through tissues and organs to organ systems and the whole organism."
+        prerequisites: []
+      - id: anatomy/body-organization/anatomical-position-and-directional-terms
+        title: "Anatomical position and directional terms"
+        summary: "The standard reference posture of the body and the paired terms, such as anterior and posterior or proximal and distal, used to describe locations."
+        prerequisites: [anatomy/body-organization/levels-of-organization]
+      - id: anatomy/body-organization/body-planes-and-sections
+        title: "Body planes and sections"
+        summary: "The sagittal, coronal and transverse planes that divide the body and define the sections used in dissection and medical imaging."
+        prerequisites: [anatomy/body-organization/anatomical-position-and-directional-terms]
+      - id: anatomy/body-organization/body-cavities-and-regions
+        title: "Body cavities and regions"
+        summary: "The cranial, vertebral, thoracic, abdominal and pelvic cavities, their serous linings, and the regions used to map the abdomen."
+        prerequisites: [anatomy/body-organization/body-planes-and-sections]
+
+  - id: anatomy/tissues
+    title: "Tissues"
+    pages:
+      - id: anatomy/tissues/tissue-types
+        title: "The four basic tissue types"
+        summary: "Epithelial, connective, muscle and nervous tissue as the four classes of cells and extracellular matrix from which all organs are built."
+        prerequisites: [anatomy/body-organization/levels-of-organization]
+      - id: anatomy/tissues/epithelial-tissue
+        title: "Epithelial tissue"
+        summary: "Sheets of tightly joined cells that line surfaces and form glands, classified by cell shape and number of layers."
+        prerequisites: [anatomy/tissues/tissue-types]
+      - id: anatomy/tissues/connective-tissue
+        title: "Connective tissue"
+        summary: "Tissues made of scattered cells in an extracellular matrix of fibres and ground substance, ranging from loose tissue and fat to tendon and blood."
+        prerequisites: [anatomy/tissues/tissue-types]
+      - id: anatomy/tissues/muscle-tissue
+        title: "Muscle tissue"
+        summary: "Skeletal, cardiac and smooth muscle as the three types of contractile tissue, distinguished by cell shape, striation and control."
+        prerequisites: [anatomy/tissues/tissue-types]
+      - id: anatomy/tissues/nervous-tissue
+        title: "Nervous tissue"
+        summary: "The structure of neurons, with dendrites, cell body and axon, and of the glial cells that support and insulate them."
+        prerequisites: [anatomy/tissues/tissue-types]
+      - id: anatomy/tissues/integumentary-system
+        title: "Skin and the integumentary system"
+        summary: "The layered structure of epidermis, dermis and hypodermis, together with hair, nails and skin glands."
+        prerequisites: [anatomy/tissues/epithelial-tissue, anatomy/tissues/connective-tissue]
+
+  - id: anatomy/musculoskeletal-system
+    title: "Skeletal and muscular systems"
+    pages:
+      - id: anatomy/musculoskeletal-system/bone-and-cartilage-structure
+        title: "Structure of bone and cartilage"
+        summary: "Compact and spongy bone, the osteon, bone cells and the types of cartilage, as the specialised connective tissues of the skeleton."
+        prerequisites: [anatomy/tissues/connective-tissue]
+      - id: anatomy/musculoskeletal-system/axial-skeleton
+        title: "Axial skeleton"
+        summary: "The skull, vertebral column, ribs and sternum, which form the central axis of the body and protect the brain, spinal cord and thoracic organs."
+        prerequisites: [anatomy/musculoskeletal-system/bone-and-cartilage-structure]
+      - id: anatomy/musculoskeletal-system/appendicular-skeleton
+        title: "Appendicular skeleton"
+        summary: "The bones of the limbs and of the shoulder and pelvic girdles that attach them to the axial skeleton."
+        prerequisites: [anatomy/musculoskeletal-system/axial-skeleton]
+      - id: anatomy/musculoskeletal-system/joint-classification
+        title: "Joints and their classification"
+        summary: "Fibrous, cartilaginous and synovial joints, with the structure of a synovial joint and the movements each joint type allows."
+        prerequisites: [anatomy/musculoskeletal-system/bone-and-cartilage-structure]
+      - id: anatomy/musculoskeletal-system/skeletal-muscle-structure
+        title: "Structure of skeletal muscle"
+        summary: "The organisation of a muscle from fascicles and fibres down to myofibrils and the sarcomere with its thick and thin filaments."
+        prerequisites: [anatomy/tissues/muscle-tissue]
+      - id: anatomy/musculoskeletal-system/muscle-attachments-and-actions
+        title: "Muscle attachments and actions"
+        summary: "How muscles attach to bones through tendons, act across joints as levers, and work in agonist and antagonist groups."
+        prerequisites: [anatomy/musculoskeletal-system/skeletal-muscle-structure, anatomy/musculoskeletal-system/joint-classification]
+
+  - id: anatomy/cardiorespiratory-system
+    title: "Cardiovascular and respiratory structure"
+    pages:
+      - id: anatomy/cardiorespiratory-system/heart-anatomy
+        title: "Anatomy of the heart"
+        summary: "The chambers, valves, wall layers, pericardium and coronary vessels of the heart, and its position in the thorax."
+        prerequisites: [anatomy/body-organization/body-cavities-and-regions, anatomy/tissues/muscle-tissue]
+      - id: anatomy/cardiorespiratory-system/blood-vessel-structure
+        title: "Structure of blood vessels"
+        summary: "The layered walls of arteries, arterioles, capillaries, venules and veins, and how their structure differs with function."
+        prerequisites: [anatomy/tissues/epithelial-tissue, anatomy/tissues/muscle-tissue]
+      - id: anatomy/cardiorespiratory-system/systemic-and-pulmonary-circulation
+        title: "Systemic and pulmonary circulation"
+        summary: "The two circuits in series that carry blood from the heart to the body and to the lungs, with the main arteries and veins of each."
+        prerequisites: [anatomy/cardiorespiratory-system/heart-anatomy, anatomy/cardiorespiratory-system/blood-vessel-structure]
+      - id: anatomy/cardiorespiratory-system/lymphatic-system-anatomy
+        title: "Anatomy of the lymphatic system"
+        summary: "Lymphatic capillaries, vessels, ducts and lymph nodes, together with the spleen and thymus, and where lymph returns to the blood."
+        prerequisites: [anatomy/cardiorespiratory-system/blood-vessel-structure]
+      - id: anatomy/cardiorespiratory-system/upper-respiratory-tract
+        title: "Upper respiratory tract"
+        summary: "The nasal cavity, paranasal sinuses, pharynx and larynx, which conduct, warm and humidify inspired air."
+        prerequisites: [anatomy/body-organization/body-cavities-and-regions]
+      - id: anatomy/cardiorespiratory-system/lower-respiratory-tract
+        title: "Lower respiratory tract and lungs"
+        summary: "The trachea, the branching bronchial tree, the alveoli and the lungs with their lobes and pleural membranes."
+        prerequisites: [anatomy/cardiorespiratory-system/upper-respiratory-tract, anatomy/tissues/epithelial-tissue]
+      - id: anatomy/cardiorespiratory-system/respiratory-muscles-and-thoracic-wall
+        title: "Respiratory muscles and the thoracic wall"
+        summary: "The diaphragm, intercostal and accessory muscles and the rib cage that together form the moving boundary of the thoracic cavity."
+        prerequisites: [anatomy/musculoskeletal-system/axial-skeleton, anatomy/cardiorespiratory-system/lower-respiratory-tract]
+
+  - id: anatomy/digestive-system
+    title: "Digestive structure"
+    pages:
+      - id: anatomy/digestive-system/gut-wall-layers
+        title: "Layers of the gut wall"
+        summary: "The mucosa, submucosa, muscularis externa and serosa that form the wall of the digestive tract from oesophagus to rectum."
+        prerequisites: [anatomy/tissues/epithelial-tissue, anatomy/tissues/muscle-tissue]
+      - id: anatomy/digestive-system/mouth-pharynx-and-oesophagus
+        title: "Mouth, pharynx and oesophagus"
+        summary: "The oral cavity with teeth, tongue and salivary glands, the pharynx shared with the airway, and the oesophagus leading to the stomach."
+        prerequisites: [anatomy/digestive-system/gut-wall-layers]
+      - id: anatomy/digestive-system/stomach-anatomy
+        title: "Anatomy of the stomach"
+        summary: "The regions, sphincters, muscle layers and gastric glands of the stomach, with the cell types that line them."
+        prerequisites: [anatomy/digestive-system/gut-wall-layers]
+      - id: anatomy/digestive-system/small-intestine-anatomy
+        title: "Anatomy of the small intestine"
+        summary: "The duodenum, jejunum and ileum, and the folds, villi and microvilli that enlarge their absorptive surface."
+        prerequisites: [anatomy/digestive-system/gut-wall-layers]
+      - id: anatomy/digestive-system/large-intestine-anatomy
+        title: "Anatomy of the large intestine"
+        summary: "The caecum, appendix, colon, rectum and anal canal, and the features that distinguish their wall from that of the small intestine."
+        prerequisites: [anatomy/digestive-system/small-intestine-anatomy]
+      - id: anatomy/digestive-system/liver-and-biliary-tree
+        title: "Liver and biliary tree"
+        summary: "The lobes, lobules and dual blood supply of the liver, and the bile ducts and gallbladder that drain bile into the duodenum."
+        prerequisites: [anatomy/digestive-system/small-intestine-anatomy]
+      - id: anatomy/digestive-system/pancreas-anatomy
+        title: "Anatomy of the pancreas"
+        summary: "The position and ducts of the pancreas, its exocrine acini and the endocrine islets scattered among them."
+        prerequisites: [anatomy/digestive-system/small-intestine-anatomy]
+
+  - id: anatomy/urogenital-system
+    title: "Urinary and reproductive structure"
+    pages:
+      - id: anatomy/urogenital-system/kidney-gross-anatomy
+        title: "Gross anatomy of the kidney"
+        summary: "The position of the kidneys, their cortex, medulla and pelvis, and the renal arteries and veins that serve them."
+        prerequisites: [anatomy/body-organization/body-cavities-and-regions]
+      - id: anatomy/urogenital-system/nephron-structure
+        title: "Structure of the nephron"
+        summary: "The glomerulus, Bowman's capsule, tubule segments and collecting duct that make up the functional unit of the kidney, with their blood vessels."
+        prerequisites: [anatomy/urogenital-system/kidney-gross-anatomy, anatomy/tissues/epithelial-tissue]
+      - id: anatomy/urogenital-system/urinary-tract-anatomy
+        title: "Ureters, bladder and urethra"
+        summary: "The structures that carry urine from the renal pelvis, store it in the bladder and conduct it out of the body."
+        prerequisites: [anatomy/urogenital-system/kidney-gross-anatomy]
+      - id: anatomy/urogenital-system/male-reproductive-anatomy
+        title: "Male reproductive anatomy"
+        summary: "The testes, duct system, accessory glands and external genitalia, and the path from sperm production to the urethra."
+        prerequisites: [anatomy/urogenital-system/urinary-tract-anatomy]
+      - id: anatomy/urogenital-system/female-reproductive-anatomy
+        title: "Female reproductive anatomy"
+        summary: "The ovaries, uterine tubes, uterus, vagina, external genitalia and mammary glands, and how they are arranged in the pelvis."
+        prerequisites: [anatomy/body-organization/body-cavities-and-regions]
+
+  - id: anatomy/nervous-and-endocrine-systems
+    title: "Nervous and endocrine structure"
+    pages:
+      - id: anatomy/nervous-and-endocrine-systems/nervous-system-divisions
+        title: "Divisions of the nervous system"
+        summary: "The central and peripheral nervous systems and the somatic and autonomic divisions, as the main structural subdivisions of the nervous system."
+        prerequisites: [anatomy/tissues/nervous-tissue]
+      - id: anatomy/nervous-and-endocrine-systems/brain-gross-anatomy
+        title: "Gross anatomy of the brain"
+        summary: "The cerebral hemispheres and lobes, diencephalon, brainstem and cerebellum, with the meninges and ventricles that surround and fill them."
+        prerequisites: [anatomy/nervous-and-endocrine-systems/nervous-system-divisions]
+      - id: anatomy/nervous-and-endocrine-systems/spinal-cord-anatomy
+        title: "Anatomy of the spinal cord"
+        summary: "The segments, grey and white matter, and nerve roots of the spinal cord, and its position within the vertebral canal."
+        prerequisites: [anatomy/nervous-and-endocrine-systems/nervous-system-divisions, anatomy/musculoskeletal-system/axial-skeleton]
+      - id: anatomy/nervous-and-endocrine-systems/cranial-and-spinal-nerves
+        title: "Cranial and spinal nerves"
+        summary: "The twelve pairs of cranial nerves and thirty-one pairs of spinal nerves, their plexuses, and the regions they supply."
+        prerequisites: [anatomy/nervous-and-endocrine-systems/brain-gross-anatomy, anatomy/nervous-and-endocrine-systems/spinal-cord-anatomy]
+      - id: anatomy/nervous-and-endocrine-systems/autonomic-nervous-system-anatomy
+        title: "Anatomy of the autonomic nervous system"
+        summary: "The sympathetic and parasympathetic pathways, their ganglia and the organs they reach, described as structures."
+        prerequisites: [anatomy/nervous-and-endocrine-systems/spinal-cord-anatomy]
+      - id: anatomy/nervous-and-endocrine-systems/endocrine-gland-anatomy
+        title: "Anatomy of the endocrine glands"
+        summary: "The hypothalamus and pituitary, pineal, thyroid, parathyroid and adrenal glands, and the endocrine tissue of the pancreas and gonads."
+        prerequisites: [anatomy/nervous-and-endocrine-systems/brain-gross-anatomy, anatomy/tissues/epithelial-tissue]

@@ -1,5 +1,5 @@
 name: Report a mistake
-description: A physics error, a wrong formula, a typo or an unclear step
+description: A factual error, a wrong formula, a typo or an unclear step
 title: "[errata] "
 labels: [errata]
 body:

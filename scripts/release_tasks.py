@@ -29,8 +29,9 @@ CLAIMED = "claimed"
 OUTLINE_LABEL = "outline-page"
 FIGURE_LABEL = "page-figure"
 FIGURE_MARKER_RE = re.compile(r"<!-- naturae-figure id=(\S+) -->")
-# A figure as `figures/README.md` asks: an SVG from `figures/`, embedded as an image.
-EMBEDDED_FIGURE_RE = re.compile(r"!\[[^\]]*\]\([^)\s]*figures/[^)\s]+\.svg\)")
+# A figure as `figures/README.md` asks: an image from `figures/`, embedded as an image. SVG for
+# figures generated from code; PNG or JPEG only for open-source images on Medicine pages.
+EMBEDDED_FIGURE_RE = re.compile(r"!\[[^\]]*\]\([^)\s]*figures/[^)\s]+\.(?:svg|png|jpe?g)\)")
 MAX_WRITES = 100
 MAX_CREATE = 50
 

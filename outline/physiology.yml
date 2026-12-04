@@ -1,0 +1,198 @@
+area: physiology
+title: "Physiology"
+sections:
+  - id: physiology/cell-physiology
+    title: "Cell and muscle physiology"
+    pages:
+      - id: physiology/cell-physiology/membrane-transport
+        title: "Transport across the cell membrane"
+        summary: "How substances cross the plasma membrane by simple and facilitated diffusion, channels, carriers, primary and secondary active transport, and vesicles."
+        prerequisites: [anatomy/body-organization/levels-of-organization, biophysics/biophysics/biological-membranes]
+      - id: physiology/cell-physiology/osmosis-and-cell-volume
+        title: "Osmosis and cell volume"
+        summary: "The movement of water across membranes driven by solute concentration differences, and how tonicity makes cells swell or shrink."
+        prerequisites: [physiology/cell-physiology/membrane-transport]
+      - id: physiology/cell-physiology/resting-membrane-potential
+        title: "Resting membrane potential"
+        summary: "The steady voltage across the membrane of a resting cell, set by ion gradients, selective permeability and the sodium–potassium pump."
+        prerequisites: [physiology/cell-physiology/membrane-transport]
+      - id: physiology/cell-physiology/receptors-and-second-messengers
+        title: "Receptors and second messengers"
+        summary: "How cells detect chemical signals through membrane and intracellular receptors and relay them inside the cell with messengers such as cAMP and calcium."
+        prerequisites: [physiology/cell-physiology/membrane-transport]
+      - id: physiology/cell-physiology/cellular-energy-metabolism
+        title: "Cellular energy metabolism"
+        summary: "How cells produce ATP from glucose, fats and amino acids through glycolysis, the citric acid cycle and oxidative phosphorylation."
+        prerequisites: [anatomy/body-organization/levels-of-organization]
+      - id: physiology/cell-physiology/sliding-filament-mechanism
+        title: "Sliding filament mechanism"
+        summary: "Muscle shortening explained by actin and myosin filaments sliding past each other through repeated, ATP-driven cross-bridge cycles."
+        prerequisites: [anatomy/musculoskeletal-system/skeletal-muscle-structure, physiology/cell-physiology/cellular-energy-metabolism]
+      - id: physiology/cell-physiology/excitation-contraction-coupling
+        title: "Excitation–contraction coupling"
+        summary: "The chain linking electrical excitation of a muscle fibre to calcium release from the sarcoplasmic reticulum and the start of contraction."
+        prerequisites: [physiology/cell-physiology/sliding-filament-mechanism, physiology/cell-physiology/resting-membrane-potential]
+      - id: physiology/cell-physiology/smooth-muscle-contraction
+        title: "Smooth muscle contraction"
+        summary: "How smooth muscle contracts through calcium–calmodulin and myosin light-chain phosphorylation, producing slow and sustained tone."
+        prerequisites: [physiology/cell-physiology/excitation-contraction-coupling]
+
+  - id: physiology/homeostasis
+    title: "Homeostasis"
+    pages:
+      - id: physiology/homeostasis/homeostasis-and-feedback
+        title: "Homeostasis and feedback control"
+        summary: "The maintenance of a stable internal environment by sensors, integrators and effectors acting through negative and, more rarely, positive feedback."
+        prerequisites: [anatomy/body-organization/levels-of-organization]
+      - id: physiology/homeostasis/thermoregulation
+        title: "Thermoregulation"
+        summary: "How core body temperature is kept near a set point by balancing heat production and heat loss through skin blood flow, sweating and shivering."
+        prerequisites: [physiology/homeostasis/homeostasis-and-feedback]
+      - id: physiology/homeostasis/energy-balance-and-metabolic-rate
+        title: "Energy balance and metabolic rate"
+        summary: "The balance between energy intake and expenditure, and the basal metabolic rate as the energy cost of keeping the body alive at rest."
+        prerequisites: [physiology/homeostasis/homeostasis-and-feedback, physiology/cell-physiology/cellular-energy-metabolism]
+
+  - id: physiology/cardiovascular-physiology
+    title: "Cardiovascular physiology"
+    pages:
+      - id: physiology/cardiovascular-physiology/cardiac-conduction-and-pacemaking
+        title: "Cardiac pacemaking and conduction"
+        summary: "How pacemaker cells of the sinoatrial node fire spontaneously and how excitation spreads through the atria, the atrioventricular node and the ventricles."
+        prerequisites: [physiology/cell-physiology/resting-membrane-potential, anatomy/cardiorespiratory-system/heart-anatomy]
+      - id: physiology/cardiovascular-physiology/electrocardiogram-waves
+        title: "The electrocardiogram"
+        summary: "How the electrical activity of the heart produces the P wave, QRS complex and T wave recorded at the body surface."
+        prerequisites: [physiology/cardiovascular-physiology/cardiac-conduction-and-pacemaking]
+      - id: physiology/cardiovascular-physiology/cardiac-cycle
+        title: "The cardiac cycle"
+        summary: "The sequence of pressure, volume and valve events in the heart during one beat, from filling through contraction and ejection to relaxation."
+        prerequisites: [anatomy/cardiorespiratory-system/heart-anatomy, physiology/cardiovascular-physiology/cardiac-conduction-and-pacemaking]
+      - id: physiology/cardiovascular-physiology/cardiac-output
+        title: "Cardiac output and its determinants"
+        summary: "Cardiac output as heart rate times stroke volume, and how preload, afterload and contractility, including the Frank–Starling relation, set stroke volume."
+        prerequisites: [physiology/cardiovascular-physiology/cardiac-cycle]
+      - id: physiology/cardiovascular-physiology/haemodynamics
+        title: "Haemodynamics: pressure, flow and resistance"
+        summary: "Blood flow as driven by pressure differences against vascular resistance, and why arteriolar radius dominates that resistance."
+        prerequisites: [anatomy/cardiorespiratory-system/systemic-and-pulmonary-circulation, fluid-dynamics/viscous-fluids/poiseuille-and-couette-flow]
+      - id: physiology/cardiovascular-physiology/capillary-exchange
+        title: "Capillary exchange and Starling forces"
+        summary: "How hydrostatic and oncotic pressures across the capillary wall drive filtration and reabsorption of fluid, with lymph returning the excess."
+        prerequisites: [physiology/cardiovascular-physiology/haemodynamics, physiology/cell-physiology/osmosis-and-cell-volume]
+      - id: physiology/cardiovascular-physiology/blood-pressure-regulation
+        title: "Regulation of arterial blood pressure"
+        summary: "How the baroreceptor reflex and slower hormonal and renal mechanisms keep mean arterial pressure within a narrow range."
+        prerequisites: [physiology/cardiovascular-physiology/cardiac-output, physiology/cardiovascular-physiology/haemodynamics, physiology/homeostasis/homeostasis-and-feedback]
+
+  - id: physiology/respiratory-physiology
+    title: "Respiratory physiology"
+    pages:
+      - id: physiology/respiratory-physiology/mechanics-of-breathing
+        title: "Mechanics of breathing"
+        summary: "How the respiratory muscles change thoracic volume, how lung compliance and surfactant shape that change, and the pressure differences that move air in and out."
+        prerequisites: [anatomy/cardiorespiratory-system/respiratory-muscles-and-thoracic-wall]
+      - id: physiology/respiratory-physiology/alveolar-gas-exchange
+        title: "Alveolar ventilation and gas exchange"
+        summary: "How alveolar ventilation sets the partial pressures of oxygen and carbon dioxide in the alveoli and how these gases diffuse across the alveolar wall."
+        prerequisites: [physiology/respiratory-physiology/mechanics-of-breathing, physiology/cell-physiology/membrane-transport]
+      - id: physiology/respiratory-physiology/ventilation-perfusion-matching
+        title: "Ventilation–perfusion matching"
+        summary: "How the ratio of air flow to blood flow varies across the lung and how mismatch between them affects blood gases."
+        prerequisites: [physiology/respiratory-physiology/alveolar-gas-exchange, anatomy/cardiorespiratory-system/systemic-and-pulmonary-circulation]
+      - id: physiology/respiratory-physiology/oxygen-transport-by-haemoglobin
+        title: "Oxygen transport by haemoglobin"
+        summary: "How haemoglobin binds oxygen cooperatively, giving the sigmoid oxygen dissociation curve and its shifts with pH, carbon dioxide and temperature."
+        prerequisites: [physiology/respiratory-physiology/alveolar-gas-exchange]
+      - id: physiology/respiratory-physiology/carbon-dioxide-transport
+        title: "Carbon dioxide transport in blood"
+        summary: "How carbon dioxide is carried as dissolved gas, bicarbonate and carbamino compounds, and how oxygenation affects that carriage."
+        prerequisites: [physiology/respiratory-physiology/oxygen-transport-by-haemoglobin]
+      - id: physiology/respiratory-physiology/control-of-breathing
+        title: "Control of breathing"
+        summary: "How brainstem respiratory centres set the rhythm of breathing and adjust it to signals from central and peripheral chemoreceptors."
+        prerequisites: [physiology/respiratory-physiology/carbon-dioxide-transport, physiology/homeostasis/homeostasis-and-feedback]
+
+  - id: physiology/renal-physiology
+    title: "Renal physiology, fluids and acid–base balance"
+    pages:
+      - id: physiology/renal-physiology/body-fluid-compartments
+        title: "Body fluid compartments"
+        summary: "The division of body water into intracellular and extracellular compartments, their ionic compositions, and how water shifts between them."
+        prerequisites: [physiology/cell-physiology/osmosis-and-cell-volume]
+      - id: physiology/renal-physiology/glomerular-filtration
+        title: "Glomerular filtration"
+        summary: "How blood plasma is filtered into Bowman's capsule, the forces that set the glomerular filtration rate, and how that rate is kept steady."
+        prerequisites: [anatomy/urogenital-system/nephron-structure, physiology/cardiovascular-physiology/capillary-exchange]
+      - id: physiology/renal-physiology/tubular-reabsorption-and-secretion
+        title: "Tubular reabsorption and secretion"
+        summary: "How each segment of the nephron reclaims water, ions and nutrients from the filtrate and adds other substances to it."
+        prerequisites: [physiology/renal-physiology/glomerular-filtration, physiology/cell-physiology/membrane-transport]
+      - id: physiology/renal-physiology/urine-concentration
+        title: "Concentration of urine"
+        summary: "How the countercurrent arrangement of the loop of Henle and the collecting duct allows the kidney to produce dilute or concentrated urine."
+        prerequisites: [physiology/renal-physiology/tubular-reabsorption-and-secretion]
+      - id: physiology/renal-physiology/water-and-sodium-balance
+        title: "Regulation of water and sodium balance"
+        summary: "How antidiuretic hormone, the renin–angiotensin–aldosterone system and natriuretic peptides adjust renal excretion to keep body fluid volume and osmolality stable."
+        prerequisites: [physiology/renal-physiology/urine-concentration, physiology/renal-physiology/body-fluid-compartments, physiology/endocrine-physiology/hormone-signalling]
+      - id: physiology/renal-physiology/acid-base-balance
+        title: "Acid–base balance"
+        summary: "How blood pH is held near 7.4 by chemical buffers, mainly bicarbonate, and by the respiratory and renal adjustment of carbon dioxide and acid excretion."
+        prerequisites: [physiology/renal-physiology/tubular-reabsorption-and-secretion, physiology/respiratory-physiology/carbon-dioxide-transport]
+
+  - id: physiology/gastrointestinal-physiology
+    title: "Gastrointestinal physiology"
+    pages:
+      - id: physiology/gastrointestinal-physiology/gastrointestinal-motility
+        title: "Gastrointestinal motility"
+        summary: "How the smooth muscle of the gut mixes and propels its contents through peristalsis and segmentation, coordinated by the enteric nervous system."
+        prerequisites: [anatomy/digestive-system/gut-wall-layers, physiology/cell-physiology/smooth-muscle-contraction]
+      - id: physiology/gastrointestinal-physiology/gastric-secretion
+        title: "Gastric secretion"
+        summary: "How the stomach produces acid, pepsinogen, mucus and intrinsic factor, and how this secretion is controlled in its cephalic, gastric and intestinal phases."
+        prerequisites: [anatomy/digestive-system/stomach-anatomy, physiology/cell-physiology/membrane-transport]
+      - id: physiology/gastrointestinal-physiology/pancreatic-and-biliary-secretion
+        title: "Pancreatic and biliary secretion"
+        summary: "The enzymes and bicarbonate secreted by the pancreas and the bile secreted by the liver, and the gut hormones that release them."
+        prerequisites: [anatomy/digestive-system/pancreas-anatomy, anatomy/digestive-system/liver-and-biliary-tree, physiology/gastrointestinal-physiology/gastric-secretion]
+      - id: physiology/gastrointestinal-physiology/digestion-and-absorption
+        title: "Digestion and absorption of nutrients"
+        summary: "How carbohydrates, proteins and fats are broken down and taken up across the intestinal epithelium, together with water and electrolytes."
+        prerequisites: [anatomy/digestive-system/small-intestine-anatomy, physiology/gastrointestinal-physiology/pancreatic-and-biliary-secretion]
+      - id: physiology/gastrointestinal-physiology/hepatic-metabolic-functions
+        title: "Metabolic functions of the liver"
+        summary: "The liver's role in storing and releasing glucose, handling fats and proteins, producing plasma proteins and transforming substances for excretion."
+        prerequisites: [anatomy/digestive-system/liver-and-biliary-tree, physiology/cell-physiology/cellular-energy-metabolism]
+
+  - id: physiology/endocrine-physiology
+    title: "Endocrine physiology"
+    pages:
+      - id: physiology/endocrine-physiology/hormone-signalling
+        title: "Hormone signalling"
+        summary: "How hormones are made, carried in the blood and recognised by target cells, and how peptide and steroid hormones differ in their action."
+        prerequisites: [physiology/cell-physiology/receptors-and-second-messengers, anatomy/nervous-and-endocrine-systems/endocrine-gland-anatomy]
+      - id: physiology/endocrine-physiology/hypothalamic-pituitary-axis
+        title: "The hypothalamic–pituitary axis"
+        summary: "How hypothalamic releasing hormones control the anterior pituitary, which in turn drives peripheral glands under negative feedback."
+        prerequisites: [physiology/endocrine-physiology/hormone-signalling, physiology/homeostasis/homeostasis-and-feedback]
+      - id: physiology/endocrine-physiology/thyroid-hormone-physiology
+        title: "Thyroid hormones"
+        summary: "How the thyroid makes and releases thyroxine and triiodothyronine and how they raise metabolic rate and support growth."
+        prerequisites: [physiology/endocrine-physiology/hypothalamic-pituitary-axis]
+      - id: physiology/endocrine-physiology/adrenal-hormones-and-stress-response
+        title: "Adrenal hormones and the stress response"
+        summary: "Cortisol, aldosterone and adrenaline, the parts of the adrenal gland that produce them, and their roles in the response to stress."
+        prerequisites: [physiology/endocrine-physiology/hypothalamic-pituitary-axis]
+      - id: physiology/endocrine-physiology/blood-glucose-regulation
+        title: "Regulation of blood glucose"
+        summary: "How insulin and glucagon from the pancreatic islets, with other hormones, keep blood glucose within a narrow range between meals and after them."
+        prerequisites: [physiology/endocrine-physiology/hormone-signalling, physiology/homeostasis/homeostasis-and-feedback]
+      - id: physiology/endocrine-physiology/calcium-and-phosphate-regulation
+        title: "Regulation of calcium and phosphate"
+        summary: "How parathyroid hormone, vitamin D and calcitonin act on bone, gut and kidney to control plasma calcium and phosphate."
+        prerequisites: [physiology/endocrine-physiology/hormone-signalling, anatomy/musculoskeletal-system/bone-and-cartilage-structure]
+      - id: physiology/endocrine-physiology/reproductive-hormones
+        title: "Reproductive hormones and the menstrual cycle"
+        summary: "How gonadotropins and sex steroids control the testes and ovaries, and how their changing levels drive the ovarian and uterine cycles."
+        prerequisites: [physiology/endocrine-physiology/hypothalamic-pituitary-axis, anatomy/urogenital-system/female-reproductive-anatomy]

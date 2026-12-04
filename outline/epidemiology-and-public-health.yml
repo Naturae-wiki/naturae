@@ -1,0 +1,236 @@
+area: epidemiology-and-public-health
+title: "Epidemiology and public health"
+sections:
+- id: epidemiology-and-public-health/disease-frequency
+  title: "Measures of disease frequency"
+  pages:
+  - id: epidemiology-and-public-health/disease-frequency/scope-of-epidemiology
+    title: "Scope of epidemiology"
+    summary: "Epidemiology as the study of how health and disease are distributed in populations and what determines them."
+    prerequisites: []
+  - id: epidemiology-and-public-health/disease-frequency/case-definition
+    title: "Case definition"
+    summary: "The explicit criteria of person, place, time and clinical features used to decide who counts as a case."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/scope-of-epidemiology
+  - id: epidemiology-and-public-health/disease-frequency/incidence-and-prevalence
+    title: "Incidence and prevalence"
+    summary: "Incidence counts new cases over a period while prevalence counts existing cases at a time, and the two are linked through disease duration."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/case-definition
+  - id: epidemiology-and-public-health/disease-frequency/incidence-rate-and-person-time
+    title: "Incidence rate and person-time"
+    summary: "The incidence rate as new cases divided by the total time at risk, and how it differs from cumulative incidence or risk."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/incidence-and-prevalence
+  - id: epidemiology-and-public-health/disease-frequency/mortality-and-case-fatality
+    title: "Mortality rate and case fatality"
+    summary: "Crude and cause-specific mortality rates, and the case fatality proportion as the share of cases who die of the disease."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/incidence-rate-and-person-time
+  - id: epidemiology-and-public-health/disease-frequency/age-standardisation
+    title: "Age standardisation"
+    summary: "Direct and indirect standardisation, which remove differences in age structure when comparing rates between populations."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/mortality-and-case-fatality
+- id: epidemiology-and-public-health/measures-of-association
+  title: "Measures of association"
+  pages:
+  - id: epidemiology-and-public-health/measures-of-association/risk-ratio-and-rate-ratio
+    title: "Risk ratio and rate ratio"
+    summary: "Relative measures that compare the risk or rate of disease in an exposed group with that in an unexposed group."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/incidence-rate-and-person-time
+  - id: epidemiology-and-public-health/measures-of-association/odds-ratio
+    title: "Odds ratio"
+    summary: "The ratio of the odds of disease, or of exposure, between two groups, and when it approximates the risk ratio."
+    prerequisites:
+    - epidemiology-and-public-health/measures-of-association/risk-ratio-and-rate-ratio
+  - id: epidemiology-and-public-health/measures-of-association/attributable-risk
+    title: "Attributable risk"
+    summary: "Absolute measures such as the risk difference, the attributable fraction, the population attributable fraction and the number needed to treat."
+    prerequisites:
+    - epidemiology-and-public-health/measures-of-association/risk-ratio-and-rate-ratio
+  - id: epidemiology-and-public-health/measures-of-association/random-error-and-confidence-intervals
+    title: "Random error and confidence intervals in epidemiology"
+    summary: "How sampling variation affects estimated risk ratios and odds ratios, expressed through confidence intervals and p-values."
+    prerequisites:
+    - epidemiology-and-public-health/measures-of-association/odds-ratio
+    - probability-and-statistics/probability/central-limit-theorem
+- id: epidemiology-and-public-health/study-designs
+  title: "Study designs"
+  pages:
+  - id: epidemiology-and-public-health/study-designs/epidemiological-study-designs
+    title: "Overview of epidemiological study designs"
+    summary: "The main families of studies, descriptive versus analytical and observational versus experimental, and what each can show."
+    prerequisites:
+    - epidemiology-and-public-health/measures-of-association/risk-ratio-and-rate-ratio
+  - id: epidemiology-and-public-health/study-designs/cross-sectional-studies
+    title: "Cross-sectional studies"
+    summary: "Studies that measure exposure and disease at the same moment, giving prevalence but little information on what came first."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/epidemiological-study-designs
+  - id: epidemiology-and-public-health/study-designs/cohort-studies
+    title: "Cohort studies"
+    summary: "Studies that follow exposed and unexposed people over time to compare how often disease develops, prospectively or from records."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/epidemiological-study-designs
+  - id: epidemiology-and-public-health/study-designs/case-control-studies
+    title: "Case-control studies"
+    summary: "Studies that compare past exposures of people with a disease and people without it, analysed with the odds ratio."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/epidemiological-study-designs
+    - epidemiology-and-public-health/measures-of-association/odds-ratio
+  - id: epidemiology-and-public-health/study-designs/randomised-controlled-trials
+    title: "Randomised controlled trials"
+    summary: "Experiments in which chance assigns participants to an intervention or a comparison, with concealment, blinding and intention-to-treat analysis."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/cohort-studies
+  - id: epidemiology-and-public-health/study-designs/systematic-reviews-and-meta-analysis
+    title: "Systematic reviews and meta-analysis"
+    summary: "Methods to find and appraise all studies on a question and to pool their results, including heterogeneity and publication bias."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/randomised-controlled-trials
+    - epidemiology-and-public-health/measures-of-association/random-error-and-confidence-intervals
+- id: epidemiology-and-public-health/bias-and-causation
+  title: "Bias, confounding and causal inference"
+  pages:
+  - id: epidemiology-and-public-health/bias-and-causation/selection-bias
+    title: "Selection bias"
+    summary: "Systematic error that arises when the way people enter or stay in a study is related to both exposure and outcome."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/epidemiological-study-designs
+  - id: epidemiology-and-public-health/bias-and-causation/information-bias
+    title: "Information bias"
+    summary: "Systematic error from measuring exposure or outcome inaccurately, including recall bias and differential or non-differential misclassification."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/epidemiological-study-designs
+  - id: epidemiology-and-public-health/bias-and-causation/confounding
+    title: "Confounding"
+    summary: "Distortion of an exposure-outcome association by a third factor linked to both, and how restriction, matching, stratification and randomisation control it."
+    prerequisites:
+    - epidemiology-and-public-health/study-designs/epidemiological-study-designs
+  - id: epidemiology-and-public-health/bias-and-causation/effect-modification
+    title: "Effect modification"
+    summary: "When the strength of an association differs across levels of a third factor, and how this differs from confounding."
+    prerequisites:
+    - epidemiology-and-public-health/bias-and-causation/confounding
+  - id: epidemiology-and-public-health/bias-and-causation/causal-diagrams
+    title: "Causal diagrams"
+    summary: "Directed acyclic graphs that encode causal assumptions and show which variables to adjust for, and which to leave alone, to estimate an effect."
+    prerequisites:
+    - epidemiology-and-public-health/bias-and-causation/confounding
+    - epidemiology-and-public-health/bias-and-causation/selection-bias
+  - id: epidemiology-and-public-health/bias-and-causation/bradford-hill-criteria
+    title: "Bradford Hill criteria"
+    summary: "Considerations such as strength, consistency, temporality and dose-response used to judge whether an observed association is causal."
+    prerequisites:
+    - epidemiology-and-public-health/bias-and-causation/confounding
+- id: epidemiology-and-public-health/diagnostic-tests-and-screening
+  title: "Diagnostic tests and screening"
+  pages:
+  - id: epidemiology-and-public-health/diagnostic-tests-and-screening/sensitivity-and-specificity
+    title: "Sensitivity and specificity"
+    summary: "The proportions of people with and without a condition whom a test correctly classifies, read from a two-by-two table."
+    prerequisites:
+    - probability-and-statistics/probability/probability-axioms
+    - epidemiology-and-public-health/disease-frequency/case-definition
+  - id: epidemiology-and-public-health/diagnostic-tests-and-screening/predictive-values
+    title: "Predictive values"
+    summary: "The probability that a positive or negative result is correct, and why it depends on prevalence through Bayes' theorem."
+    prerequisites:
+    - epidemiology-and-public-health/diagnostic-tests-and-screening/sensitivity-and-specificity
+    - epidemiology-and-public-health/disease-frequency/incidence-and-prevalence
+  - id: epidemiology-and-public-health/diagnostic-tests-and-screening/roc-curves
+    title: "ROC curves"
+    summary: "Receiver operating characteristic curves, which show the trade-off between sensitivity and specificity across cut-off values."
+    prerequisites:
+    - epidemiology-and-public-health/diagnostic-tests-and-screening/sensitivity-and-specificity
+  - id: epidemiology-and-public-health/diagnostic-tests-and-screening/screening-programmes
+    title: "Screening programmes"
+    summary: "Testing apparently healthy populations to find disease early, and the Wilson-Jungner criteria for when screening is worthwhile."
+    prerequisites:
+    - epidemiology-and-public-health/diagnostic-tests-and-screening/predictive-values
+  - id: epidemiology-and-public-health/diagnostic-tests-and-screening/screening-biases
+    title: "Lead-time, length and overdiagnosis bias"
+    summary: "Biases that make screening look more beneficial than it is when survival from diagnosis is used to judge it."
+    prerequisites:
+    - epidemiology-and-public-health/diagnostic-tests-and-screening/screening-programmes
+    - epidemiology-and-public-health/bias-and-causation/selection-bias
+- id: epidemiology-and-public-health/infectious-disease-epidemiology
+  title: "Infectious disease epidemiology"
+  pages:
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/chain-of-infection
+    title: "Chain of infection"
+    summary: "Agent, reservoir, portal of exit, mode of transmission, portal of entry and susceptible host as the links of infectious spread."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/incidence-and-prevalence
+    - microbiology/host-pathogen-interactions/virulence-factors
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/incubation-period-and-serial-interval
+    title: "Incubation period and serial interval"
+    summary: "The time from infection to symptoms, the latent and infectious periods, and the interval between symptom onsets in successive cases."
+    prerequisites:
+    - epidemiology-and-public-health/infectious-disease-epidemiology/chain-of-infection
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/basic-reproduction-number
+    title: "Basic reproduction number"
+    summary: "R0, the average number of secondary cases caused by one infected person in a fully susceptible population, and the threshold at R0 = 1."
+    prerequisites:
+    - epidemiology-and-public-health/infectious-disease-epidemiology/incubation-period-and-serial-interval
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/effective-reproduction-number
+    title: "Effective reproduction number"
+    summary: "The number of secondary cases per case at a given time, reduced from R0 by immunity and control measures."
+    prerequisites:
+    - epidemiology-and-public-health/infectious-disease-epidemiology/basic-reproduction-number
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/sir-model
+    title: "SIR model"
+    summary: "The compartmental model of susceptible, infectious and recovered people, whose differential equations give the shape and final size of an epidemic."
+    prerequisites:
+    - epidemiology-and-public-health/infectious-disease-epidemiology/basic-reproduction-number
+    - differential-equations/ordinary-differential-equations/first-order-odes
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/herd-immunity-threshold
+    title: "Herd immunity threshold"
+    summary: "The immune fraction of a population, 1 - 1/R0 in the simplest model, above which an infection can no longer spread."
+    prerequisites:
+    - epidemiology-and-public-health/infectious-disease-epidemiology/effective-reproduction-number
+    - immunology/immunological-memory/vaccination
+  - id: epidemiology-and-public-health/infectious-disease-epidemiology/outbreak-investigation
+    title: "Outbreak investigation"
+    summary: "The steps for confirming and describing an outbreak, from case definition and epidemic curve to hypotheses tested with analytical studies."
+    prerequisites:
+    - epidemiology-and-public-health/infectious-disease-epidemiology/incubation-period-and-serial-interval
+    - epidemiology-and-public-health/study-designs/case-control-studies
+- id: epidemiology-and-public-health/public-health
+  title: "Public health"
+  pages:
+  - id: epidemiology-and-public-health/public-health/determinants-of-health
+    title: "Determinants of health"
+    summary: "The biological, behavioural, social, economic and environmental factors that shape the health of individuals and populations."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/scope-of-epidemiology
+  - id: epidemiology-and-public-health/public-health/levels-of-prevention
+    title: "Levels of prevention"
+    summary: "Primary, secondary and tertiary prevention, which act before disease starts, detect it early, or limit its consequences."
+    prerequisites:
+    - epidemiology-and-public-health/public-health/determinants-of-health
+  - id: epidemiology-and-public-health/public-health/population-and-high-risk-strategies
+    title: "Population and high-risk prevention strategies"
+    summary: "Rose's contrast between shifting a whole population's risk distribution and targeting high-risk people, and the prevention paradox."
+    prerequisites:
+    - epidemiology-and-public-health/public-health/levels-of-prevention
+    - epidemiology-and-public-health/measures-of-association/attributable-risk
+  - id: epidemiology-and-public-health/public-health/public-health-surveillance
+    title: "Public health surveillance"
+    summary: "The continuous collection, analysis and reporting of health data, through notification, sentinel and syndromic systems, to detect and track disease."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/incidence-and-prevalence
+  - id: epidemiology-and-public-health/public-health/life-expectancy-and-life-tables
+    title: "Life expectancy and life tables"
+    summary: "How life tables turn age-specific death rates into survival curves and life expectancy at each age."
+    prerequisites:
+    - epidemiology-and-public-health/disease-frequency/mortality-and-case-fatality
+  - id: epidemiology-and-public-health/public-health/burden-of-disease
+    title: "Burden of disease and DALYs"
+    summary: "Summary measures that combine early death and time lived with disability, such as years of life lost and disability-adjusted life years."
+    prerequisites:
+    - epidemiology-and-public-health/public-health/life-expectancy-and-life-tables
+    - epidemiology-and-public-health/disease-frequency/incidence-and-prevalence
