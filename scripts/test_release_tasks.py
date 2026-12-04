@@ -478,9 +478,13 @@ def test_written_pages_detect_figures_titles_and_outline_order(tmp_path):
     # A figure shown only as an example inside code does not count.
     write_page(tmp_path, "a/s/extra", "Extra", "```markdown\n" + FIG + "\n```")
     (tmp_path / "content" / "README.md").write_text("# Content\n" + FIG, encoding="utf-8")
+    # An open-source image (Medicine) counts too; a stray file type does not.
+    write_page(tmp_path, "a/s/plate", "Plate", "![Heart](../../../figures/a/s/heart.png)")
+    write_page(tmp_path, "a/s/gif", "Gif", "![Loop](../../../figures/a/s/loop.gif)")
     pages = rt.written_pages(tmp_path)
     assert [(p.id, p.title, p.has_figure) for p in pages] == [
-        ("a/s/zeta", "Zeta", False), ("a/s/alpha", "Alpha", True), ("a/s/extra", "Extra", False)]
+        ("a/s/zeta", "Zeta", False), ("a/s/alpha", "Alpha", True), ("a/s/extra", "Extra", False),
+        ("a/s/gif", "Gif", False), ("a/s/plate", "Plate", True)]
     assert {p.area for p in pages} == {"a"}
 
 

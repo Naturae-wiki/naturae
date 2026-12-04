@@ -14,6 +14,21 @@ Pages are written in our own words. An open source is listed in a page's `refere
 | *WikiJournal of Medicine* | CC BY 4.0 | HTML, PDF | peer-reviewed review articles |
 | PubMed Central open-access articles | per article: only CC BY, CC BY-SA or CC0 | PMC OA subset (XML) | reviews and systematic reviews; check each article's licence |
 
+## Images
+
+For Medicine pages only (see [figures/README.md](../figures/README.md#images-from-open-sources-medicine)). Check each file's licence on its own page.
+
+| Source | Licence | What it has |
+|---|---|---|
+| H. Gray, *Anatomy of the Human Body* (1918), plates on Wikimedia Commons | public domain | about 1,200 engravings of gross anatomy; old terms to map to *Terminologia Anatomica* |
+| BodyParts3D (Database Center for Life Science, Japan) | CC BY 4.0 (formerly CC BY-SA 2.1 JP: check the current licence page) | 3D models of organs, bones and muscles; renders from a script in `figures/` count as generated from code |
+| Z-Anatomy | CC BY-SA 4.0 | complete 3D atlas built on BodyParts3D, for Blender |
+| Servier Medical Art | CC BY 4.0 (images only) | medical drawings of organs, cells and disease; PNG only |
+| *WikiJournal of Medicine*, "Medical gallery of Blausen Medical 2014" | CC BY 3.0 | colour medical illustrations, also on Commons |
+| *WikiJournal of Medicine*, "Medical gallery of Mikael Häggström 2014" | CC0 | anatomy and medical diagrams |
+
+Not usable for images: OpenStax figures (CC BY-NC-SA), Netter, Sobotta, Kenhub and other commercial atlases, and anything found through an image search without a licence on its own page.
+
 ## Not usable
 
 Free to read does not mean free to reuse. Do not list or ingest:
