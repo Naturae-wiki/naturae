@@ -1,6 +1,6 @@
 # Naturae
 
-**Physics, one concept at a time.** Open, reviewed content powering [naturae.wiki](https://naturae.wiki).
+**Nature, one concept at a time.** Open, reviewed content powering [naturae.wiki](https://naturae.wiki).
 
 Each page explains a single concept, declares its prerequisites and shows its review status. First drafts may be written by AI agents, but no page is marked `reviewed` until a person has read it.
 

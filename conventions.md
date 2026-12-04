@@ -45,6 +45,17 @@ Writing and notation rules for every page. If a page needs something that isn't 
 - In proofs, no "it is easy to see": if a step isn't obvious, write it out.
 - Numerical examples have explicit units and numbers anyone can check.
 
+## Medicine
+
+Medicine pages explain how the body, disease and drugs work. They are not medical advice, and the site says so on every Medicine page.
+
+- **No advice to the reader.** No doses, dosing schedules, treatment choices or "you should" about a reader's own health. Name drug classes and mechanisms, not regimens.
+- **Drugs by their international nonproprietary name** (`ibuprofen`, `metformin`), never by brand.
+- **Anatomy** uses the English terms of *Terminologia Anatomica* and the anatomical position for directions (anterior, proximal, …).
+- **Units:** SI as above, with the clinical exceptions readers expect: blood pressure in $\mathrm{mmHg}$, concentrations in $\mathrm{mmol/L}$. A reference range gives its units and says that ranges vary between laboratories and populations.
+- **Evidence:** a claim that a treatment works, or how much, needs a source in `references` (a systematic review or an open guideline), not a single study. Mechanisms and textbook facts follow the usual rule.
+- **People:** describe conditions, not people defined by them ("a person with epilepsy").
+
 ## Figures
 
 - Generated from code in `figures/` (see `figures/README.md`), never hand-drawn or downloaded from the web.

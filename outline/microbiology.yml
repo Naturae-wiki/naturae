@@ -1,0 +1,198 @@
+area: microbiology
+title: "Microbiology"
+sections:
+  - id: microbiology/bacteria
+    title: "Bacteria: structure and growth"
+    pages:
+      - id: microbiology/bacteria/microbial-diversity-and-classification
+        title: "Microbial diversity and classification"
+        summary: "The main groups of microorganisms (bacteria, archaea, fungi, protists and viruses) and how they are classified and named."
+        prerequisites: []
+      - id: microbiology/bacteria/prokaryotic-and-eukaryotic-cells
+        title: "Prokaryotic and eukaryotic cells"
+        summary: "The basic differences between prokaryotic cells, which lack a nucleus and membrane-bound organelles, and eukaryotic cells."
+        prerequisites: [microbiology/bacteria/microbial-diversity-and-classification, anatomy/body-organization/levels-of-organization]
+      - id: microbiology/bacteria/bacterial-cell-structure
+        title: "Bacterial cell structure"
+        summary: "The parts of a bacterial cell, from the cytoplasmic membrane, nucleoid and ribosomes to capsules, flagella and pili."
+        prerequisites: [microbiology/bacteria/prokaryotic-and-eukaryotic-cells]
+      - id: microbiology/bacteria/bacterial-cell-wall
+        title: "Gram-positive and gram-negative cell walls"
+        summary: "The peptidoglycan cell wall and the two main architectures, a thick single layer or a thin layer under an outer membrane with lipopolysaccharide."
+        prerequisites: [microbiology/bacteria/bacterial-cell-structure]
+      - id: microbiology/bacteria/bacterial-endospores
+        title: "Bacterial endospores"
+        summary: "Dormant, highly resistant structures formed by some bacteria that survive heat, drying and chemicals and later germinate."
+        prerequisites: [microbiology/bacteria/bacterial-cell-structure]
+      - id: microbiology/bacteria/bacterial-growth-curve
+        title: "Bacterial growth and the growth curve"
+        summary: "Growth by binary fission, generation time, and the lag, exponential, stationary and death phases of a batch culture."
+        prerequisites: [microbiology/bacteria/bacterial-cell-structure]
+      - id: microbiology/bacteria/bacterial-oxygen-requirements
+        title: "Oxygen requirements and bacterial metabolism"
+        summary: "How bacteria are grouped as aerobes, anaerobes or facultative organisms according to their energy metabolism and tolerance of oxygen."
+        prerequisites: [microbiology/bacteria/bacterial-growth-curve]
+      - id: microbiology/bacteria/biofilms
+        title: "Biofilms"
+        summary: "Communities of microorganisms attached to a surface and embedded in a self-produced matrix, more tolerant of stresses than free cells."
+        prerequisites: [microbiology/bacteria/bacterial-growth-curve]
+
+  - id: microbiology/bacterial-genetics
+    title: "Bacterial genetics and resistance"
+    pages:
+      - id: microbiology/bacterial-genetics/bacterial-genome-and-plasmids
+        title: "Bacterial genome and plasmids"
+        summary: "The single circular chromosome of most bacteria and the small extra DNA molecules, plasmids, that can carry accessory genes."
+        prerequisites: [microbiology/bacteria/bacterial-cell-structure]
+      - id: microbiology/bacterial-genetics/horizontal-gene-transfer
+        title: "Horizontal gene transfer"
+        summary: "How bacteria acquire DNA from other cells by transformation, transduction and conjugation, rather than from a parent cell."
+        prerequisites: [microbiology/bacterial-genetics/bacterial-genome-and-plasmids]
+      - id: microbiology/bacterial-genetics/transposons-and-integrons
+        title: "Transposons and integrons"
+        summary: "Mobile genetic elements that move genes within and between DNA molecules and collect gene cassettes such as resistance genes."
+        prerequisites: [microbiology/bacterial-genetics/horizontal-gene-transfer]
+      - id: microbiology/bacterial-genetics/antimicrobial-resistance-mechanisms
+        title: "Mechanisms of antimicrobial resistance"
+        summary: "How microbes withstand antimicrobial agents by enzymatic inactivation, target modification, reduced uptake and efflux, arising by mutation or gene transfer."
+        prerequisites: [microbiology/bacterial-genetics/horizontal-gene-transfer, microbiology/bacteria/bacterial-cell-wall]
+
+  - id: microbiology/viruses
+    title: "Viruses"
+    pages:
+      - id: microbiology/viruses/virus-structure-and-replication
+        title: "Virus structure and replication"
+        summary: "Viruses as genomes packed in a protein capsid, sometimes enveloped, that replicate only inside host cells through attachment, entry, synthesis, assembly and release."
+        prerequisites: [microbiology/bacteria/prokaryotic-and-eukaryotic-cells]
+      - id: microbiology/viruses/baltimore-classification
+        title: "Baltimore classification of viruses"
+        summary: "The grouping of viruses into seven classes by genome type and by the route each uses to make messenger RNA."
+        prerequisites: [microbiology/viruses/virus-structure-and-replication]
+      - id: microbiology/viruses/bacteriophages
+        title: "Bacteriophages"
+        summary: "Viruses that infect bacteria, with lytic and lysogenic cycles, and their role in moving genes between bacteria."
+        prerequisites: [microbiology/viruses/virus-structure-and-replication, microbiology/bacteria/bacterial-cell-structure]
+      - id: microbiology/viruses/viral-latency
+        title: "Viral latency and persistence"
+        summary: "How some viruses remain in host cells for long periods with little or no replication and can later reactivate."
+        prerequisites: [microbiology/viruses/virus-structure-and-replication]
+      - id: microbiology/viruses/retroviruses
+        title: "Retroviruses"
+        summary: "RNA viruses that copy their genome into DNA with reverse transcriptase and integrate it into the host chromosome."
+        prerequisites: [microbiology/viruses/baltimore-classification]
+      - id: microbiology/viruses/major-dna-virus-families
+        title: "Major DNA virus families"
+        summary: "An overview of the DNA virus families that infect humans, such as herpesviruses, adenoviruses, papillomaviruses and poxviruses."
+        prerequisites: [microbiology/viruses/baltimore-classification]
+      - id: microbiology/viruses/major-rna-virus-families
+        title: "Major RNA virus families"
+        summary: "An overview of the RNA virus families that infect humans, such as orthomyxoviruses, coronaviruses, picornaviruses and flaviviruses."
+        prerequisites: [microbiology/viruses/baltimore-classification]
+      - id: microbiology/viruses/antigenic-drift-and-shift
+        title: "Antigenic drift and antigenic shift"
+        summary: "How viral surface proteins change gradually through mutation or abruptly through reassortment of genome segments, as in influenza viruses."
+        prerequisites: [microbiology/viruses/major-rna-virus-families]
+      - id: microbiology/viruses/prions
+        title: "Prions"
+        summary: "Infectious misfolded proteins that lack nucleic acid and propagate by converting the normal form of the same protein."
+        prerequisites: [microbiology/viruses/virus-structure-and-replication]
+
+  - id: microbiology/fungi-and-parasites
+    title: "Fungi, protozoa and helminths"
+    pages:
+      - id: microbiology/fungi-and-parasites/fungal-structure-and-growth
+        title: "Fungal structure and growth"
+        summary: "Fungi as eukaryotes with chitin cell walls and ergosterol membranes, growing as single yeast cells or as filamentous moulds."
+        prerequisites: [microbiology/bacteria/prokaryotic-and-eukaryotic-cells]
+      - id: microbiology/fungi-and-parasites/mycoses
+        title: "Mycoses"
+        summary: "Fungal infections grouped by the depth of tissue involved, from superficial and cutaneous to subcutaneous and systemic."
+        prerequisites: [microbiology/fungi-and-parasites/fungal-structure-and-growth]
+      - id: microbiology/fungi-and-parasites/pathogenic-protozoa
+        title: "Pathogenic protozoa"
+        summary: "Single-celled eukaryotic parasites, such as amoebae, flagellates and apicomplexans, and how they live and spread."
+        prerequisites: [microbiology/bacteria/prokaryotic-and-eukaryotic-cells]
+      - id: microbiology/fungi-and-parasites/plasmodium-life-cycle
+        title: "The Plasmodium life cycle"
+        summary: "The alternation of the malaria parasite between mosquito and human hosts, with liver and red blood cell stages."
+        prerequisites: [microbiology/fungi-and-parasites/pathogenic-protozoa]
+      - id: microbiology/fungi-and-parasites/helminths
+        title: "Helminths"
+        summary: "Parasitic worms (nematodes, cestodes and trematodes), their body plans and their life cycles involving one or more hosts."
+        prerequisites: [microbiology/bacteria/prokaryotic-and-eukaryotic-cells]
+
+  - id: microbiology/host-pathogen-interactions
+    title: "Host-pathogen interactions"
+    pages:
+      - id: microbiology/host-pathogen-interactions/koch-postulates
+        title: "Koch's postulates"
+        summary: "The classic criteria for linking a specific microorganism to a specific disease, and their modern molecular revisions."
+        prerequisites: [microbiology/bacteria/microbial-diversity-and-classification]
+      - id: microbiology/host-pathogen-interactions/colonisation-infection-and-disease
+        title: "Colonisation, infection and disease"
+        summary: "The difference between carrying a microbe, being infected by it and having disease, and the ideas of pathogenicity and infectious dose."
+        prerequisites: [microbiology/bacteria/microbial-diversity-and-classification]
+      - id: microbiology/host-pathogen-interactions/virulence-factors
+        title: "Virulence factors"
+        summary: "The molecules and structures that let a pathogen colonise a host, evade its defences, obtain nutrients and cause damage."
+        prerequisites: [microbiology/host-pathogen-interactions/colonisation-infection-and-disease, microbiology/bacteria/bacterial-cell-structure]
+      - id: microbiology/host-pathogen-interactions/microbial-adhesion-and-invasion
+        title: "Microbial adhesion and invasion"
+        summary: "How pathogens attach to host surfaces with adhesins and enter or cross host cells and tissues."
+        prerequisites: [microbiology/host-pathogen-interactions/virulence-factors]
+      - id: microbiology/host-pathogen-interactions/bacterial-toxins
+        title: "Bacterial toxins"
+        summary: "Secreted protein exotoxins with specific targets, and endotoxin, the lipopolysaccharide of gram-negative outer membranes."
+        prerequisites: [microbiology/host-pathogen-interactions/virulence-factors, microbiology/bacteria/bacterial-cell-wall]
+      - id: microbiology/host-pathogen-interactions/quorum-sensing
+        title: "Quorum sensing"
+        summary: "Cell-to-cell signalling with small molecules that lets bacteria sense population density and switch on genes such as virulence genes together."
+        prerequisites: [microbiology/host-pathogen-interactions/virulence-factors]
+      - id: microbiology/host-pathogen-interactions/opportunistic-pathogens
+        title: "Opportunistic pathogens"
+        summary: "Microbes that rarely harm healthy hosts but cause disease when host defences are weakened or normal barriers are breached."
+        prerequisites: [microbiology/host-pathogen-interactions/colonisation-infection-and-disease]
+
+  - id: microbiology/human-microbiome
+    title: "The human microbiome"
+    pages:
+      - id: microbiology/human-microbiome/human-microbiome
+        title: "The human microbiome"
+        summary: "The communities of microorganisms living on and in the human body, their composition at different body sites and how they are studied."
+        prerequisites: [microbiology/bacteria/microbial-diversity-and-classification]
+      - id: microbiology/human-microbiome/gut-microbiota
+        title: "Gut microbiota"
+        summary: "The dense microbial community of the intestine, how it is established after birth, and its roles in digestion and metabolism."
+        prerequisites: [microbiology/human-microbiome/human-microbiome]
+      - id: microbiology/human-microbiome/colonisation-resistance
+        title: "Colonisation resistance"
+        summary: "How resident microbes prevent pathogens from establishing themselves by competing for nutrients and space and by producing inhibitory substances."
+        prerequisites: [microbiology/human-microbiome/human-microbiome, microbiology/host-pathogen-interactions/colonisation-infection-and-disease]
+      - id: microbiology/human-microbiome/dysbiosis
+        title: "Dysbiosis"
+        summary: "A disrupted microbial community with altered composition or function, and the difficulty of telling cause from consequence."
+        prerequisites: [microbiology/human-microbiome/colonisation-resistance]
+
+  - id: microbiology/laboratory-microbiology
+    title: "Microbial control and laboratory diagnosis"
+    pages:
+      - id: microbiology/laboratory-microbiology/sterilisation-and-disinfection
+        title: "Sterilisation and disinfection"
+        summary: "The difference between killing all microbes and reducing their numbers, and how heat, radiation, filtration and chemicals achieve it."
+        prerequisites: [microbiology/bacteria/bacterial-endospores]
+      - id: microbiology/laboratory-microbiology/gram-stain
+        title: "Gram stain and microscopy"
+        summary: "How staining and light microscopy reveal microbial shape and arrangement, and why the Gram stain separates two kinds of cell wall."
+        prerequisites: [microbiology/bacteria/bacterial-cell-wall]
+      - id: microbiology/laboratory-microbiology/microbial-culture-and-identification
+        title: "Microbial culture and identification"
+        summary: "Growing microbes on selective and differential media, obtaining pure colonies and identifying them by biochemical tests or mass spectrometry."
+        prerequisites: [microbiology/bacteria/bacterial-growth-curve]
+      - id: microbiology/laboratory-microbiology/pcr-in-diagnostic-microbiology
+        title: "PCR in diagnostic microbiology"
+        summary: "Detecting and identifying pathogens by amplifying their nucleic acids with the polymerase chain reaction, including real-time PCR."
+        prerequisites: [microbiology/bacterial-genetics/bacterial-genome-and-plasmids, microbiology/viruses/virus-structure-and-replication]
+      - id: microbiology/laboratory-microbiology/antimicrobial-susceptibility-testing
+        title: "Antimicrobial susceptibility testing"
+        summary: "Laboratory methods, such as disc diffusion and minimum inhibitory concentration, that measure how a microbial isolate responds to antimicrobial agents."
+        prerequisites: [microbiology/laboratory-microbiology/microbial-culture-and-identification, microbiology/bacterial-genetics/antimicrobial-resistance-mechanisms]

@@ -1,0 +1,186 @@
+area: pathology
+title: "Pathology"
+sections:
+  - id: pathology/cell-injury
+    title: "Cell injury, adaptation and death"
+    pages:
+      - id: pathology/cell-injury/cellular-adaptations-to-stress
+        title: "Cellular adaptations to stress"
+        summary: "How cells respond to sustained stress by changing their size, number or type through hypertrophy, hyperplasia, atrophy and metaplasia, reaching a new steady state short of injury."
+        prerequisites: [physiology/homeostasis/homeostasis-and-feedback, anatomy/tissues/tissue-types]
+      - id: pathology/cell-injury/cell-injury-and-death
+        title: "Cell injury and cell death"
+        summary: "How stresses beyond a cell's capacity to adapt cause reversible injury such as cell swelling and, past a point of no return, cell death by necrosis or apoptosis."
+        prerequisites: [pathology/cell-injury/cellular-adaptations-to-stress, physiology/cell-physiology/membrane-transport]
+      - id: pathology/cell-injury/ischaemic-and-reperfusion-injury
+        title: "Ischaemic and reperfusion injury"
+        summary: "How loss of blood supply depletes ATP, stops ion pumps and raises intracellular calcium, and why restoring flow can add damage through oxidants, calcium overload and inflammation."
+        prerequisites: [pathology/cell-injury/cell-injury-and-death]
+      - id: pathology/cell-injury/free-radical-cell-injury
+        title: "Free radical injury and oxidative stress"
+        summary: "How reactive oxygen species from metabolism, inflammation, radiation and toxin breakdown damage lipids, proteins and DNA when they outpace the cell's antioxidant defences."
+        prerequisites: [pathology/cell-injury/cell-injury-and-death]
+      - id: pathology/cell-injury/patterns-of-necrosis
+        title: "Patterns of necrosis"
+        summary: "The morphological forms of necrotic tissue, coagulative, liquefactive, caseous, fat and fibrinoid, and the causes and tissues that typically produce each one."
+        prerequisites: [pathology/cell-injury/cell-injury-and-death]
+      - id: pathology/cell-injury/apoptosis
+        title: "Apoptosis"
+        summary: "Programmed cell death through the intrinsic mitochondrial and extrinsic death-receptor pathways, carried out by caspases without inflammation, in normal development and in disease."
+        prerequisites: [pathology/cell-injury/cell-injury-and-death]
+
+  - id: pathology/inflammation-and-repair
+    title: "Inflammation and repair"
+    pages:
+      - id: pathology/inflammation-and-repair/acute-inflammation
+        title: "Acute inflammation"
+        summary: "The rapid, short-lived response to infection or tissue injury in which vascular changes and recruited neutrophils bring plasma proteins and leukocytes to remove the cause."
+        prerequisites: [immunology/innate-immunity/innate-immune-system, pathology/cell-injury/cell-injury-and-death]
+      - id: pathology/inflammation-and-repair/leukocyte-recruitment-and-phagocytosis
+        title: "Leukocyte recruitment and phagocytosis"
+        summary: "How leukocytes leave the blood by margination, rolling, adhesion and transmigration, follow chemotactic gradients to the injury, then ingest and kill microbes."
+        prerequisites: [pathology/inflammation-and-repair/acute-inflammation]
+      - id: pathology/inflammation-and-repair/inflammatory-mediators
+        title: "Chemical mediators of inflammation"
+        summary: "The cell-derived and plasma-derived molecules, such as histamine, prostaglandins, leukotrienes, cytokines, complement and kinins, that start, amplify and end the inflammatory response."
+        prerequisites: [pathology/inflammation-and-repair/acute-inflammation]
+      - id: pathology/inflammation-and-repair/outcomes-of-acute-inflammation
+        title: "Patterns and outcomes of acute inflammation"
+        summary: "How acute inflammation appears as serous, fibrinous, purulent or ulcerative forms, and how it ends in resolution, scarring, abscess formation or progression to chronic inflammation."
+        prerequisites: [pathology/inflammation-and-repair/acute-inflammation]
+      - id: pathology/inflammation-and-repair/chronic-inflammation
+        title: "Chronic inflammation"
+        summary: "Prolonged inflammation in which tissue destruction, infiltration by macrophages and lymphocytes and attempts at repair go on together, often driven by persistent infection, autoimmunity or toxins."
+        prerequisites: [pathology/inflammation-and-repair/acute-inflammation]
+      - id: pathology/inflammation-and-repair/granulomatous-inflammation
+        title: "Granulomatous inflammation"
+        summary: "A pattern of chronic inflammation in which activated macrophages form compact granulomas around agents that are hard to eliminate, as in tuberculosis and sarcoidosis."
+        prerequisites: [pathology/inflammation-and-repair/chronic-inflammation]
+      - id: pathology/inflammation-and-repair/systemic-effects-of-inflammation
+        title: "Systemic effects of inflammation"
+        summary: "How cytokines such as IL-1, IL-6 and TNF act on the brain, liver and bone marrow to produce fever, the acute-phase response and leukocytosis, and in excess sepsis."
+        prerequisites: [pathology/inflammation-and-repair/inflammatory-mediators]
+      - id: pathology/inflammation-and-repair/tissue-regeneration-and-repair
+        title: "Tissue regeneration and repair"
+        summary: "How injured tissue is restored either by regeneration from proliferating cells, depending on whether it is labile, stable or permanent, or by connective tissue that forms a scar."
+        prerequisites: [pathology/inflammation-and-repair/acute-inflammation, anatomy/tissues/tissue-types]
+      - id: pathology/inflammation-and-repair/cutaneous-wound-healing
+        title: "Wound healing"
+        summary: "The overlapping phases of haemostasis, inflammation, granulation tissue formation and remodelling in skin wounds, healing by first and second intention, and the factors that impair it."
+        prerequisites: [pathology/inflammation-and-repair/tissue-regeneration-and-repair]
+      - id: pathology/inflammation-and-repair/pathological-fibrosis
+        title: "Fibrosis"
+        summary: "Excess collagen deposition driven by persistent injury and TGF-beta-activated fibroblasts, which distorts tissue architecture and underlies cirrhosis, pulmonary fibrosis and chronic kidney disease."
+        prerequisites: [pathology/inflammation-and-repair/tissue-regeneration-and-repair, pathology/inflammation-and-repair/chronic-inflammation]
+
+  - id: pathology/haemodynamic-disorders
+    title: "Haemodynamic disorders"
+    pages:
+      - id: pathology/haemodynamic-disorders/oedema
+        title: "Oedema"
+        summary: "Accumulation of fluid in the interstitium or body cavities when the balance of hydrostatic and oncotic pressures, vascular permeability or lymphatic drainage is disturbed."
+        prerequisites: [physiology/cell-physiology/membrane-transport]
+      - id: pathology/haemodynamic-disorders/thrombosis
+        title: "Thrombosis"
+        summary: "Formation of a blood clot inside an intact vessel, explained by Virchow's triad of endothelial injury, abnormal blood flow and hypercoagulability, and the possible fates of a thrombus."
+        prerequisites: []
+      - id: pathology/haemodynamic-disorders/embolism
+        title: "Embolism"
+        summary: "Blockage of a vessel by material carried in the blood, most often a detached thrombus but also fat, air or amniotic fluid, and the different effects of venous and arterial emboli."
+        prerequisites: [pathology/haemodynamic-disorders/thrombosis]
+      - id: pathology/haemodynamic-disorders/infarction
+        title: "Infarction"
+        summary: "Death of tissue from ischaemia after arterial or venous occlusion, and how blood supply, speed of occlusion and tissue vulnerability decide whether an infarct is red or white."
+        prerequisites: [pathology/haemodynamic-disorders/thrombosis, pathology/cell-injury/ischaemic-and-reperfusion-injury]
+      - id: pathology/haemodynamic-disorders/circulatory-shock
+        title: "Shock"
+        summary: "Systemic hypoperfusion from falling cardiac output or effective blood volume, its cardiogenic, hypovolaemic and distributive forms, and the progression from compensated to irreversible stages."
+        prerequisites: [physiology/cardiovascular-physiology/cardiac-cycle, pathology/cell-injury/ischaemic-and-reperfusion-injury]
+      - id: pathology/haemodynamic-disorders/disseminated-intravascular-coagulation
+        title: "Disseminated intravascular coagulation"
+        summary: "Widespread activation of coagulation that forms microthrombi throughout small vessels while using up platelets and clotting factors, so that thrombosis and bleeding occur together."
+        prerequisites: [pathology/haemodynamic-disorders/thrombosis]
+
+  - id: pathology/neoplasia
+    title: "Neoplasia"
+    pages:
+      - id: pathology/neoplasia/neoplasia-and-tumour-nomenclature
+        title: "Neoplasia and tumour nomenclature"
+        summary: "What makes a neoplasm an autonomous clonal growth, and how tumours are named by tissue of origin and behaviour, as in adenoma, carcinoma, sarcoma and lymphoma."
+        prerequisites: [pathology/cell-injury/cellular-adaptations-to-stress, anatomy/tissues/tissue-types]
+      - id: pathology/neoplasia/benign-and-malignant-tumours
+        title: "Benign and malignant tumours"
+        summary: "The features that separate benign from malignant tumours: differentiation and anaplasia, rate of growth, local invasion and the ability to metastasise."
+        prerequisites: [pathology/neoplasia/neoplasia-and-tumour-nomenclature]
+      - id: pathology/neoplasia/hallmarks-of-cancer
+        title: "Hallmarks of cancer"
+        summary: "The capabilities cancer cells acquire, such as sustained growth signalling, evading growth suppressors and cell death, unlimited replication, angiogenesis, invasion and immune evasion."
+        prerequisites: [pathology/neoplasia/benign-and-malignant-tumours, pathology/cell-injury/apoptosis]
+      - id: pathology/neoplasia/oncogenes-and-tumour-suppressor-genes
+        title: "Oncogenes and tumour suppressor genes"
+        summary: "How gain-of-function mutations turn proto-oncogenes into oncogenes, how loss of both copies of tumour suppressor genes such as TP53 and RB removes growth brakes, and the two-hit model."
+        prerequisites: [pathology/neoplasia/hallmarks-of-cancer]
+      - id: pathology/neoplasia/multistep-carcinogenesis
+        title: "Multistep carcinogenesis"
+        summary: "How cancer arises through accumulated mutations and clonal selection over years, from hyperplasia and dysplasia to carcinoma, aided by genomic instability and defective DNA repair."
+        prerequisites: [pathology/neoplasia/oncogenes-and-tumour-suppressor-genes]
+      - id: pathology/neoplasia/chemical-and-radiation-carcinogenesis
+        title: "Chemical and radiation carcinogenesis"
+        summary: "How chemical carcinogens, often after metabolic activation, and ionising and ultraviolet radiation damage DNA, and the ideas of initiation and promotion."
+        prerequisites: [pathology/neoplasia/multistep-carcinogenesis]
+      - id: pathology/neoplasia/oncogenic-viruses
+        title: "Oncogenic viruses"
+        summary: "How viruses such as human papillomavirus, Epstein-Barr virus and hepatitis B and C viruses contribute to cancer by inactivating tumour suppressors, activating growth genes or causing chronic inflammation."
+        prerequisites: [pathology/neoplasia/oncogenes-and-tumour-suppressor-genes, microbiology/viruses/virus-structure-and-replication]
+      - id: pathology/neoplasia/invasion-and-metastasis
+        title: "Invasion and metastasis"
+        summary: "The steps by which cancer cells detach, break through basement membrane, enter vessels, survive in the circulation and colonise distant organs, and the lymphatic, blood and transcoelomic routes."
+        prerequisites: [pathology/neoplasia/hallmarks-of-cancer]
+      - id: pathology/neoplasia/tumour-grading-and-staging
+        title: "Tumour grading and staging"
+        summary: "The distinction between grade, how abnormal tumour cells look, and stage, how far the tumour has spread, and the logic of the TNM system of tumour, node and metastasis."
+        prerequisites: [pathology/neoplasia/invasion-and-metastasis]
+
+  - id: pathology/genetic-and-developmental-disease
+    title: "Genetic and developmental disease"
+    pages:
+      - id: pathology/genetic-and-developmental-disease/mendelian-disorders
+        title: "Single-gene (Mendelian) disorders"
+        summary: "Diseases caused by mutation of one gene, inherited in autosomal dominant, autosomal recessive or X-linked patterns, and how the kind of protein affected shapes the disease."
+        prerequisites: []
+      - id: pathology/genetic-and-developmental-disease/chromosomal-disorders
+        title: "Chromosomal disorders"
+        summary: "Diseases from abnormal chromosome number or structure, such as trisomies, sex-chromosome aneuploidies, deletions and translocations, and how errors like nondisjunction produce them."
+        prerequisites: []
+      - id: pathology/genetic-and-developmental-disease/multifactorial-disease
+        title: "Multifactorial disease"
+        summary: "Common diseases arising from many genetic variants of small effect acting together with environmental factors, and the ideas of liability, threshold and heritability."
+        prerequisites: [pathology/genetic-and-developmental-disease/mendelian-disorders]
+      - id: pathology/genetic-and-developmental-disease/non-mendelian-inheritance-in-disease
+        title: "Non-Mendelian inheritance in disease"
+        summary: "Disease mechanisms outside simple Mendelian patterns, including trinucleotide repeat expansion, mitochondrial inheritance, genomic imprinting and mosaicism."
+        prerequisites: [pathology/genetic-and-developmental-disease/mendelian-disorders]
+      - id: pathology/genetic-and-developmental-disease/congenital-anomalies
+        title: "Congenital anomalies and teratogenesis"
+        summary: "Structural defects present at birth, grouped as malformations, disruptions and deformations, and how genes, developmental timing and teratogens such as drugs, infections and alcohol cause them."
+        prerequisites: []
+
+  - id: pathology/systemic-disease-mechanisms
+    title: "Mechanisms of systemic disease"
+    pages:
+      - id: pathology/systemic-disease-mechanisms/atherosclerosis
+        title: "Atherosclerosis"
+        summary: "Chronic inflammatory disease of large arteries in which endothelial injury, lipid uptake by macrophages and smooth muscle proliferation build plaques that narrow vessels or rupture and trigger thrombosis."
+        prerequisites: [pathology/inflammation-and-repair/chronic-inflammation, pathology/haemodynamic-disorders/thrombosis]
+      - id: pathology/systemic-disease-mechanisms/diabetes-mellitus-pathogenesis
+        title: "Pathogenesis of diabetes mellitus"
+        summary: "How autoimmune loss of insulin-producing beta cells in type 1 and insulin resistance with beta-cell failure in type 2 cause hyperglycaemia, and how glucose damages small and large vessels."
+        prerequisites: [physiology/endocrine-physiology/hormone-signalling]
+      - id: pathology/systemic-disease-mechanisms/heart-failure-pathophysiology
+        title: "Pathophysiology of heart failure"
+        summary: "How a heart that cannot pump enough blood triggers sympathetic and renin-angiotensin-aldosterone activation and ventricular remodelling, which first compensate and then worsen the failure."
+        prerequisites: [physiology/cardiovascular-physiology/cardiac-cycle, pathology/cell-injury/cellular-adaptations-to-stress]
+      - id: pathology/systemic-disease-mechanisms/chronic-kidney-disease-progression
+        title: "Progression of chronic kidney disease"
+        summary: "How loss of nephrons overloads the remaining ones, leading through hyperfiltration, proteinuria and fibrosis to a self-sustaining decline in filtration and failure of the kidney's homeostatic roles."
+        prerequisites: [pathology/inflammation-and-repair/pathological-fibrosis, physiology/homeostasis/homeostasis-and-feedback]
