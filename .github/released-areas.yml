@@ -1,4 +1,5 @@
-# Areas whose outline pages may be opened as task issues. Released areas take turns in name order.
+# Areas whose outline pages may be opened as task issues. Released areas take turns in name order,
+# with at most a few unclaimed tasks each (MAX_AVAILABLE_PER_AREA in release-tasks.yml).
 # A maintainer adds an area's slug here (for example `- acoustics`) when it is ready.
 # All areas are released; a page still waits until its prerequisites are written.
 - acoustics

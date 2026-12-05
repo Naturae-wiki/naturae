@@ -354,13 +354,37 @@ def plan_figure_sync(pages: list[WrittenPage], no_figure: set[str],
     return actions
 
 
+def _issue_area(issue: TaskIssue, by_id: dict[str, OutlinePage]) -> str:
+    """The area of a page task: its outline area, or the first folder of its id when the page
+    has left the outline."""
+    pid = parse_marker(issue.body) or ""
+    page = by_id.get(pid)
+    return page.area if page else pid.split("/", 1)[0]
+
+
 def plan_release(ready: list[OutlinePage], issues: list[TaskIssue],
                  by_id: dict[str, OutlinePage], deps: dict[str, list[OutlinePage]],
-                 max_available: int, max_open: int, max_create: int) -> list[Create]:
-    available = sum(1 for i in issues if i.open and CLAIMED not in i.labels)
+                 max_available: int, max_open: int, max_create: int,
+                 max_per_area: int = 0) -> list[Create]:
+    """New page tasks, in `ready`'s order. `max_per_area` caps the unclaimed open tasks of
+    each area, so every released area keeps some tasks on the list; 0 means no such cap."""
+    unclaimed = [i for i in issues if i.open and CLAIMED not in i.labels]
     open_count = sum(1 for i in issues if i.open)
-    n = max(0, min(max_available - available, max_open - open_count, max_create))
-    return [Create(*render_issue(p, by_id, deps)) for p in ready[:n]]
+    n = max(0, min(max_available - len(unclaimed), max_open - open_count, max_create))
+    if not max_per_area:
+        return [Create(*render_issue(p, by_id, deps)) for p in ready[:n]]
+    per_area: dict[str, int] = {}
+    for i in unclaimed:
+        a = _issue_area(i, by_id)
+        per_area[a] = per_area.get(a, 0) + 1
+    picked = []
+    for p in ready:
+        if len(picked) >= n:
+            break
+        if per_area.get(p.area, 0) < max_per_area:
+            per_area[p.area] = per_area.get(p.area, 0) + 1
+            picked.append(p)
+    return [Create(*render_issue(p, by_id, deps)) for p in picked]
 
 
 def _after_sync(issues: list[TaskIssue], sync: list[Edit | Close]) -> list[TaskIssue]:
@@ -377,10 +401,12 @@ def _after_sync(issues: list[TaskIssue], sync: list[Edit | Close]) -> list[TaskI
 
 
 def plan_run(root: Path, issues: list[TaskIssue], max_available: int,
-             max_open: int, max_figures_available: int = 0) -> list[Create | Edit | Close]:
+             max_open: int, max_figures_available: int = 0,
+             max_per_area: int = 0) -> list[Create | Edit | Close]:
     """Sync, then new page tasks, then new figure tasks. `max_available` and
     `max_figures_available` cap the unclaimed open tasks of each kind; `max_open` caps the
-    open tasks of both kinds together, and page tasks are opened first."""
+    open tasks of both kinds together, and page tasks are opened first. `max_per_area` caps
+    the unclaimed page tasks of each area (0: no cap)."""
     pages = load_outline(root)
     written = written_ids(root)
     wpages = written_pages(root)
@@ -393,7 +419,7 @@ def plan_run(root: Path, issues: list[TaskIssue], max_available: int,
     by_id = {p.id: p for p in pages}
     ready = ready_pages(pages, written, released_areas(root), page_issues)
     creates = plan_release(ready, page_issues, by_id, dependents(pages),
-                           max_available, max_open - open_figures, MAX_CREATE)
+                           max_available, max_open - open_figures, MAX_CREATE, max_per_area)
     available_figures = sum(1 for i in figure_issues if i.open and CLAIMED not in i.labels)
     open_all = sum(1 for i in page_issues if i.open) + open_figures + len(creates)
     n = max(0, min(max_figures_available - available_figures, max_open - open_all,
@@ -540,7 +566,8 @@ def main(argv: list[str] | None = None) -> int:
         issues = client.outline_issues()
         actions = plan_run(args.root, issues, int(os.environ.get("MAX_AVAILABLE", "50")),
                            int(os.environ.get("MAX_OPEN", "200")),
-                           int(os.environ.get("MAX_FIGURES_AVAILABLE", "0")))
+                           int(os.environ.get("MAX_FIGURES_AVAILABLE", "0")),
+                           int(os.environ.get("MAX_AVAILABLE_PER_AREA", "0")))
         if not actions:
             print("nothing to do")
         apply(actions, client, dry, bodies={i.number: i.body for i in issues})
