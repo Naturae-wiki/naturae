@@ -221,6 +221,42 @@ def test_release_respects_open_cap():
     assert len(rt.plan_release(pages, issues, by_id, deps, 50, 200, 100)) == 1
 
 
+def test_release_caps_unclaimed_tasks_per_area():
+    pages = [P(f"a/p{i}", "a") for i in range(5)] + [P(f"b/p{i}", "b") for i in range(5)]
+    by_id = {p.id: p for p in pages}
+    ready = [pages[0], pages[5], pages[1], pages[6], pages[2], pages[7], pages[3]]
+    issues = [open_issue(1, "a/old"), open_issue(2, "b/old", labels=("outline-page", "claimed"))]
+    out = rt.plan_release(ready, issues, by_id, rt.dependents(pages), 50, 200, 100, max_per_area=2)
+    # "a" already has one unclaimed task, so it gets one more; a claimed task does not count
+    assert [o.title for o in out] == ["[task] Write: a/p0", "[task] Write: b/p0", "[task] Write: b/p1"]
+
+
+def test_release_per_area_cap_lets_later_areas_take_the_slots():
+    pages = [P(f"a/p{i}", "a") for i in range(5)] + [P("b/p0", "b")]
+    by_id = {p.id: p for p in pages}
+    out = rt.plan_release(pages, [], by_id, rt.dependents(pages), 3, 200, 100, max_per_area=1)
+    assert [o.title for o in out] == ["[task] Write: a/p0", "[task] Write: b/p0"]
+
+
+def test_release_counts_tasks_of_pages_no_longer_in_the_outline_by_folder():
+    pages = [P("a/p0", "a"), P("a/p1", "a")]
+    by_id = {p.id: p for p in pages}
+    out = rt.plan_release(pages, [open_issue(1, "a/gone")], by_id, rt.dependents(pages), 50, 200,
+                          100, max_per_area=2)
+    assert [o.title for o in out] == ["[task] Write: a/p0"]
+
+
+def test_plan_run_passes_the_per_area_cap(tmp_path):
+    for area in ("a", "b"):
+        secs = [{"id": f"{area}/s", "title": "S",
+                 "pages": [page(f"{area}/s/p{i}", f"{area.upper()}{i}") for i in range(4)]}]
+        write_outline(tmp_path, area, area.upper(), secs)
+    release(tmp_path, "a", "b")
+    acts = rt.plan_run(tmp_path, [], 50, 200, max_per_area=2)
+    assert [a.title for a in acts] == ["[task] Write: A0", "[task] Write: B0",
+                                       "[task] Write: A1", "[task] Write: B1"]
+
+
 def test_plan_run_truncates_to_100_writes(tmp_path):
     secs = [{"id": "a/s", "title": "S", "pages": [page(f"a/s/p{i}", f"P{i}") for i in range(80)]}]
     write_outline(tmp_path, "a", "A", secs)

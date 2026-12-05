@@ -44,7 +44,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          MAX_AVAILABLE: "50"
+          # Unclaimed page tasks: at most this many in all, and at most this many per area, so
+          # every released area keeps a few tasks on the list.
+          MAX_AVAILABLE: "100"
+          MAX_AVAILABLE_PER_AREA: "3"
           MAX_OPEN: "200"
           # Unclaimed figure tasks for written pages that have no figure; 0 turns them off.
           MAX_FIGURES_AVAILABLE: "20"
